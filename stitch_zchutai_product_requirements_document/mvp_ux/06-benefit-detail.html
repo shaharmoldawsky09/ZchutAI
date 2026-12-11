@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>פירוט זכות - זכות AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:"#1e40af","on-surface":"#131b2e","on-surface-variant":"#444653"}}}}</script>
+<style>
+body{font-family:'Rubik',sans-serif;background:#f8fafc;color:#131b2e}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:1rem;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.pill{display:inline-flex;align-items:center;gap:.25rem;padding:.25rem .625rem;border-radius:9999px;font-size:.75rem;font-weight:500;white-space:nowrap}
+.yes{background:#ECFDF5;color:#065F46}.muted{background:#F1F5F9;color:#334155}
+.ms{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;line-height:1;display:inline-block}
+</style>
+</head>
+<body class="flex justify-center min-h-screen antialiased">
+<div class="w-full max-w-md min-h-screen flex flex-col relative pb-40">
+<header class="bg-white shadow-sm sticky top-0 z-40">
+  <div class="flex items-center gap-2 px-4 h-14">
+    <a href="05-results.html" aria-label="חזרה" class="p-1 text-on-surface-variant"><span class="ms text-[24px]">arrow_forward</span></a>
+    <h1 class="text-base font-bold">פירוט זכות</h1>
+  </div>
+</header>
+
+<main class="flex-1 px-4 py-5 flex flex-col gap-4">
+  <section class="card p-4 flex flex-col gap-2">
+    <div class="flex justify-between items-start gap-2">
+      <h2 class="text-lg font-bold">נקודות זיכוי למשרתי מילואים</h2>
+      <span class="pill yes"><span class="ms text-[14px]">check_circle</span>מגיע לכם</span>
+    </div>
+    <p class="text-sm text-on-surface-variant">רשות המסים · שנת מס 2026</p>
+  </section>
+
+  <section class="card p-4 flex flex-col gap-3">
+    <h3 class="font-semibold">למה מגיע לכם</h3>
+    <ul class="flex flex-col gap-2 text-sm">
+      <li class="flex items-center gap-2"><span class="ms text-[20px] text-[#059669]">check_circle</span>שירות כלוחמים (לפי אישור 3010)</li>
+      <li class="flex items-center gap-2"><span class="ms text-[20px] text-[#059669]">check_circle</span>64 ימי שירות ב-2025</li>
+      <li class="flex items-center gap-2"><span class="ms text-[20px] text-[#059669]">check_circle</span>תושבי ישראל</li>
+    </ul>
+  </section>
+
+  <section class="card p-4 flex flex-col gap-3">
+    <h3 class="font-semibold">איך חישבנו</h3>
+    <table class="w-full text-sm">
+      <tbody>
+        <tr class="border-b border-slate-200"><th scope="row" class="text-right font-normal text-on-surface-variant py-2">ימי שירות 2025</th><td class="text-left font-semibold tabular-nums">64</td></tr>
+        <tr><th scope="row" class="text-right font-normal text-on-surface-variant py-2">נקודות זיכוי לפי הטבלה</th><td class="text-left font-semibold tabular-nums">לפי מדרגת הימים</td></tr>
+      </tbody>
+    </table>
+    <p class="text-xs text-on-surface-variant">שווי נקודת זיכוי ב-2026: 242 ₪ לחודש. החישוב נעשה בכללים קבועים, בלי ניחוש.</p>
+  </section>
+
+  <section class="card p-4 flex flex-col gap-3">
+    <h3 class="font-semibold">מקור</h3>
+    <a href="#" class="flex items-center justify-between gap-2 rounded-xl border border-slate-200 p-3 hover:bg-slate-50">
+      <span class="flex items-center gap-2 text-sm text-primary font-medium"><span class="ms text-[20px]">open_in_new</span>רשות המסים: נקודות זיכוי למשרתי מילואים</span>
+      <span class="pill yes"><span class="ms text-[14px]">verified</span>מקור רשמי</span>
+    </a>
+  </section>
+
+  <section class="card p-4 flex flex-col gap-2">
+    <h3 class="font-semibold">מה מגישים</h3>
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-[#EFF6FF] text-primary flex items-center justify-center"><span class="ms">picture_as_pdf</span></div>
+      <div><p class="font-medium text-sm">טופס 101 למעסיק</p><p class="text-xs text-on-surface-variant">נמלא עבורכם. אתם חותמים ומוסרים למעסיק.</p></div>
+    </div>
+  </section>
+</main>
+
+<div class="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-200 shadow-lg max-w-md mx-auto px-4 py-3 flex flex-col gap-2">
+  <a href="07-forms.html" class="w-full h-[52px] bg-primary text-white font-medium rounded-xl text-sm flex items-center justify-center gap-2">להפקת טופס 101<span class="ms text-[20px]">arrow_back</span></a>
+  <p class="text-[11px] text-center text-[#64748B]">המידע אינו ייעוץ משפטי או מס. הזכאות הסופית נקבעת על ידי הגוף המוסמך.</p>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>התוצאות שלכם - זכות AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:"#1e40af","on-surface":"#131b2e","on-surface-variant":"#444653"}}}}</script>
+<style>
+body{font-family:'Rubik',sans-serif;background:#f8fafc;color:#131b2e}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:1rem;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.pill{display:inline-flex;align-items:center;gap:.25rem;padding:.25rem .625rem;border-radius:9999px;font-size:.75rem;font-weight:500;white-space:nowrap}
+.yes{background:#ECFDF5;color:#065F46}.maybe{background:#FFFBEB;color:#92400E}.muted{background:#F1F5F9;color:#334155}
+.ms{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;line-height:1;display:inline-block}
+</style>
+</head>
+<body class="flex justify-center min-h-screen antialiased">
+<div class="w-full max-w-md min-h-screen flex flex-col relative pb-40">
+<header class="bg-white shadow-sm sticky top-0 z-40">
+  <div class="flex justify-between items-center px-4 h-14">
+    <div class="flex items-center gap-2"><span class="ms text-primary text-[24px]">verified_user</span><h1 class="text-lg font-bold">ZchutAI</h1></div>
+    <div class="flex items-center gap-1"><span class="text-xs text-on-surface-variant font-medium">שלב 4 מתוך 4</span><button aria-label="עזרה" class="p-1.5 text-primary"><span class="ms text-[22px]">help</span></button></div>
+  </div>
+  <nav aria-label="שלבים" class="flex justify-between px-4 py-2 border-b border-slate-200 text-xs font-medium">
+    <span class="flex items-center gap-1 text-on-surface-variant px-2 py-1.5"><span class="ms text-[16px]">check_circle</span>מסלול</span>
+    <span class="flex items-center gap-1 text-on-surface-variant px-2 py-1.5"><span class="ms text-[16px]">check_circle</span>מסמכים</span>
+    <span class="flex items-center gap-1 text-on-surface-variant px-2 py-1.5"><span class="ms text-[16px]">check_circle</span>שאלות</span>
+    <span aria-current="step" class="bg-primary text-white px-3 py-1.5 rounded-lg">תוצאות</span>
+  </nav>
+</header>
+
+<main class="flex-1 px-4 py-5 flex flex-col gap-4">
+  <h2 class="text-xl font-bold">התוצאות שלכם</h2>
+
+  <section class="card p-4 flex flex-col gap-3" role="status">
+    <p class="font-semibold">מצאנו 3 זכויות שמגיעות לכם ו-2 שכדאי לבדוק</p>
+    <div class="grid grid-cols-2 gap-2">
+      <div class="rounded-xl bg-[#ECFDF5] text-[#065F46] p-3 flex items-center gap-2"><span class="ms text-[26px] text-[#059669]">check_circle</span><div><div class="text-2xl font-bold leading-none">3</div><div class="text-xs font-medium">מגיע לכם</div></div></div>
+      <div class="rounded-xl bg-[#FFFBEB] text-[#92400E] p-3 flex items-center gap-2"><span class="ms text-[26px] text-[#D97706]">help</span><div><div class="text-2xl font-bold leading-none">2</div><div class="text-xs font-medium">לבדיקה</div></div></div>
+    </div>
+    <p class="text-xs text-on-surface-variant">הבדיקה לפי כללים קבועים. לא חישבנו סכום כולל: הסכום נקבע אצל הגוף המוסמך.</p>
+  </section>
+
+  <div class="flex gap-2" role="group" aria-label="סינון">
+    <button class="px-4 py-1.5 rounded-full text-sm font-medium bg-primary text-white" aria-pressed="true">הכול</button>
+    <button class="px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-[#64748B] text-on-surface" aria-pressed="false">מילואים</button>
+    <button class="px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-[#64748B] text-on-surface" aria-pressed="false">משפחה</button>
+  </div>
+
+  <ul class="flex flex-col gap-3">
+    <li class="card p-4 flex gap-3 items-start">
+      <div class="flex-1 flex flex-col gap-1.5">
+        <div class="flex justify-between items-start gap-2"><h3 class="font-bold text-sm">נקודות זיכוי למשרתי מילואים</h3><span class="pill yes"><span class="ms text-[14px]">check_circle</span>מגיע לכם</span></div>
+        <p class="text-xs text-[#64748B]">רשות המסים</p>
+        <p class="text-sm">64 ימי שירות כלוחמים ב-2025</p>
+        <span class="pill muted self-start"><span class="ms text-[14px]">picture_as_pdf</span>טופס 101 (PDF)</span>
+      </div>
+      <span class="ms text-[#64748B] mt-1">chevron_left</span>
+    </li>
+    <li class="card p-4 flex gap-3 items-start">
+      <div class="flex-1 flex flex-col gap-1.5">
+        <div class="flex justify-between items-start gap-2"><h3 class="font-bold text-sm">נקודות זיכוי על ילדים</h3><span class="pill yes"><span class="ms text-[14px]">check_circle</span>מגיע לכם</span></div>
+        <p class="text-xs text-[#64748B]">רשות המסים</p>
+        <p class="text-sm">2 ילדים מתחת לגיל 18</p>
+        <span class="pill muted self-start"><span class="ms text-[14px]">picture_as_pdf</span>טופס 101 (PDF)</span>
+      </div>
+      <span class="ms text-[#64748B] mt-1">chevron_left</span>
+    </li>
+    <li class="card p-4 flex gap-3 items-start">
+      <div class="flex-1 flex flex-col gap-1.5">
+        <div class="flex justify-between items-start gap-2"><h3 class="font-bold text-sm">הנחה בארנונה למשרתי מילואים</h3><span class="pill yes"><span class="ms text-[14px]">check_circle</span>מגיע לכם</span></div>
+        <p class="text-xs text-[#64748B]">העירייה</p>
+        <p class="text-sm">שירות מילואים פעיל לפי אישור 3010</p>
+        <span class="pill muted self-start"><span class="ms text-[14px]">language</span>טופס מקוון</span>
+      </div>
+      <span class="ms text-[#64748B] mt-1">chevron_left</span>
+    </li>
+    <li class="card p-4 flex gap-3 items-start">
+      <div class="flex-1 flex flex-col gap-1.5">
+        <div class="flex justify-between items-start gap-2"><h3 class="font-bold text-sm">סבסוד מעונות יום</h3><span class="pill maybe"><span class="ms text-[14px]">help</span>לבדיקה</span></div>
+        <p class="text-xs text-[#64748B]">משרד העבודה</p>
+        <p class="text-sm">חישבנו הכנסה לנפש. הדרגה נקבעת בסימולטור הרשמי.</p>
+        <span class="pill muted self-start"><span class="ms text-[14px]">language</span>טופס מקוון</span>
+      </div>
+      <span class="ms text-[#64748B] mt-1">chevron_left</span>
+    </li>
+    <li class="card p-4 flex gap-3 items-start">
+      <div class="flex-1 flex flex-col gap-1.5">
+        <div class="flex justify-between items-start gap-2"><h3 class="font-bold text-sm">הנחה בארנונה לפי הכנסה</h3><span class="pill maybe"><span class="ms text-[14px]">help</span>לבדיקה</span></div>
+        <p class="text-xs text-[#64748B]">העירייה</p>
+        <p class="text-sm">ההכנסה קרובה לסף. כדאי לבדוק מול הרשות.</p>
+        <div class="flex gap-2 flex-wrap"><span class="pill muted"><span class="ms text-[14px]">language</span>טופס מקוון</span><span class="pill muted"><span class="ms text-[14px]">info</span>מקור משני</span></div>
+      </div>
+      <span class="ms text-[#64748B] mt-1">chevron_left</span>
+    </li>
+  </ul>
+</main>
+
+<div class="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-200 shadow-lg max-w-md mx-auto px-4 py-3 flex flex-col gap-2">
+  <button class="w-full h-[52px] bg-primary text-white font-medium rounded-xl text-sm flex items-center justify-center gap-2">הפקת טפסים מוכנים<span class="ms text-[20px]">arrow_back</span></button>
+  <p class="text-[11px] text-center text-[#64748B]">המידע אינו ייעוץ משפטי או מס. הזכאות הסופית נקבעת על ידי הגוף המוסמך.</p>
+</div>
+</div>
+</body></html>

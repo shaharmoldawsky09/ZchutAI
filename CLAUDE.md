@@ -1,0 +1,58 @@
+# CLAUDE.md – ZchutAI
+
+This file guides Claude Code in this project. Course-level notes (the trailing space in the folder name, the lack of Node and Python, how to preview, the second site `shahar-site`) are in `../CLAUDE.md`.
+
+## What this is
+
+ZchutAI is a static Hebrew RTL site for an Israeli benefits app. Everything, including the MVP form-filling pipeline, runs **in the browser** with no backend. Product documents: `מסמך אפיון מוצר - ZchutAI.pdf` and `stitch_zchutai_product_requirements_document/zchutai_prd.md`.
+
+| Page | Purpose |
+|---|---|
+| `website/index.html` | Marketing page and waitlist (`WAITLIST_ENDPOINT` is empty, so signups are not saved; see `apps-script/waitlist.gs`) |
+| `website/check.html` + `js/check.js` | Quick reservist eligibility check (`rules.js` + the catalog) |
+| `website/apply.html` + `js/apply.js` | MVP wizard: track, documents, questions, eligibility, then an official form filled and audited |
+| `website/students.html`, `logos.html` | Marketing page and logo sheet |
+| `website/tests.html` | The only tests. Open through the preview server; the heading shows `N passed, M failed` |
+
+## The apply.html pipeline
+
+The spec's multi-agent flow, all deterministic. **There is no LLM in the project.** "Agent" here means a separate code stage.
+
+1. **Extraction (Agent 1):** `ocr-core.js` reads PDF text with pdf.js, or runs Tesseract on images and scans, both loaded from a CDN. `ocr-docs.js` holds pure parsers (`parsePayslip`, `parse106`, `parseArnonaBill`, plus `parse3010` from `ocr3010.js`). Each returns fields shaped `{value, source, confidence}`.
+2. **Questions (Agent 1):** `intake.js` `missingFields()` builds a closed questionnaire from `FIELDS` in `schemas.js`. There is no free-text chat.
+3. **Rule engine:** `rules.js` (reservists, three-valued `true/false/null` logic, `maybe` status) and `rules-family.js` (income-test arnona, child credit points, reservist credit points, daycare). Pure functions only, with no DOM and no network.
+4. **Populator (Agent 2):** `pdf-fill.js` uses pdf-lib, fontkit and Noto Sans Hebrew from jsDelivr. The official forms have no AcroForm, so values are drawn at the coordinates in `forms/registry.json`.
+5. **Auditor (Agent 3):** `auditor.js` reads the generated PDF back, recomputes child counts and validates IDs, then returns `confidence_score` (0–100) and `discrepancies`. The weights are in `WEIGHTS`.
+6. **Orchestrator:** `pipeline.js` (`buildProfile → evaluateAll → formsFor → formValues → populateAndAudit`).
+7. **Vault:** `vault.js` stores data in IndexedDB with AES-256-GCM. The key comes from WebAuthn PRF (Face ID) when available, otherwise from a passphrase (PBKDF2). There is no recovery.
+
+## Working with the PDF forms
+
+- Only **Form 101** (`forms/101.pdf`, from gov.il) is filled as a PDF. Arnona, daycare and the assistance fund are `online-only`: the system shows the values ready to copy, plus a link and instructions. **Do not invent a PDF** for a form that has no official one.
+- Coordinates are in PDF points from the bottom-left. `repeat` + `dy` expands child rows, with `{i}` in the key. Item 7 is for the parent who receives the child allowance (`parentRole: 'mother'`), item 8 for the other parent.
+- **Hebrew in pdf-lib:** fontkit already lays out Hebrew right to left. `visualRuns()` arranges the runs in visual order, and `segments()` reverses Hebrew back to logical order before drawing. Don't reverse twice (a past bug that produced "ילארשי"). Characters missing from the font subsets get ASCII substitutes in `asciiFallback`.
+- After moving a coordinate, check visually: produce a PDF in the browser, render it with pdf.js to a canvas, and take a screenshot. Re-copy to the preview and reload (modules are cached; add `?run=N` to the URL).
+- Every PDF gets a disclaimer strip on every page and an instructions page marked "לא להגשה" (not for submission). The system never signs: the user signs and submits.
+
+## Data policy
+
+- Every number comes from a JSON file with a source: `data/reservist-benefits.json` (reservists) and `data/family-tables.json` (family). Each source has `url` and `type: official|secondary`, a table that wasn't checked against an official source gets `verified: false` and a `note`, and the UI shows "מקור משני" (secondary source).
+- Known gaps (as of 10.12.2026):
+  - The arnona discount percentages (90/70/50/30) come from כל־זכות. The 2026 regulations copy that was found (Lehavim council) contradicts itself.
+  - The table mapping daycare per-capita income to tier hasn't been published as data (`tiers: null`), so the engine computes per-capita income and sends the user to the official simulator. If a table is found, add it as `[{maxPerCapita, tier}]`.
+  - The child credit points table comes from כל־זכות and covers 2026 (242 ₪ per month per point).
+- Don't add a number without a source, and don't present an estimate as fact.
+- **Privacy:** documents and answers never leave the browser. The only network requests are static files and libraries from jsDelivr. Don't add a request that sends user data.
+
+## Design and copy
+
+- Civic Trust tokens in `assets/theme.js` (Tailwind CDN): `brand`, `ink`, `money`, `warn`, `canvas`, `line`. Source: `stitch_zchutai_product_requirements_document/civic_trust/DESIGN.md`. Fonts: Rubik and Material Symbols.
+- Contrast: `#059669` is for large amounts and icons only. Small text and buttons use `money-strong` (`#047857`). Form fields use a `#64748B` border. More in `website/design-review.md`.
+- Copy is Hebrew in the plural ("מגיע לכם") or with a slash ("עובד/ת"), short and plain, with no hype and no promised amount. Every screen keeps the legal disclaimer (`apply.html` has it in a fixed footer).
+- Accessibility: focus moves to the heading on each step change, statuses use `role="status"`, and status is never shown by color alone.
+
+## Adding a form
+
+1. Get the official PDF, with the user's approval, into `website/forms/`.
+2. Add an entry to `forms/registry.json` (`id`, `kind`, `required`, `instructions`, `fields`), then link it to benefits through `benefits`, and through `formId` in `evaluateAll`.
+3. Add the value mapping to `formValues()` in `pipeline.js`, plus tests in `tests.html` for the mapping and the auditor.

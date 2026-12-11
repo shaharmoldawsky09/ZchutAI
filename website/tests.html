@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ZchutAI tests</title></head>
+<body style="font-family:monospace">
+<h1 id="summary">Running…</h1>
+<ul id="out"></ul>
+<script type="module">
+import { evaluate, taxPoints } from './js/rules.js';
+import { parse3010 } from './js/ocr3010.js';
+
+const catalog = await (await fetch('./data/reservist-benefits.json')).json();
+let failed = 0, passed = 0;
+function eq(name, actual, expected) {
+  const ok = JSON.stringify(actual) === JSON.stringify(expected);
+  ok ? passed++ : failed++;
+  if (!ok) document.getElementById('out').insertAdjacentHTML('beforeend', `<li>FAIL ${name}: got ${JSON.stringify(actual)}, expected ${JSON.stringify(expected)}</li>`);
+}
+const base = { days2026: 0, days2025: 0, priorOrder8Days: 0, tier: 'A', commandRole: 'none', combat: false,
+  student: false, employee: false, youngestChildAge: 99, specialNeedsChild: false, birth2026: false, movedDuringService: false };
+const run = (over) => {
+  const e = evaluate({ ...base, ...over }, catalog);
+  const by = Object.fromEntries(e.results.map((r) => [r.benefit.id, r]));
+  return { ...e, by, yes: e.results.filter((r) => r.status === 'yes').map((r) => r.benefit.id).sort() };
+};
+
+eq('no service: nothing', run({}).yes, []);
+eq('no service: total', run({}).total, { low: 0, high: 0 });
+eq('12 days', run({ days2026: 12 }).yes, ['arnona', 'fighter-card', 'nii-pay']);
+eq('12 days wallet', run({ days2026: 12 }).by['fighter-card'].value, { low: 480, high: 480 });
+
+const heavy = run({ days2026: 110, combat: true });
+eq('110d special pay', heavy.by['special-pay'].value, { low: 50 * 113, high: 50 * 113 });
+eq('110d household', heavy.by.household.value, { low: 1065, high: 1065 });
+eq('110d wallet capped', heavy.by['fighter-card'].value, { low: 4250, high: 4250 });
+eq('110d vacation capped', heavy.by.vacation.value, { low: 2950, high: 2950 });
+eq('110d tax', heavy.by['tax-2027'].value.low, 11616);
+eq('110d no kids', heavy.by['family-increased'].status, 'no');
+
+const parent = run({ days2026: 60, youngestChildAge: 3, employee: true });
+eq('parent family grant', parent.by['family-increased'].value, { low: 20 * 71, high: 20 * 71 });
+eq('parent camps', parent.by.camps.status, 'yes');
+eq('parent job protection', parent.by['job-protection'].status, 'yes');
+eq('parent special pay at 60', parent.by['special-pay'].status, 'no');
+eq('personal expenses range', parent.by['personal-expenses'].value, { low: 20 * 39, high: 30 * 39 });
+
+eq('student tuition', run({ days2026: 55, student: true, tier: 'B' }).by.tuition.value.percentLow, 65);
+eq('student commander at 42', run({ days2026: 42, student: true, commandRole: 'mm' }).by.commander.status, 'yes');
+eq('commander at 42 not student', run({ days2026: 42, commandRole: 'mm' }).by.commander.status, 'no');
+eq('company commander amount', run({ days2026: 60, commandRole: 'mp' }).by.commander.value.low, 10000);
+eq('tier E has no wallet', run({ days2026: 60, tier: 'E' }).by['fighter-card'].status, 'no');
+eq('prior days count for threshold', run({ days2026: 10, priorOrder8Days: 60 }).by['special-pay'].status, 'yes');
+
+const unknownTier = run({ days2026: 50, tier: undefined });
+eq('unknown tier is maybe', unknownTier.by.household.status, 'maybe');
+eq('unknown tier range', unknownTier.by.household.value, { low: 815, high: 1250 });
+eq('maybe excluded from total', run({ days2026: 45, tier: undefined, priorOrder8Days: 0 }).total.low < 3000, true);
+eq('missing kids is maybe', run({ days2026: 60, youngestChildAge: undefined }).by['family-increased'].status, 'maybe');
+
+eq('tax table', [29, 30, 40, 50, 55, 109, 110, 200].map(taxPoints), [0, 0.5, 0.75, 1, 1.25, 3.75, 4, 4]);
+
+eq('3010 ranges', parse3010('01/03/2026 10/03/2026\nהודפס 05/04/2026\n05.03.2026 - 12.03.2026\n20/12/25 05/01/26'),
+  { periods: 3, days2026: 17, days2025: 12, priorDays: 12 });
+eq('3010 no dates', parse3010('abc 12345'), { periods: 0, days2026: 0, days2025: 0, priorDays: 0 });
+eq('3010 invalid date', parse3010('31/02/2026 05/03/2026').periods, 0);
+
+for (const b of catalog.benefits) eq('source for ' + b.id, Boolean(catalog.sources[b.source]?.url), true);
+
+// ---------- Track B rules (rules-family.js) ----------
+const { arnonaIncomeDiscount, parentCreditPoints, reservistCreditPoints, daycare } = await import('./js/rules-family.js');
+const tables = await (await fetch('./data/family-tables.json')).json();
+const AI = tables.arnonaIncome;
+eq('arnona 4p at 90% ceiling', arnonaIncomeDiscount({ householdSize: 4, householdIncome: 8996 }, AI).percent, 90);
+eq('arnona 4p one shekel over', arnonaIncomeDiscount({ householdSize: 4, householdIncome: 8997 }, AI).percent, 70);
+eq('arnona 4p last band', arnonaIncomeDiscount({ householdSize: 4, householdIncome: 14994 }, AI).percent, 30);
+eq('arnona 4p over all bands', arnonaIncomeDiscount({ householdSize: 4, householdIncome: 14995 }, AI).status, 'no');
+eq('arnona 1p', arnonaIncomeDiscount({ householdSize: 1, householdIncome: 3513 }, AI).percent, 90);
+eq('arnona 11p uses per-person addition', arnonaIncomeDiscount({ householdSize: 11, householdIncome: 15743 + 2 * 1125 }, AI).percent, 90);
+eq('arnona 11p just over', arnonaIncomeDiscount({ householdSize: 11, householdIncome: 15743 + 2 * 1125 + 1 }, AI).percent, 70);
+eq('arnona missing is maybe', arnonaIncomeDiscount({ householdSize: 3 }, AI).status, 'maybe');
+
+const kids = [2026, 2025, 2023, 2021, 2015, 2008].map((birthYear) => ({ birthYear }));
+eq('child points mother', parentCreditPoints({ children: kids, parentRole: 'mother' }, tables.childPoints, 2026).points, 2.5 + 4.5 + 3.5 + 2.5 + 2 + 0.5);
+eq('child points father', parentCreditPoints({ children: kids, parentRole: 'father' }, tables.childPoints, 2026).points, 2.5 + 4.5 + 3.5 + 2.5 + 1);
+eq('child points age 19 gets nothing', parentCreditPoints({ children: [{ birthYear: 2007 }], parentRole: 'mother' }, tables.childPoints, 2026).status, 'no');
+eq('child points value', parentCreditPoints({ children: [{ birthYear: 2024 }], parentRole: 'mother' }, tables.childPoints, 2026).monthly, 4.5 * 242);
+eq('child points missing role', parentCreditPoints({ children: kids }, tables.childPoints).status, 'maybe');
+
+eq('reservist points 72 days', reservistCreditPoints({ combat: true, days2025: 72 }).points, 2);
+eq('reservist points not combat', reservistCreditPoints({ combat: false, days2025: 72 }).status, 'no');
+eq('reservist points 29 days', reservistCreditPoints({ combat: true, days2025: 29 }).status, 'no');
+
+const DC = tables.daycare;
+const kidsDC = [{ birthYear: 2025, inDaycare: true }, { birthYear: 2020 }];
+eq('daycare two parents (kolzchut example)', daycare({ maritalStatus: 'married', children: kidsDC, parent1Income: 13000, parent1Status: 'work', parent2Income: 16000, parent2Status: 'work' }, DC).perCapita, 7250);
+eq('daycare single parent (kolzchut example)', daycare({ maritalStatus: 'single', children: kidsDC, parent1Income: 16000, parent1Status: 'work' }, DC).perCapita, 2000);
+eq('daycare low income fails work test', daycare({ maritalStatus: 'married', children: kidsDC, parent1Income: 3000, parent1Status: 'work', parent2Income: 9000, parent2Status: 'work' }, DC).status, 'no');
+eq('daycare single parent reduced minimum', daycare({ maritalStatus: 'single', children: kidsDC, parent1Income: 3100, parent1Status: 'work' }, DC).meetsWork, true);
+eq('daycare study 22h fails', daycare({ maritalStatus: 'married', children: kidsDC, parent1Income: 9000, parent1Status: 'work', parent2Income: 0, parent2Status: 'study', parent2StudyHours: 22 }, DC).meetsWork, false);
+eq('daycare study hours unknown', daycare({ maritalStatus: 'married', children: kidsDC, parent1Income: 9000, parent1Status: 'work', parent2Income: 0, parent2Status: 'study' }, DC).status, 'maybe');
+eq('daycare adjustments', daycare({ maritalStatus: 'married', children: [{ birthYear: 2025, inDaycare: true }, { birthYear: 2024, inDaycare: true }],
+  parent1Income: 9000, parent1Status: 'work', parent2Income: 9000, parent2Status: 'work', days2025: 60 }, DC).adjustments.length, 2);
+eq('daycare no child in care', daycare({ children: [{ birthYear: 2020 }] }, DC).status, 'no');
+eq('daycare tier stays unknown without table', daycare({ maritalStatus: 'single', children: kidsDC, parent1Income: 16000, parent1Status: 'work' }, DC).tier, null);
+eq('daycare tier from a table', daycare({ maritalStatus: 'single', children: kidsDC, parent1Income: 16000, parent1Status: 'work', days2025: 70 },
+  { ...DC, tiers: [{ maxPerCapita: 2500, tier: 4 }, { maxPerCapita: 99999, tier: 12 }] }).tier, 3);
+
+// ---------- Schemas ----------
+const S = await import('./js/schemas.js');
+eq('valid id', S.validIsraeliId('000000018'), true);
+eq('invalid id', S.validIsraeliId('123456789'), false);
+eq('short id padded', S.validIsraeliId('18'), true);
+eq('profile validation', S.validateProfile({ idNumber: '123456789', householdSize: 0, combat: 'yes' }).map((e) => e.field), ['idNumber', 'householdSize', 'combat']);
+eq('profile validation ok', S.validateProfile({ idNumber: '000000018', householdSize: 4, combat: true }), []);
+const ocrDoc = { kind: 'payslip', rawText: '', confidence: 70, fields: { grossAnnual: { value: 120000, source: 'ocr', confidence: 70 }, idNumber: { value: '000000018', source: 'ocr', confidence: 70 } } };
+eq('ocr result valid', S.validateOCRResult(ocrDoc), []);
+const merged = S.mergeProfile([ocrDoc], { idNumber: '000000026' });
+eq('annual income becomes monthly', merged.profile.parent1Income, 10000);
+eq('user answer wins', merged.profile.idNumber, '000000026');
+eq('override recorded', merged.provenance.idNumber.overrode.value, '000000018');
+
+// ---------- Parsers (ocr-docs.js) ----------
+const D = await import('./js/ocr-docs.js');
+const slip = D.parsePayslip('תלוש שכר לחודש 10/2026\nשם המעסיק: חברת דוגמה בע"מ\nת.ז. 000000018\nסה"כ ברוטו 12,345.67\nנטו לתשלום 9,876.50', 100);
+eq('payslip gross', slip.fields.grossMonthly.value, 12345.67);
+eq('payslip net', slip.fields.netMonthly.value, 9876.5);
+eq('payslip id', slip.fields.idNumber.value, '000000018');
+eq('payslip employer', slip.fields.employerName.value, 'חברת דוגמה בע"מ');
+eq('payslip confidence scaled', slip.fields.grossMonthly.confidence, 95);
+const f106 = D.parse106('טופס 106 לשנת 2025\nמספר תיק ניכויים 912345678\n158 שכר עבודה 156,000', 100);
+eq('106 annual', f106.fields.grossAnnual.value, 156000);
+eq('106 employer file', f106.fields.employerTaxId.value, '912345678');
+const bill = D.parseArnonaBill('מספר משלם 1234567\nשטח לחיוב 92 מ"ר\nסה"כ לשנה 6,480.00', 80, 'ocr');
+eq('arnona bill account', bill.fields.arnonaAccount.value, '1234567');
+eq('arnona bill area', bill.fields.arnonaArea.value, 92);
+eq('arnona bill annual', bill.fields.arnonaAnnual.value, 6480);
+eq('arnona bill ocr confidence', bill.fields.arnonaArea.confidence, 76);
+eq('empty payslip', Object.keys(D.parsePayslip('nothing here').fields).length, 0);
+
+// ---------- Intake ----------
+const I = await import('./js/intake.js');
+const keysOf = (qs) => qs.map((q) => q.key);
+eq('single parent not asked about spouse', keysOf(I.missingFields({ maritalStatus: 'single' }, ['B'])).some((k) => /^parent2/.test(k)), false);
+eq('study hours asked after status', keysOf(I.missingFields({ parent1Status: 'study' }, ['B'])).includes('parent1StudyHours'), true);
+eq('study hours not asked for workers', keysOf(I.missingFields({ parent1Status: 'work' }, ['B'])).includes('parent1StudyHours'), false);
+eq('children details for form 101', keysOf(I.missingFields({ children: [{ birthYear: 2020 }] }, ['B'], [{ required: ['childrenDetails'] }])).includes('childrenDetails'), true);
+eq('nothing left', I.missingFields({ days2026: 1, days2025: 1, combat: false, children: [], firstName: 'a', lastName: 'b', idNumber: '000000018', street: 's', city: 'c', arnonaAccount: '1' }, ['A']), []);
+eq('money answer', I.coerceAnswer('householdIncome', '9,500 ₪'), 9500);
+eq('bool answer', I.coerceAnswer('combat', 'no'), false);
+eq('empty answer', I.coerceAnswer('city', ''), undefined);
+
+// ---------- PDF helpers ----------
+const F = await import('./js/pdf-fill.js');
+eq('rtl hebrew reversed', F.visualRtl('שלום'), 'םולש');
+eq('rtl keeps numbers', F.visualRtl('אחוזה 100'), '100 הזוחא');
+eq('rtl keeps dates', F.visualRtl('03/05/2023'), '03/05/2023');
+eq('rtl mirrors brackets', F.visualRtl('(א)'), '(א)');
+eq('expand repeat', F.expandFields([{ key: 'c{i}', y: 100, dy: -10, repeat: 3 }]).map((f) => [f.key, f.y]), [['c0', 100], ['c1', 90], ['c2', 80]]);
+
+// ---------- Pipeline + auditor ----------
+const P = await import('./js/pipeline.js');
+const A = await import('./js/auditor.js');
+const registry = await (await fetch('./forms/registry.json')).json();
+const all = { catalog, tables, registry };
+const answers = { firstName: 'ישראל', lastName: 'ישראלי', idNumber: '000000018', street: 'אחוזה 100', city: 'רעננה', employerName: 'דוגמה',
+  parentRole: 'mother', maritalStatus: 'married', householdSize: 4, householdIncome: 9500, days2025: 72, days2026: 60, combat: true, tier: 'A',
+  children: [{ name: 'נועה', idNumber: '000000026', birthDate: '03/05/2023' }, { name: 'גיל', idNumber: '000000034', birthDate: '01/01/2008' }] };
+const built = P.buildProfile([], answers);
+const res = P.evaluateAll(built.profile, all, ['A', 'B']);
+eq('pipeline results valid', res.flatMap((r) => S.validateEligibility(r)), []);
+eq('pipeline youngest age', built.profile.youngestChildAge, 3);
+const form101 = registry.forms.find((f) => f.id === 'form101');
+const vals = P.formValues('form101', built.profile, res);
+eq('form101 mother uses item 7', [vals.i7Main, vals.i8Main], [true, undefined]);
+eq('form101 age groups', [vals.i7CountAge3, vals.i7CountAge18], ['1', '1']);
+eq('form101 reservist', [vals.item16, vals.reserveDays], [true, '72']);
+eq('form101 father uses item 8', P.formValues('form101', { ...built.profile, parentRole: 'father' }, res).i8Main, true);
+const fakeText = Object.values(vals).filter((v) => typeof v === 'string').map((v) => F.visualRtl(v)).join('\n');
+const clean = A.auditValues({ form: form101, pdfText: fakeText, values: vals, profile: built.profile, provenance: built.provenance, results: res });
+eq('audit clean score', clean.confidence_score, 100);
+const tampered = A.auditValues({ form: form101, pdfText: fakeText, values: { ...vals, i7CountAge3: '2' }, profile: built.profile, results: res });
+eq('audit catches wrong count', tampered.discrepancies.some((d) => d.kind === 'ruleMismatch' && d.field === 'i7CountAge3'), true);
+eq('audit wrong count lowers score', tampered.confidence_score < 100, true);
+eq('audit invalid id', A.auditValues({ form: form101, pdfText: fakeText + '123456789', values: { ...vals, idNumber: '123456789' }, profile: built.profile, results: res }).confidence_score, 100 - A.WEIGHTS.invalidId);
+eq('audit low ocr', A.auditValues({ form: form101, pdfText: fakeText, values: vals, profile: built.profile,
+  provenance: { idNumber: { value: '000000018', source: 'ocr', confidence: 60 } }, results: res }).discrepancies[0].kind, 'lowOcr');
+eq('audit 3010 mismatch', A.auditValues({ form: form101, pdfText: fakeText, values: vals, profile: built.profile,
+  provenance: { days2025: { value: 70, source: 'pdf-text', confidence: 95, doc: '3010' } }, results: res }).discrepancies.map((d) => d.kind), ['sourceMismatch']);
+eq('foundIn reversed', A.foundIn('xx םולש yy', 'שלום'), true);
+eq('foundIn missing', A.foundIn('abc', 'שלום'), false);
+
+// ---------- Data sanity ----------
+for (const f of registry.forms) {
+  eq('instructions for ' + f.id, f.instructions.length > 0, true);
+  eq('official url for ' + f.id, /^https:\/\//.test(f.officialUrl), true);
+  if (f.kind === 'pdf') eq('fields placed for ' + f.id, F.expandFields(f.fields).every((s) => s.page && s.x >= 0 && s.y >= 0), true);
+}
+for (const [k, s] of Object.entries(tables.sources)) eq('family source ' + k, /^https:\/\//.test(s.url), true);
+
+document.getElementById('summary').textContent = `${passed} passed, ${failed} failed`;
+</script>
+</body>
+</html>

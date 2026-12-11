@@ -1,0 +1,69 @@
+{
+  "updated": "2026-12-10",
+  "sources": {
+    "arnonaIncome": { "authority": "תקנות הסדרים במשק המדינה (הנחה מארנונה), תקנה 2(א)(8) – לפי כל־זכות", "type": "secondary",
+      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%91%D7%A2%D7%9C%D7%99_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%A0%D7%9E%D7%95%D7%9B%D7%94" },
+    "childPoints": { "authority": "רשות המסים (לפי כל־זכות)", "type": "secondary",
+      "url": "https://www.kolzchut.org.il/he/%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA_%D7%96%D7%99%D7%9B%D7%95%D7%99_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9C%D7%94%D7%95%D7%A8%D7%94_%D7%9C%D7%99%D7%9C%D7%93_%D7%A2%D7%93_%D7%92%D7%99%D7%9C_18" },
+    "reservistPoints": { "authority": "רשות המסים", "type": "official", "url": "https://www.gov.il/he/pages/sa181225-2" },
+    "daycare": { "authority": "משרד העבודה – מבחני תמיכה, שנה״ל תשפ״ז", "type": "official",
+      "url": "https://www.gov.il/BlobFolder/guide/daycare-subsidie/he/daycare_daycare-sub_support-tests.pdf" },
+    "daycareSimulator": { "authority": "משרד העבודה – סימולטור דרגה", "type": "official", "url": "https://daycareeligibilitysimulator.labor.gov.il/" }
+  },
+
+  "arnonaIncome": {
+    "source": "arnonaIncome",
+    "taxYear": 2026,
+    "incomeYear": 2025,
+    "verified": false,
+    "note": "ספי ההכנסה תואמים את נוסח התקנות לשנת 2026. שיעורי ההנחה (90/70/50/30) לקוחים מכל־זכות, כי עותק התקנות שנמצא (אתר מועצת להבים) סותר את עצמו. ההנחה אינה חובה: כל רשות מחליטה אם להעניק אותה.",
+    "percents": [90, 70, 50, 30],
+    "ceilings": {
+      "1": [3513, 4295, 5076, 5857],
+      "2": [5621, 6872, 8122, 9372],
+      "3": [7449, 9106, 10762, 12417],
+      "4": [8996, 10996, 12995, 14994],
+      "5": [10541, 12886, 15229, 17572],
+      "6": [11948, 14604, 17259, 19914],
+      "7": [13352, 16322, 19290, 22257],
+      "8": [14618, 17868, 21117, 24366],
+      "9": [15743, 19243, 22742, 26240]
+    },
+    "perExtraPerson": [1125, 1374, 1624, 1874]
+  },
+
+  "childPoints": {
+    "source": "childPoints",
+    "taxYear": 2026,
+    "verified": false,
+    "pointValueMonthly": 242,
+    "pointValueYearly": 2904,
+    "note": "הגיל הוא הגיל שהילד מגיע אליו במהלך שנת המס. ״אם״ = ההורה שמקבל את קצבת הילדים. האם יכולה לדחות נקודה אחת משנת הלידה לשנה שאחריה.",
+    "byAge": [
+      { "from": 0, "to": 0, "mother": 2.5, "father": 2.5 },
+      { "from": 1, "to": 2, "mother": 4.5, "father": 4.5 },
+      { "from": 3, "to": 3, "mother": 3.5, "father": 3.5 },
+      { "from": 4, "to": 5, "mother": 2.5, "father": 2.5 },
+      { "from": 6, "to": 17, "mother": 2, "father": 1 },
+      { "from": 18, "to": 18, "mother": 0.5, "father": 0 }
+    ]
+  },
+
+  "daycare": {
+    "source": "daycare",
+    "schoolYear": "תשפ״ז",
+    "verified": true,
+    "note": "נוסחת ההכנסה לנפש, היקפי העבודה המינימליים והפחתות הדרגה לקוחים ממבחני התמיכה. טבלת המעבר מהכנסה לנפש לדרגה לא פורסמה כטקסט, ולכן הדרגה עצמה נבדקת בסימולטור הרשמי.",
+    "minimum": {
+      "workIncome": 3653,
+      "workIncomeReduced": 3044,
+      "studyHours": 24,
+      "studyHoursReduced": 20,
+      "unemploymentIncome": 2100,
+      "reducedWhen": "משפחה חד־הורית או 3 פעוטות ומעלה במסגרת"
+    },
+    "reservistDays": 60,
+    "reservistYear": 2025,
+    "tiers": null
+  }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>הטפסים שלכם - זכות AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:"#1e40af","on-surface":"#131b2e","on-surface-variant":"#444653"}}}}</script>
+<style>
+body{font-family:'Rubik',sans-serif;background:#f8fafc;color:#131b2e}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:1rem;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.pill{display:inline-flex;align-items:center;gap:.25rem;padding:.25rem .625rem;border-radius:9999px;font-size:.75rem;font-weight:500;white-space:nowrap}
+.muted{background:#F1F5F9;color:#334155}
+.ms{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;line-height:1;display:inline-block}
+.line{height:5px;border-radius:3px;background:#E2E8F0}.fill{background:#BFDBFE}
+</style>
+</head>
+<body class="flex justify-center min-h-screen antialiased">
+<div class="w-full max-w-md min-h-screen flex flex-col relative pb-28">
+<header class="bg-white shadow-sm sticky top-0 z-40">
+  <div class="flex items-center gap-2 px-4 h-14">
+    <a href="05-results.html" aria-label="חזרה" class="p-1 text-on-surface-variant"><span class="ms text-[24px]">arrow_forward</span></a>
+    <h1 class="text-base font-bold">הטפסים שלכם</h1>
+  </div>
+</header>
+
+<main class="flex-1 px-4 py-5 flex flex-col gap-4">
+  <h2 class="text-xl font-bold">הטפסים מוכנים לחתימה שלכם</h2>
+
+  <!-- Form 101 PDF -->
+  <section class="card p-4 flex flex-col gap-3">
+    <div class="flex justify-between items-center gap-2">
+      <h3 class="font-bold">טופס 101 – רשות המסים</h3>
+      <span class="pill muted"><span class="ms text-[14px]">picture_as_pdf</span>PDF</span>
+    </div>
+    <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex gap-3" aria-label="תצוגה מקדימה של טופס 101">
+      <div class="w-24 shrink-0 bg-white border border-slate-300 rounded-md p-2 flex flex-col gap-1.5 shadow-sm">
+        <div class="line w-3/4 self-end"></div><div class="line fill"></div><div class="line w-2/3 fill self-end"></div><div class="line"></div><div class="line fill w-5/6 self-end"></div><div class="line"></div><div class="line fill w-1/2 self-end"></div><div class="line"></div>
+        <div class="text-[7px] text-[#92400E] bg-[#FFFBEB] rounded px-1 text-center mt-1">לא להגשה – עמוד הוראות</div>
+      </div>
+      <ul class="text-xs text-on-surface-variant flex flex-col gap-1 self-center">
+        <li>שדות שמילאנו מסומנים בכחול</li>
+        <li>פרטים אישיים, ילדים, סעיף 16</li>
+        <li>בכל עמוד: פס הסתייגות</li>
+      </ul>
+    </div>
+    <div class="rounded-xl bg-[#ECFDF5] text-[#065F46] p-3 flex gap-2 items-start" role="status">
+      <span class="ms text-[22px] text-[#059669]">verified_user</span>
+      <div>
+        <p class="font-semibold text-sm">בדיקה חוזרת: 100/100</p>
+        <p class="text-xs">קראנו את הטופס שנוצר והשווינו לכל מסמך ותשובה. לא נמצאו פערים.</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+      <button class="h-[48px] bg-primary text-white rounded-xl text-sm font-medium flex items-center justify-center gap-1"><span class="ms text-[20px]">download</span>הורדת PDF</button>
+      <button class="h-[48px] bg-[#EFF6FF] text-primary border border-[#BFDBFE] rounded-xl text-sm font-medium flex items-center justify-center gap-1"><span class="ms text-[20px]">checklist</span>הוראות הגשה</button>
+    </div>
+  </section>
+
+  <!-- Online-only form -->
+  <section class="card p-4 flex flex-col gap-3">
+    <div class="flex justify-between items-center gap-2">
+      <h3 class="font-bold">הנחה בארנונה – העירייה</h3>
+      <span class="pill muted"><span class="ms text-[14px]">language</span>טופס מקוון</span>
+    </div>
+    <p class="text-sm text-on-surface-variant">אין טופס PDF רשמי. אלה הערכים להעתקה לאתר העירייה:</p>
+    <dl class="flex flex-col divide-y divide-slate-200 text-sm">
+      <div class="flex justify-between items-center py-2"><dt class="text-on-surface-variant">שם מלא</dt><dd class="flex items-center gap-2 font-medium">ישראל ישראלי<button aria-label="העתקת שם מלא" class="text-primary"><span class="ms text-[18px]">content_copy</span></button></dd></div>
+      <div class="flex justify-between items-center py-2"><dt class="text-on-surface-variant">ת"ז</dt><dd class="flex items-center gap-2 font-medium tabular-nums">123456782<button aria-label="העתקת מספר זהות" class="text-primary"><span class="ms text-[18px]">content_copy</span></button></dd></div>
+      <div class="flex justify-between items-center py-2"><dt class="text-on-surface-variant">ימי שירות 2025</dt><dd class="flex items-center gap-2 font-medium tabular-nums">64<button aria-label="העתקת ימי שירות" class="text-primary"><span class="ms text-[18px]">content_copy</span></button></dd></div>
+    </dl>
+    <a href="#" class="h-[48px] border border-[#64748B] text-on-surface rounded-xl text-sm font-medium flex items-center justify-center gap-1"><span class="ms text-[20px]">open_in_new</span>לאתר העירייה</a>
+  </section>
+
+  <!-- Audit with issue (example state) -->
+  <section class="card p-4 flex flex-col gap-2">
+    <p class="text-xs text-on-surface-variant">דוגמה: כשהבדיקה החוזרת מוצאת פער</p>
+    <div class="rounded-xl bg-[#FFFBEB] text-[#92400E] p-3 flex gap-2 items-start" role="status">
+      <span class="ms text-[22px] text-[#D97706]">warning</span>
+      <div>
+        <p class="font-semibold text-sm">בדיקה חוזרת: 75/100</p>
+        <p class="text-xs">מספר ת"ז לא תקין (ספרת ביקורת). בדקו ותקנו לפני חתימה.</p>
+        <button class="mt-2 text-xs font-medium underline">לתיקון הנתון</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="flex gap-2 items-start text-sm text-on-surface-variant px-1">
+    <span class="ms text-[20px] text-primary">draw</span>
+    <p>המערכת לא חותמת ולא מגישה. אתם חותמים ומגישים בעצמכם.</p>
+  </div>
+</main>
+
+<div class="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-200 max-w-md mx-auto px-4 py-2">
+  <p class="text-[11px] text-center text-[#64748B]">המידע אינו ייעוץ משפטי או מס. הזכאות הסופית נקבעת על ידי הגוף המוסמך.</p>
+</div>
+</div>
+</body></html>

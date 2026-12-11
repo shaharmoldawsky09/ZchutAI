@@ -1,0 +1,124 @@
+{
+  "updated": "2026-12-10",
+  "forms": [
+    {
+      "id": "form101",
+      "track": ["A", "B"],
+      "title": "טופס 101 – כרטיס עובד ובקשה להקלה ולתיאום מס (שנת המס 2026)",
+      "authority": "רשות המסים",
+      "kind": "pdf",
+      "pdf": "forms/101.pdf",
+      "officialUrl": "https://www.gov.il/he/service/itc101",
+      "benefits": ["child-points", "reservist-points"],
+      "required": ["firstName", "lastName", "idNumber", "street", "city", "employerName", "parentRole", "children", "childrenDetails"],
+      "instructions": [
+        "בדקו את כל הפרטים בטופס, והשלימו בכתב יד את מה שנשאר ריק (מצב משפחתי, פרטי הכנסות אחרות, סעיפים נוספים שרלוונטיים לכם).",
+        "חתמו ותארכו בתחתית העמוד השני (חלק י׳ – הצהרה). ZchutAI לא חותם בשמכם.",
+        "צרפו צילום תעודת זהות כולל ספח, ואם סימנתם שירות מילואים כלוחם – גם אישור צה״ל.",
+        "מסרו את הטופס למחלקת השכר אצל המעסיק. את דף ההנחיות הזה אין צורך להגיש."
+      ],
+      "fields": [
+        { "key": "taxYear", "page": 1, "type": "boxes", "x": 232, "y": 748, "step": 11, "size": 10 },
+        { "key": "employerName", "page": 1, "x": 537, "y": 661, "maxWidth": 105 },
+        { "key": "employerTaxIdTail", "page": 1, "type": "boxes", "x": 47, "y": 661, "step": 9.4 },
+        { "key": "idNumber", "page": 1, "type": "boxes", "x": 441.5, "y": 607, "step": 10.9 },
+        { "key": "lastName", "page": 1, "x": 428, "y": 607, "maxWidth": 105 },
+        { "key": "firstName", "page": 1, "x": 308, "y": 607, "maxWidth": 62 },
+        { "key": "street", "page": 1, "x": 365, "y": 585, "maxWidth": 130 },
+        { "key": "city", "page": 1, "x": 228, "y": 585, "maxWidth": 95 },
+        { "key": "child{i}Custody", "page": 1, "type": "check", "x": 527, "y": 439, "repeat": 9, "dy": -21.6, "size": 8 },
+        { "key": "child{i}Allowance", "page": 1, "type": "check", "x": 518, "y": 439, "repeat": 9, "dy": -21.6, "size": 8 },
+        { "key": "child{i}Name", "page": 1, "x": 512, "y": 440, "repeat": 9, "dy": -21.6, "maxWidth": 64 },
+        { "key": "child{i}Id", "page": 1, "type": "boxes", "x": 349.5, "y": 440, "step": 11, "repeat": 9, "dy": -21.6 },
+        { "key": "child{i}BirthDate", "page": 1, "x": 298, "y": 440, "align": "center", "repeat": 9, "dy": -21.6 },
+        { "key": "i7Main", "page": 2, "type": "check", "x": 513, "y": 624 },
+        { "key": "i7Born", "page": 2, "type": "check", "x": 500, "y": 602, "size": 8 },
+        { "key": "i7CountBorn", "page": 2, "x": 378, "y": 603, "align": "center" },
+        { "key": "i7Age1to2", "page": 2, "type": "check", "x": 500, "y": 590, "size": 8 },
+        { "key": "i7CountAge1to2", "page": 2, "x": 287, "y": 592, "align": "center" },
+        { "key": "i7Age3", "page": 2, "type": "check", "x": 500, "y": 578, "size": 8 },
+        { "key": "i7CountAge3", "page": 2, "x": 328, "y": 580, "align": "center" },
+        { "key": "i7Age4to5", "page": 2, "type": "check", "x": 257, "y": 600, "size": 8 },
+        { "key": "i7CountAge4to5", "page": 2, "x": 52, "y": 602, "align": "center" },
+        { "key": "i7Age6to17", "page": 2, "type": "check", "x": 257, "y": 590, "size": 8 },
+        { "key": "i7CountAge6to17", "page": 2, "x": 49, "y": 592, "align": "center" },
+        { "key": "i8Main", "page": 2, "type": "check", "x": 513, "y": 566 },
+        { "key": "i8Born", "page": 2, "type": "check", "x": 500, "y": 555, "size": 8 },
+        { "key": "i8CountBorn", "page": 2, "x": 378, "y": 556, "align": "center" },
+        { "key": "i8Age1to2", "page": 2, "type": "check", "x": 500, "y": 543, "size": 8 },
+        { "key": "i8CountAge1to2", "page": 2, "x": 287, "y": 545, "align": "center" },
+        { "key": "i8Age3", "page": 2, "type": "check", "x": 500, "y": 531, "size": 8 },
+        { "key": "i8CountAge3", "page": 2, "x": 328, "y": 533, "align": "center" },
+        { "key": "i8Age4to5", "page": 2, "type": "check", "x": 257, "y": 553, "size": 8 },
+        { "key": "i8CountAge4to5", "page": 2, "x": 52, "y": 555, "align": "center" },
+        { "key": "i8Age6to17", "page": 2, "type": "check", "x": 257, "y": 543, "size": 8 },
+        { "key": "i8CountAge6to17", "page": 2, "x": 49, "y": 545, "align": "center" },
+        { "key": "i7Age18", "page": 2, "type": "check", "x": 257, "y": 579, "size": 8 },
+        { "key": "i7CountAge18", "page": 2, "x": 88, "y": 581, "align": "center" },
+        { "key": "item16", "page": 2, "type": "check", "x": 515, "y": 381 },
+        { "key": "reserveDays", "page": 2, "x": 352, "y": 385, "align": "center" }
+      ]
+    },
+    {
+      "id": "arnona-income",
+      "track": ["B"],
+      "title": "בקשה להנחה בארנונה לפי מבחן הכנסה",
+      "authority": "הרשות המקומית",
+      "kind": "online-only",
+      "officialUrl": "https://www.raanana.muni.il/residents/arnona/discounts/",
+      "benefits": ["arnona-income"],
+      "required": ["firstName", "lastName", "idNumber", "street", "city", "arnonaAccount", "householdSize", "householdIncome"],
+      "instructions": [
+        "ברעננה, כמו ברוב הרשויות, הבקשה מוגשת בטופס מקוון באתר העירייה. בדקו באתר הרשות שלכם.",
+        "העתיקו לטופס את הערכים שמופיעים כאן.",
+        "צרפו תלושי שכר של כל בני הבית לחודשים הנדרשים (בדרך כלל אוקטובר–דצמבר של השנה הקודמת), או שומת מס לעצמאים.",
+        "ההנחה אינה חובה על הרשות, ושיעורה הסופי נקבע על ידה."
+      ]
+    },
+    {
+      "id": "arnona-reserve",
+      "track": ["A"],
+      "title": "בקשה להנחה בארנונה למשרתי מילואים",
+      "authority": "הרשות המקומית",
+      "kind": "online-only",
+      "officialUrl": "https://www.raanana.muni.il/residents/arnona/discounts/",
+      "benefits": ["arnona"],
+      "required": ["firstName", "lastName", "idNumber", "street", "city", "arnonaAccount", "days2026"],
+      "instructions": [
+        "הגישו את הבקשה בטופס המקוון באתר הרשות המקומית.",
+        "צרפו את אישור 3010 מאתר המילואים.",
+        "שיעור ההנחה והתנאים נקבעים בצו הארנונה של כל רשות."
+      ]
+    },
+    {
+      "id": "daycare",
+      "track": ["B"],
+      "title": "בקשה לקביעת דרגת זכאות לסבסוד מעונות יום ומשפחתונים",
+      "authority": "משרד העבודה",
+      "kind": "online-only",
+      "officialUrl": "https://www.gov.il/he/departments/topics/daycare-labor/govil-landing-page",
+      "benefits": ["daycare"],
+      "required": ["maritalStatus", "children", "parent1Income", "parent1Status", "parent2Income", "parent2Status"],
+      "instructions": [
+        "הבקשה מוגשת במערכת המקוונת של משרד העבודה, דרך המעון או המשפחתון.",
+        "את הדרגה המדויקת בודקים בסימולטור הרשמי: daycareeligibilitysimulator.labor.gov.il",
+        "צרפו תלושי שכר של שני ההורים ואישורי לימודים לפי העניין, ואם אחד ההורים שירת 60 ימי מילואים ב-2025 – גם אישור צה״ל."
+      ]
+    },
+    {
+      "id": "assistance-fund",
+      "track": ["A"],
+      "title": "קרן הסיוע למשרתי מילואים – מענקי הוצאות מיוחדות ואובדן הכנסה",
+      "authority": "צה״ל – קרן הסיוע",
+      "kind": "online-only",
+      "officialUrl": "https://www.miluim.idf.il/",
+      "benefits": ["camps", "birth-leave", "moving", "therapy", "special-needs"],
+      "required": ["days2026"],
+      "instructions": [
+        "בקשות לקרן הסיוע מוגשות באתר המילואים, באזור האישי.",
+        "צרפו קבלות על ההוצאות ואת אישור 3010.",
+        "הסכומים מוצגים כאן לפי מדיניות 2026; האישור הסופי בידי הקרן."
+      ]
+    }
+  ]
+}

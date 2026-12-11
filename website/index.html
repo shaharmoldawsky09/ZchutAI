@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZchutAI – כל שקל שמגיע לכם, בלי בירוקרטיה</title>
+<meta name="description" content="ZchutAI הוא עוזר בירוקרטי אישי מבוסס AI שמאתר את הזכויות שמגיעות לכם מהמדינה, מהעירייה ומרשות המסים, וממלא בשבילכם את הטפסים הרשמיים – מוכנים לחתימה ולהגשה.">
+<meta property="og:title" content="ZchutAI – כל שקל שמגיע לכם, בלי בירוקרטיה">
+<meta property="og:description" content="איתור זכויות בחינם וטפסים רשמיים ממולאים בלחיצת כפתור. למשרתי מילואים ולמשפחות.">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" type="image/svg+xml" href="assets/logo/b-palm-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script src="assets/theme.js"></script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  html, body { overflow-x: clip; }
+  body { font-feature-settings: "kern"; }
+  .num { font-variant-numeric: tabular-nums; }
+  .ms { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+  .ms-fill { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+  .btn-press:active { transform: scale(0.98); }
+  details > summary { list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(180deg); }
+  .dash-zone { background-image: linear-gradient(90deg, #1E40AF 50%, transparent 50%), linear-gradient(90deg, #1E40AF 50%, transparent 50%), linear-gradient(0deg, #1E40AF 50%, transparent 50%), linear-gradient(0deg, #1E40AF 50%, transparent 50%); background-repeat: repeat-x, repeat-x, repeat-y, repeat-y; background-size: 10px 1.5px, 10px 1.5px, 1.5px 10px, 1.5px 10px; background-position: 0 0, 0 100%, 0 0, 100% 0; animation: dash 1s linear infinite; }
+  @keyframes dash { to { background-position: 10px 0, -10px 100%, 0 -10px, 100% 10px; } }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .floaty { animation: floaty 6s ease-in-out infinite; }
+  .floaty-2 { animation: floaty 7s ease-in-out infinite 1.2s; }
+  @media (prefers-reduced-motion: reduce) { .floaty, .floaty-2, .dash-zone { animation: none; } html { scroll-behavior: auto; } }
+  :focus-visible { outline: 3px solid rgba(30,64,175,0.45); outline-offset: 2px; border-radius: 8px; }
+</style>
+</head>
+<body class="bg-canvas text-ink font-sans antialiased">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded-xl focus:shadow-l2">דלגו לתוכן</a>
+
+<!-- ============ HEADER ============ -->
+<header class="sticky top-0 z-50 bg-canvas/85 backdrop-blur-xl border-b border-line/70">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    
+      <img src="assets/logo/b-palm-lockup.svg" alt="ZchutAI – זכות-AI" class="h-10 w-auto">
+    <nav class="hidden lg:flex items-center gap-5 whitespace-nowrap text-[15px] font-medium text-ink-muted" aria-label="ניווט ראשי">
+      <a href="check.html" class="text-brand hover:text-brand-deep transition-colors">בדיקת זכאות</a>
+      <a href="apply.html" class="text-brand hover:text-brand-deep transition-colors">הפקת טפסים</a>
+      <a href="students.html" class="hover:text-brand transition-colors">לסטודנטים</a>
+      <a href="#how" class="hover:text-brand transition-colors">איך זה עובד</a>
+      <a href="#who" class="hover:text-brand transition-colors">למי זה מתאים</a>
+      <a href="#trust" class="hover:text-brand transition-colors">אמינות ופרטיות</a>
+      <a href="#pricing" class="hover:text-brand transition-colors">מחירים</a>
+      <a href="#faq" class="hover:text-brand transition-colors">שאלות נפוצות</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="#join" class="btn-press hidden sm:inline-flex items-center h-11 px-5 rounded-xl bg-brand text-white font-semibold text-[15px] hover:bg-brand-deep transition-colors">הצטרפו לרשימת ההמתנה</a>
+      <button id="menuBtn" class="lg:hidden w-11 h-11 grid place-items-center rounded-xl hover:bg-fill" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="mobileNav">
+        <span class="ms text-[26px]">menu</span>
+      </button>
+    </div>
+  </div>
+  <nav id="mobileNav" class="lg:hidden hidden border-t border-line bg-white" aria-label="ניווט במובייל">
+    <div class="px-4 py-3 flex flex-col text-[16px] font-medium">
+      <a href="check.html" class="py-3 border-b border-line text-brand">בדיקת זכאות למילואים</a>
+      <a href="apply.html" class="py-3 border-b border-line text-brand">הפקת טפסים מוכנים לחתימה</a>
+      <a href="students.html" class="py-3 border-b border-line">זכויות לסטודנטים</a>
+      <a href="#how" class="py-3 border-b border-line">איך זה עובד</a>
+      <a href="#who" class="py-3 border-b border-line">למי זה מתאים</a>
+      <a href="#trust" class="py-3 border-b border-line">אמינות ופרטיות</a>
+      <a href="#pricing" class="py-3 border-b border-line">מחירים</a>
+      <a href="#faq" class="py-3 border-b border-line">שאלות נפוצות</a>
+      <a href="#join" class="mt-3 mb-1 h-12 rounded-xl bg-brand text-white font-semibold grid place-items-center">הצטרפו לרשימת ההמתנה</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section id="top" class="relative overflow-hidden">
+  <div class="absolute inset-0 -z-10" aria-hidden="true">
+    <div class="absolute -top-32 -start-24 w-[520px] h-[520px] rounded-full bg-brand/10 blur-3xl"></div>
+    <div class="absolute top-40 -end-32 w-[460px] h-[460px] rounded-full bg-money-3/15 blur-3xl"></div>
+  </div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 md:pt-20 md:pb-24 grid md:grid-cols-[1.1fr_1fr] gap-12 md:gap-8 items-center">
+    <div>
+      <span class="inline-flex items-center gap-2 rounded-full bg-white border border-line shadow-l1 ps-2 pe-3.5 py-1.5 text-[13px] font-medium text-ink-muted">
+        <span class="w-6 h-6 rounded-full bg-money-soft grid place-items-center"><span class="ms ms-fill text-[15px] text-money">rocket_launch</span></span>
+        בקרוב ב-App Store וב-Google Play
+      </span>
+      <h1 class="mt-6 text-[38px] leading-[1.15] sm:text-5xl sm:leading-[1.12] lg:text-[58px] font-bold tracking-tight">
+        כל שקל שמגיע לכם.<br>
+        <span class="text-money">בלי בירוקרטיה.</span>
+      </h1>
+      <p class="mt-5 text-lg sm:text-xl leading-relaxed text-ink-muted max-w-xl">
+        ZchutAI הוא עוזר בירוקרטי אישי שמאתר את הזכויות שמגיעות לכם מהמדינה, מהעירייה ומרשות המסים – וממלא בשבילכם את הטפסים הרשמיים, מוכנים לחתימה ולהגשה.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <a href="check.html" class="btn-press inline-flex items-center justify-center gap-2 h-[52px] px-7 rounded-xl bg-brand text-white font-semibold text-[16px] hover:bg-brand-deep transition-colors shadow-l2">
+          בדקו מה מגיע לכם – בחינם
+          <span class="ms text-[20px]">arrow_back</span>
+        </a>
+        <a href="#how" class="btn-press inline-flex items-center justify-center gap-2 h-[52px] px-7 rounded-xl bg-brand-soft text-brand border border-brand-line font-semibold text-[16px] hover:bg-white transition-colors">
+          <span class="ms text-[20px]">play_circle</span>
+          איך זה עובד
+        </a>
+      </div>
+      <ul class="mt-9 grid grid-cols-1 sm:grid-cols-3 gap-3 text-[14px] font-medium text-ink-2">
+        <li class="flex items-center gap-2"><span class="ms ms-fill text-money text-[20px]">verified</span>בדיקת זכאות בחינם</li>
+        <li class="flex items-center gap-2"><span class="ms ms-fill text-money text-[20px]">calculate</span>0% הזיות בחישוב</li>
+        <li class="flex items-center gap-2"><span class="ms ms-fill text-money text-[20px]">lock</span>הצפנת AES-256</li>
+      </ul>
+    </div>
+
+    <!-- Phone mockup: eligibility dashboard -->
+    <div class="relative flex justify-center" aria-label="תצוגה מקדימה של דשבורד הזכאויות באפליקציה" role="img">
+      <div class="relative w-[300px] sm:w-[320px]">
+        <div class="rounded-[46px] bg-ink p-[10px] shadow-phone">
+          <div class="relative rounded-[37px] bg-canvas overflow-hidden h-[620px]">
+            <div class="absolute top-2.5 left-1/2 -translate-x-1/2 w-24 h-6 rounded-full bg-ink z-10"></div>
+            <!-- status + app header -->
+            <div class="pt-11 px-4 pb-3 bg-white/90 border-b border-line flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <img src="assets/logo/b-palm-icon.svg" alt="" class="w-7 h-7">
+                <span class="text-[13px] font-bold">דשבורד זכאות</span>
+              </div>
+              <span class="inline-flex items-center gap-1 rounded-full bg-money-soft border border-money-line text-money-text text-[10px] font-medium px-2 py-0.5"><span class="ms text-[12px]">face</span>Face ID פעיל</span>
+            </div>
+            <div class="p-3.5 space-y-3">
+              <!-- total card -->
+              <div class="rounded-[20px] bg-white border border-line p-4 shadow-glow">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-[11px] text-ink-muted leading-snug">סך הזכאויות שאותרו<br>לשנה הנוכחית</p>
+                  <span class="rounded-full bg-money-soft border border-money-line text-money-text text-[9.5px] font-medium px-2 py-0.5 whitespace-nowrap">0% הזיות · מנוע דטרמיניסטי</span>
+                </div>
+                <p class="mt-2 num text-[34px] font-bold text-money leading-none"><span class="text-[22px] align-top">₪</span>12,880</p>
+                <div class="mt-3 flex h-2 rounded-full overflow-hidden gap-0.5">
+                  <span class="bg-money" style="width:51%"></span><span class="bg-brand" style="width:45%"></span><span class="bg-brand-line" style="width:4%"></span>
+                </div>
+                <div class="mt-2 flex justify-between text-[9.5px] text-ink-faint"><span>מעון 51%</span><span>מס 45%</span><span>ארנונה 4%</span></div>
+              </div>
+              <!-- benefit rows -->
+              <div class="rounded-2xl bg-white border border-line p-3 shadow-l1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 shrink-0 rounded-xl bg-brand-soft grid place-items-center"><span class="ms text-brand text-[18px]">apartment</span></span>
+                    <div class="min-w-0"><p class="text-[12px] font-semibold truncate">ארנונה – עד 5%</p><p class="text-[10px] text-ink-faint">משרת מילואים פעיל</p></div>
+                  </div>
+                  <p class="num text-[14px] font-bold shrink-0">₪480</p>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-white border border-line p-3 shadow-l1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 shrink-0 rounded-xl bg-brand-soft grid place-items-center"><span class="ms text-brand text-[18px]">receipt_long</span></span>
+                    <div class="min-w-0"><p class="text-[12px] font-semibold truncate">רשות המסים – 2 נקודות זיכוי</p><p class="text-[10px] text-ink-faint">טופס 101 מעודכן</p></div>
+                  </div>
+                  <p class="num text-[14px] font-bold shrink-0">₪5,800</p>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-white border border-line p-3 shadow-l1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 shrink-0 rounded-xl bg-brand-soft grid place-items-center"><span class="ms text-brand text-[18px]">child_care</span></span>
+                    <div class="min-w-0"><p class="text-[12px] font-semibold truncate">משרד העבודה – סבסוד מעון</p><p class="text-[10px] text-ink-faint">דרגת סבסוד 3</p></div>
+                  </div>
+                  <p class="num text-[14px] font-bold shrink-0">₪6,600</p>
+                </div>
+              </div>
+              <!-- CTA -->
+              <div class="rounded-xl bg-brand text-white px-3.5 h-12 flex items-center justify-between">
+                <span class="text-[12.5px] font-semibold">הפק 3 טפסים מוכנים לחתימה</span>
+                <span class="ms text-[18px]">arrow_back</span>
+              </div>
+              <p class="text-center text-[9.5px] text-ink-faint">הטפסים מופקים לפי התבניות הרשמיות של הרשויות</p>
+            </div>
+          </div>
+        </div>
+        <!-- floating chips -->
+        <div class="floaty hidden lg:flex absolute top-28 -end-[150px] bg-white rounded-2xl border border-line shadow-l2 px-3 py-2.5 items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full bg-money-soft grid place-items-center"><span class="ms ms-fill text-money text-[18px]">document_scanner</span></span>
+          <span class="text-[12px] leading-tight"><b class="block font-semibold">אישור מילואים 3010</b><span class="text-money-text">אומת · 100% מהימנות</span></span>
+        </div>
+        <div class="floaty-2 hidden lg:flex absolute bottom-32 -start-[150px] bg-white rounded-2xl border border-line shadow-l2 px-3 py-2.5 items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full bg-brand-soft grid place-items-center"><span class="ms text-brand text-[18px]">draw</span></span>
+          <span class="text-[12px] leading-tight"><b class="block font-semibold">טופס 101 מוכן</b><span class="text-ink-faint">ממתין לחתימתך</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section class="bg-ink text-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+    <div class="max-w-2xl">
+      <p class="text-money-3 font-semibold text-[15px]">הבעיה</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold leading-tight">מיליארדי שקלים בזכויות לא ממומשים בישראל – בכל שנה.</h2>
+      <p class="mt-4 text-lg text-slate-300 leading-relaxed">לא כי לא מגיע לכם, אלא כי הדרך לשם עוברת בכמה משרדים, בטפסים מסורבלים ובשפה משפטית שאף אחד לא מבין.</p>
+    </div>
+    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="rounded-2xl bg-ink-2 border border-white/10 p-5">
+        <span class="ms text-[28px] text-money-3">account_tree</span>
+        <h3 class="mt-3 font-semibold text-[17px]">גופים מפוזרים</h3>
+        <p class="mt-1.5 text-[14.5px] text-slate-300 leading-relaxed">ביטוח לאומי, רשות המסים, משרד העבודה והעירייה – כל אחד בנפרד, בלי סנכרון ביניהם.</p>
+      </div>
+      <div class="rounded-2xl bg-ink-2 border border-white/10 p-5">
+        <span class="ms text-[28px] text-money-3">description</span>
+        <h3 class="mt-3 font-semibold text-[17px]">טפסים מסובכים</h3>
+        <p class="mt-1.5 text-[14.5px] text-slate-300 leading-relaxed">טופס 101, הנחות ארנונה ומבחני הכנסה דורשים הבנה של תנאי סף וחישובים מורכבים.</p>
+      </div>
+      <div class="rounded-2xl bg-ink-2 border border-white/10 p-5">
+        <span class="ms text-[28px] text-money-3">percent</span>
+        <h3 class="mt-3 font-semibold text-[17px]">עמלות של 20%–30%</h3>
+        <p class="mt-1.5 text-[14.5px] text-slate-300 leading-relaxed">חברות מיצוי זכויות לוקחות נתח מהכסף שמגיע לכם, ועורך דין לא נגיש לכל אחד.</p>
+      </div>
+      <div class="rounded-2xl bg-ink-2 border border-white/10 p-5">
+        <span class="ms text-[28px] text-money-3">schedule</span>
+        <h3 class="mt-3 font-semibold text-[17px]">אין לכם זמן לזה</h3>
+        <p class="mt-1.5 text-[14.5px] text-slate-300 leading-relaxed">משרתי מילואים והורים צעירים נושאים בעול – ודווקא הם מפספסים את ההטבות שמגיעות להם.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 md:py-28">
+  <div class="text-center max-w-2xl mx-auto">
+    <p class="text-brand font-semibold text-[15px]">איך זה עובד</p>
+    <h2 class="mt-2 text-3xl sm:text-4xl font-bold leading-tight">מהשיחה הראשונה ועד טופס חתום – בארבעה צעדים</h2>
+    <p class="mt-4 text-lg text-ink-muted">בלי לחפש טפסים, בלי לחשב לבד ובלי לחכות על הקו.</p>
+  </div>
+
+  <ol class="mt-14 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+    <!-- step 1 -->
+    <li class="rounded-[20px] bg-white border border-line shadow-l1 p-5 flex flex-col">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-full bg-brand text-white grid place-items-center font-bold num">1</span>
+        <h3 class="font-semibold text-[18px]">מספרים לנו</h3>
+      </div>
+      <p class="mt-2.5 text-[14.5px] text-ink-muted leading-relaxed">שיחה קצרה בעברית פשוטה עם סוכן ה-AI: מילואים, ילדים, הכנסות. אפשר גם להקליט.</p>
+      <div class="mt-5 rounded-2xl bg-canvas border border-line p-3 space-y-2 text-[12px] mt-auto" aria-hidden="true">
+        <div class="flex gap-2 items-end">
+          <span class="w-6 h-6 shrink-0 rounded-full bg-brand grid place-items-center"><span class="ms ms-fill text-white text-[14px]">auto_awesome</span></span>
+          <p class="bg-white border border-line rounded-2xl rounded-br-md px-3 py-2 leading-snug">ספר לי בקצרה על השנה שלך 🙂</p>
+        </div>
+        <p class="bg-brand text-white rounded-2xl rounded-bl-md px-3 py-2 leading-snug ms-8">שירתתי 110 ימי מילואים, ויש לנו שני ילדים קטנים</p>
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          <span class="rounded-full bg-brand-soft border border-brand-line text-brand px-2.5 py-1 font-medium">שירתתי במילואים</span>
+          <span class="rounded-full bg-brand-soft border border-brand-line text-brand px-2.5 py-1 font-medium">יש לי ילדים</span>
+        </div>
+      </div>
+    </li>
+    <!-- step 2 -->
+    <li class="rounded-[20px] bg-white border border-line shadow-l1 p-5 flex flex-col">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-full bg-brand text-white grid place-items-center font-bold num">2</span>
+        <h3 class="font-semibold text-[18px]">מצלמים מסמכים</h3>
+      </div>
+      <p class="mt-2.5 text-[14.5px] text-ink-muted leading-relaxed">אישור 3010, תלושי שכר, ספח ת"ז או שובר ארנונה – מנוע ה-Vision מחלץ את הנתונים לבד.</p>
+      <div class="mt-5 rounded-2xl bg-canvas border border-line p-3 space-y-2 text-[12px] mt-auto" aria-hidden="true">
+        <div class="flex items-center justify-between text-[11px] text-ink-faint"><span>3 מתוך 4 מסמכים נסרקו</span><span class="num">75%</span></div>
+        <div class="h-1.5 rounded-full bg-line overflow-hidden"><div class="h-full w-3/4 bg-money rounded-full"></div></div>
+        <div class="flex items-center justify-between bg-white border border-line rounded-xl px-2.5 py-2">
+          <span class="font-medium">אישור מילואים 3010</span>
+          <span class="rounded-full bg-money-soft border border-money-line text-money-text px-2 py-0.5 text-[10.5px]">אומת</span>
+        </div>
+        <div class="flex items-center justify-between bg-white border border-line rounded-xl px-2.5 py-2">
+          <span class="font-medium">שובר ארנונה</span>
+          <span class="rounded-full bg-warn-soft border border-warn-line text-warn-text px-2 py-0.5 text-[10.5px]">אשרו מס' נכס</span>
+        </div>
+      </div>
+    </li>
+    <!-- step 3 -->
+    <li class="rounded-[20px] bg-white border border-line shadow-l1 p-5 flex flex-col">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-full bg-brand text-white grid place-items-center font-bold num">3</span>
+        <h3 class="font-semibold text-[18px]">רואים מה מגיע לכם</h3>
+      </div>
+      <p class="mt-2.5 text-[14.5px] text-ink-muted leading-relaxed">דשבורד אחד עם כל הזכאויות והחיסכון השנתי – כולל מקור החוק ותנאי הזכאות של כל סעיף.</p>
+      <div class="mt-5 rounded-2xl bg-canvas border border-line p-3 text-[12px] mt-auto" aria-hidden="true">
+        <p class="text-[11px] text-ink-faint">זכאות פוטנציאלית שאותרה</p>
+        <p class="num text-[26px] font-bold text-money leading-tight">₪12,880 <span class="text-[12px] font-medium text-ink-faint">לשנה</span></p>
+        <div class="mt-2 space-y-1.5">
+          <div class="flex justify-between"><span class="text-ink-muted">הנחת ארנונה (עד 5%)</span><span class="num font-semibold">₪480</span></div>
+          <div class="flex justify-between"><span class="text-ink-muted">נקודות זיכוי ממס</span><span class="num font-semibold">₪5,800</span></div>
+          <div class="flex justify-between"><span class="text-ink-muted">סבסוד מעון יום</span><span class="num font-semibold">₪6,600</span></div>
+        </div>
+      </div>
+    </li>
+    <!-- step 4 -->
+    <li class="rounded-[20px] bg-white border border-line shadow-l1 p-5 flex flex-col">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-full bg-money-strong text-white grid place-items-center font-bold num">4</span>
+        <h3 class="font-semibold text-[18px]">חותמים ומגישים</h3>
+      </div>
+      <p class="mt-2.5 text-[14.5px] text-ink-muted leading-relaxed">הטפסים הרשמיים ממולאים, נבדקים ומוכנים. חותמים על המסך ושולחים לעירייה או למעסיק.</p>
+      <div class="mt-5 rounded-2xl bg-canvas border border-line p-3 text-[12px] mt-auto" aria-hidden="true">
+        <div class="bg-white border border-line rounded-xl p-2.5">
+          <div class="flex items-center justify-between"><span class="font-semibold">טופס 101</span><span class="ms text-[16px] text-ink-faint">picture_as_pdf</span></div>
+          <div class="mt-2 space-y-1"><div class="h-1.5 bg-fill rounded w-full"></div><div class="h-1.5 bg-fill rounded w-4/5"></div><div class="h-1.5 bg-fill rounded w-3/5"></div></div>
+          <div class="dash-zone mt-2.5 h-9 rounded-md grid place-items-center text-brand text-[11px] font-medium">חתמו כאן</div>
+        </div>
+        <div class="mt-2 flex items-center gap-1.5 text-money-text font-medium"><span class="ms ms-fill text-money text-[16px]">task_alt</span>בדיקת Auditor עברה בהצלחה</div>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ WHO ============ -->
+<section id="who" class="bg-white border-y border-line">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 md:py-28">
+    <div class="max-w-2xl">
+      <p class="text-brand font-semibold text-[15px]">למי זה מתאים</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold leading-tight">מתחילים במי שנושא בעול</h2>
+      <p class="mt-4 text-lg text-ink-muted">בגרסת ההשקה ZchutAI מתמקדת בשני תחומים שבהם יש הכי הרבה כסף שנשאר על השולחן.</p>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-2 gap-6">
+      <!-- reservists -->
+      <article class="rounded-3xl border border-line bg-canvas p-6 sm:p-8">
+        <div class="flex items-center gap-3">
+          <span class="w-12 h-12 rounded-2xl bg-brand grid place-items-center"><span class="ms ms-fill text-white text-[26px]">military_tech</span></span>
+          <h3 class="text-2xl font-bold">מעטפת מילואים</h3>
+        </div>
+        <ul class="mt-6 space-y-3.5 text-[16px]">
+          <li class="flex gap-3"><span class="ms ms-fill text-money text-[22px] shrink-0">check_circle</span><span><b class="font-semibold">הנחה בארנונה</b> למשרתי מילואים פעילים (צו 8 / שירות שנתי מוגבר)</span></li>
+          <li class="flex gap-3"><span class="ms ms-fill text-money text-[22px] shrink-0">check_circle</span><span><b class="font-semibold">נקודות זיכוי ממס הכנסה</b> להורים משרתים – כולל התאמת טופס 101</span></li>
+          <li class="flex gap-3"><span class="ms ms-fill text-money text-[22px] shrink-0">check_circle</span><span><b class="font-semibold">מענקי קרן הסיוע</b> למשרתי מילואים</span></li>
+        </ul>
+        <div class="mt-7 rounded-2xl bg-white border border-line p-5">
+          <p class="text-[12px] font-medium text-ink-faint">תרחיש לדוגמה</p>
+          <p class="mt-1.5 text-[15px] leading-relaxed"><b class="font-semibold">אלון, 34, רמת גן.</b> נשוי ואב לשניים, מעל 110 ימי מילואים בשנה. לא ידע שמגיעה לו הנחה בארנונה ונקודות זיכוי נוספות כהורה משרת.</p>
+          <div class="mt-4 flex items-center justify-between gap-3 rounded-xl bg-money-soft border border-money-line px-4 py-3">
+            <span class="text-[14px] text-money-text font-medium">שווי משוער של הזכאויות</span>
+            <span class="num text-xl font-bold text-money">₪10,480 <span class="text-[13px] font-medium text-money-strong">לשנה</span></span>
+          </div>
+        </div>
+        <a href="check.html" class="btn-press mt-5 h-[52px] rounded-xl bg-brand text-white font-semibold grid place-items-center hover:bg-brand-deep transition-colors">בדקו את הזכאויות שלכם מהמילואים</a>
+      </article>
+      <!-- families -->
+      <article class="rounded-3xl border border-line bg-canvas p-6 sm:p-8">
+        <div class="flex items-center gap-3">
+          <span class="w-12 h-12 rounded-2xl bg-money grid place-items-center"><span class="ms ms-fill text-white text-[26px]">family_restroom</span></span>
+          <h3 class="text-2xl font-bold">משפחה, ילדים ודיור</h3>
+        </div>
+        <ul class="mt-6 space-y-3.5 text-[16px]">
+          <li class="flex gap-3"><span class="ms ms-fill text-money text-[22px] shrink-0">check_circle</span><span><b class="font-semibold">הנחה בארנונה</b> לפי מבחן הכנסה לנפש</span></li>
+          <li class="flex gap-3"><span class="ms ms-fill text-money text-[22px] shrink-0">check_circle</span><span><b class="font-semibold">נקודות זיכוי</b> להורים לילדים עד גיל 18</span></li>
+          <li class="flex gap-3"><span class="ms ms-fill text-money text-[22px] shrink-0">check_circle</span><span><b class="font-semibold">סבסוד שכר לימוד</b> במעונות יום ומשפחתונים</span></li>
+        </ul>
+        <div class="mt-7 rounded-2xl bg-white border border-line p-5">
+          <p class="text-[12px] font-medium text-ink-faint">תרחיש לדוגמה</p>
+          <p class="mt-1.5 text-[15px] leading-relaxed"><b class="font-semibold">מיה, 29, באר שבע.</b> אמא לתינוק ולילדה בת 3, המעון לוקח חצי מהמשכורת. מעלה תלושי שכר ואישור קבלה למעון – והמערכת מחשבת את דרגת הסבסוד.</p>
+          <div class="mt-4 flex items-center justify-between gap-3 rounded-xl bg-money-soft border border-money-line px-4 py-3">
+            <span class="text-[14px] text-money-text font-medium">המטרה</span>
+            <span class="text-[15px] font-bold text-money-strong">סבסוד מקסימלי + הנחה בארנונה</span>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="mt-6 text-[14px] text-ink-faint">בהמשך: קצבאות ביטוח לאומי, אזרחים ותיקים, החזרי מס מלאים ותמיכה בערבית.</p>
+  </div>
+</section>
+
+<!-- ============ TRUST ============ -->
+<section id="trust" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 md:py-28">
+  <div class="grid lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <p class="text-brand font-semibold text-[15px]">למה אפשר לסמוך על המספרים</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold leading-tight">ה-AI מדבר.<br>מנוע החוקים מחשב.</h2>
+      <p class="mt-5 text-lg text-ink-muted leading-relaxed">מודל השפה עוזר להבין, לשאול ולהסביר – אבל הוא לא מחליט אם מגיע לכם כסף. את החישוב עושה מנוע חוקים דטרמיניסטי שמבוסס על תנאי הזכאות הרשמיים, בלי ניחושים ובלי הזיות.</p>
+      <ul class="mt-7 space-y-4">
+        <li class="flex gap-3.5">
+          <span class="w-10 h-10 shrink-0 rounded-xl bg-brand-soft grid place-items-center"><span class="ms text-brand text-[22px]">rule</span></span>
+          <div><h3 class="font-semibold">מנוע חוקים דטרמיניסטי</h3><p class="text-[15px] text-ink-muted mt-0.5">אותו קלט – אותה תוצאה, תמיד. כל זכאות מוצגת עם מקור החוק ותנאי הסף שעמדתם בהם.</p></div>
+        </li>
+        <li class="flex gap-3.5">
+          <span class="w-10 h-10 shrink-0 rounded-xl bg-brand-soft grid place-items-center"><span class="ms text-brand text-[22px]">fact_check</span></span>
+          <div><h3 class="font-semibold">סוכן ביקורת בלתי תלוי</h3><p class="text-[15px] text-ink-muted mt-0.5">לפני שהטופס משתחרר, סוכן Auditor משווה כל שדה מול מסמכי המקור: שם ות"ז, ימי מילואים, סכומי שכר.</p></div>
+        </li>
+        <li class="flex gap-3.5">
+          <span class="w-10 h-10 shrink-0 rounded-xl bg-brand-soft grid place-items-center"><span class="ms text-brand text-[22px]">visibility</span></span>
+          <div><h3 class="font-semibold">אתם מאשרים כל נתון</h3><p class="text-[15px] text-ink-muted mt-0.5">כשהמערכת לא בטוחה במה שחילצה ממסמך, היא מציגה לכם את המקור לצד הערך – ומבקשת אישור.</p></div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- flow diagram -->
+    <div class="rounded-3xl bg-white border border-line shadow-l2 p-5 sm:p-7" role="img" aria-label="תרשים: מודל השפה ומנוע החוקים פועלים בנפרד, וסוכן ביקורת בודק את הטופס לפני שהוא יוצא">
+      <div class="rounded-2xl bg-canvas border border-line p-4 flex items-center gap-3">
+        <span class="ms text-ink-muted text-[22px]">person</span>
+        <span class="text-[14.5px] font-medium">אתם: שיחה + צילומי מסמכים</span>
+      </div>
+      <div class="flex justify-center py-1.5" aria-hidden="true"><span class="ms text-line text-[28px]">south</span></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-2xl border border-brand-line bg-brand-soft p-4">
+          <span class="ms text-brand text-[24px]">forum</span>
+          <p class="mt-1.5 font-semibold text-[15px]">מודל שפה</p>
+          <p class="text-[13px] text-ink-muted mt-1 leading-snug">מבין, שואל ומסביר. לא מחשב זכאות.</p>
+        </div>
+        <div class="rounded-2xl border border-money-line bg-money-soft p-4">
+          <span class="ms text-money text-[24px]">calculate</span>
+          <p class="mt-1.5 font-semibold text-[15px]">מנוע חוקים</p>
+          <p class="text-[13px] text-ink-muted mt-1 leading-snug">מחשב את הזכאות. 100% דטרמיניסטי.</p>
+        </div>
+      </div>
+      <div class="flex justify-center py-1.5" aria-hidden="true"><span class="ms text-line text-[28px]">south</span></div>
+      <div class="rounded-2xl bg-canvas border border-line p-4 flex items-center gap-3">
+        <span class="ms text-ink-muted text-[22px]">picture_as_pdf</span>
+        <span class="text-[14.5px] font-medium">מילוי הטופס הרשמי</span>
+      </div>
+      <div class="flex justify-center py-1.5" aria-hidden="true"><span class="ms text-line text-[28px]">south</span></div>
+      <div class="rounded-2xl bg-ink text-white p-4 flex items-center justify-between gap-3">
+        <span class="flex items-center gap-3"><span class="ms text-money-3 text-[22px]">fact_check</span><span class="text-[14.5px] font-medium">סוכן Auditor: בדיקה שדה-שדה</span></span>
+        <span class="rounded-full bg-money/20 text-money-3 text-[12px] font-medium px-2.5 py-1 whitespace-nowrap">Audit Passed</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- privacy -->
+  <div class="mt-16 rounded-3xl bg-white border border-line p-6 sm:p-8">
+    <div class="flex items-center gap-3">
+      <span class="w-11 h-11 rounded-2xl bg-ink grid place-items-center"><span class="ms ms-fill text-white text-[22px]">shield_lock</span></span>
+      <h3 class="text-2xl font-bold">המידע שלכם נשאר שלכם</h3>
+    </div>
+    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div><p class="font-semibold flex items-center gap-2"><span class="ms text-brand text-[20px]">enhanced_encryption</span>הצפנה מלאה</p><p class="mt-1 text-[14.5px] text-ink-muted">AES-256 במנוחה ו-TLS 1.3 בתעבורה.</p></div>
+      <div><p class="font-semibold flex items-center gap-2"><span class="ms text-brand text-[20px]">auto_delete</span>מחיקה אחרי 72 שעות</p><p class="mt-1 text-[14.5px] text-ink-muted">תמונות המסמכים נמחקות אחרי הפקת הטפסים, אלא אם בחרתם לשמור אותן בכספת האישית.</p></div>
+      <div><p class="font-semibold flex items-center gap-2"><span class="ms text-brand text-[20px]">person_remove</span>מחיקת חשבון בלחיצה</p><p class="mt-1 text-[14.5px] text-ink-muted">אפשר למחוק את החשבון ואת כל הנתונים בכל רגע.</p></div>
+      <div><p class="font-semibold flex items-center gap-2"><span class="ms text-brand text-[20px]">gavel</span>עמידה בחוק</p><p class="mt-1 text-[14.5px] text-ink-muted">לפי תקנות הגנת הפרטיות (אבטחת מידע), התשע"ז-2017.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARISON ============ -->
+<section class="bg-white border-y border-line">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 md:py-24">
+    <div class="text-center max-w-2xl mx-auto">
+      <p class="text-brand font-semibold text-[15px]">השוואה</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold leading-tight">הכסף שמגיע לכם צריך להגיע אליכם</h2>
+    </div>
+    <div class="relative mt-10 overflow-x-auto -mx-4 px-4">
+      <table class="w-full min-w-[620px] text-[15px] border-separate border-spacing-0">
+        <caption class="sr-only">השוואה בין ZchutAI, חברות מיצוי זכויות ומיצוי עצמאי</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="text-start font-medium text-ink-faint pb-4 pe-4 w-[28%]"></th>
+            <th scope="col" class="pb-4 px-3"><span class="inline-flex flex-col items-center rounded-t-2xl bg-brand text-white px-4 pt-3 pb-2 w-full"><span class="font-bold" dir="ltr">ZchutAI</span></span></th>
+            <th scope="col" class="pb-4 px-3 font-semibold text-ink-2">חברות מיצוי זכויות</th>
+            <th scope="col" class="pb-4 px-3 font-semibold text-ink-2">לבד</th>
+          </tr>
+        </thead>
+        <tbody class="text-center">
+          <tr>
+            <th scope="row" class="text-start font-semibold py-4 pe-4 border-t border-line">עלות</th>
+            <td class="py-4 px-3 border-t border-line bg-brand-soft/60 font-semibold text-money-strong">בדיקה חינם, 19 ₪ לטופס</td>
+            <td class="py-4 px-3 border-t border-line text-ink-muted">20%–30% מהקצבה או המענק</td>
+            <td class="py-4 px-3 border-t border-line text-ink-muted">חינם, אבל עולה בזמן</td>
+          </tr>
+          <tr>
+            <th scope="row" class="text-start font-semibold py-4 pe-4 border-t border-line">זמן</th>
+            <td class="py-4 px-3 border-t border-line bg-brand-soft/60 font-semibold">דקות, מהטלפון</td>
+            <td class="py-4 px-3 border-t border-line text-ink-muted">שיחות, פגישות והמתנה</td>
+            <td class="py-4 px-3 border-t border-line text-ink-muted">שעות של חיפוש וטפסים</td>
+          </tr>
+          <tr>
+            <th scope="row" class="text-start font-semibold py-4 pe-4 border-t border-line">תמונה מלאה</th>
+            <td class="py-4 px-3 border-t border-line bg-brand-soft/60"><span class="ms ms-fill text-money">check_circle</span><span class="sr-only">כן</span> מדינה, מסים ועירייה</td>
+            <td class="py-4 px-3 border-t border-line text-ink-muted">לרוב תחום אחד</td>
+            <td class="py-4 px-3 border-t border-line text-ink-muted">רק מה שידעתם לחפש</td>
+          </tr>
+          <tr>
+            <th scope="row" class="text-start font-semibold py-4 pe-4 border-t border-line">שקיפות</th>
+            <td class="py-4 px-3 border-t border-line bg-brand-soft/60"><span class="ms ms-fill text-money">check_circle</span><span class="sr-only">כן</span> מקור החוק לכל סעיף</td>
+            <td class="py-4 px-3 border-t border-line text-ink-muted">משתנה</td>
+            <td class="py-4 px-3 border-t border-line text-ink-muted">תלוי בכם</td>
+          </tr>
+          <tr>
+            <th scope="row" class="text-start font-semibold py-4 pe-4 border-y border-line">בדיקת טעויות</th>
+            <td class="py-4 px-3 border-y border-line bg-brand-soft/60 rounded-b-2xl"><span class="ms ms-fill text-money">check_circle</span><span class="sr-only">כן</span> Auditor אוטומטי</td>
+            <td class="py-4 px-3 border-y border-line text-ink-muted">ידנית</td>
+            <td class="py-4 px-3 border-y border-line text-ink-muted"><span class="ms text-ink-faint">remove</span><span class="sr-only">אין</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 md:py-28">
+  <div class="text-center max-w-2xl mx-auto">
+    <p class="text-brand font-semibold text-[15px]">מחירים</p>
+    <h2 class="mt-2 text-3xl sm:text-4xl font-bold leading-tight">בודקים בחינם. משלמים רק על טופס מוכן.</h2>
+    <p class="mt-4 text-lg text-ink-muted">כל מסכי הזכאות והחיסכון הצפוי פתוחים לכולם. תשלום נדרש רק כשמורידים את הטפסים הממולאים.</p>
+  </div>
+  <div class="mt-12 grid md:grid-cols-3 gap-5 items-stretch">
+    <div class="rounded-3xl bg-white border border-line shadow-l1 p-7 flex flex-col">
+      <h3 class="text-xl font-bold">איתור זכויות</h3>
+      <p class="mt-1 text-[14.5px] text-ink-muted">לגלות כמה מגיע לכם</p>
+      <p class="mt-6"><span class="num text-4xl font-bold">חינם</span></p>
+      <ul class="mt-6 space-y-3 text-[15px] flex-1">
+        <li class="flex gap-2.5"><span class="ms text-money text-[20px]">check</span>שיחה עם סוכן ה-AI</li>
+        <li class="flex gap-2.5"><span class="ms text-money text-[20px]">check</span>סריקה ואימות מסמכים</li>
+        <li class="flex gap-2.5"><span class="ms text-money text-[20px]">check</span>דשבורד זכאויות וחיסכון צפוי</li>
+        <li class="flex gap-2.5"><span class="ms text-money text-[20px]">check</span>מקור החוק לכל זכאות</li>
+      </ul>
+      <a href="#join" class="btn-press mt-8 h-[52px] rounded-xl bg-brand-soft text-brand border border-brand-line font-semibold grid place-items-center hover:bg-white transition-colors">הצטרפו לרשימה</a>
+    </div>
+    <div class="relative rounded-3xl bg-white border-2 border-brand shadow-l2 p-7 flex flex-col">
+      <span class="absolute -top-3.5 start-7 rounded-full bg-brand text-white text-[12px] font-semibold px-3 py-1">הכי פשוט להתחיל</span>
+      <h3 class="text-xl font-bold">לפי טופס</h3>
+      <p class="mt-1 text-[14.5px] text-ink-muted">משלמים רק על מה שצריך</p>
+      <p class="mt-6 flex items-baseline gap-1.5"><span class="num text-4xl font-bold">19 ₪</span><span class="text-ink-muted text-[15px]">לטופס</span></p>
+      <ul class="mt-6 space-y-3 text-[15px] flex-1">
+        <li class="flex gap-2.5"><span class="ms text-money text-[20px]">check</span>כל מה שבחינם</li>
+        <li class="flex gap-2.5"><span class="ms text-money text-[20px]">check</span>טופס רשמי ממולא במלואו</li>
+        <li class="flex gap-2.5"><span class="ms text-money text-[20px]">check</span>בדיקת Auditor לפני ההורדה</li>
+        <li class="flex gap-2.5"><span class="ms text-money text-[20px]">check</span>חתימה דיגיטלית והנחיות הגשה</li>
+      </ul>
+      <a href="#join" class="btn-press mt-8 h-[52px] rounded-xl bg-brand text-white font-semibold grid place-items-center hover:bg-brand-deep transition-colors">הצטרפו לרשימה</a>
+    </div>
+    <div class="rounded-3xl bg-white border border-line shadow-l1 p-7 flex flex-col">
+      <h3 class="text-xl font-bold">Pro</h3>
+      <p class="mt-1 text-[14.5px] text-ink-muted">ליווי לאורך כל השנה</p>
+      <p class="mt-6"><span class="text-2xl font-bold">מנוי חודשי או שנתי</span><span class="block text-[13px] text-ink-faint mt-1">המחיר יפורסם בהשקה</span></p>
+      <ul class="mt-6 space-y-3 text-[15px] flex-1">
+        <li class="flex gap-2.5"><span class="ms text-money text-[20px]">check</span>הפקת טפסים ללא הגבלה</li>
+        <li class="flex gap-2.5"><span class="ms text-money text-[20px]">check</span>התראות שנתיות על זכויות ומועדים</li>
+        <li class="flex gap-2.5"><span class="ms text-money text-[20px]">check</span>ליווי שוטף</li>
+        <li class="flex gap-2.5"><span class="ms text-money text-[20px]">check</span>כספת מסמכים מוצפנת</li>
+      </ul>
+      <a href="#join" class="btn-press mt-8 h-[52px] rounded-xl bg-brand-soft text-brand border border-brand-line font-semibold grid place-items-center hover:bg-white transition-colors">הצטרפו לרשימה</a>
+    </div>
+  </div>
+  <p class="mt-6 text-center text-[13.5px] text-ink-faint">תשלום מאובטח ב-Apple Pay, Google Pay או כרטיס אשראי.</p>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="bg-white border-y border-line">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-20 md:py-24">
+    <div class="text-center">
+      <p class="text-brand font-semibold text-[15px]">שאלות נפוצות</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold leading-tight">יש שאלות? יש תשובות.</h2>
+    </div>
+    <div class="mt-10 space-y-3">
+      <details class="group rounded-2xl border border-line bg-canvas open:bg-white open:shadow-l1 transition">
+        <summary class="cursor-pointer flex items-center justify-between gap-4 p-5 font-semibold text-[16.5px]">האם ZchutAI מגישה את הטפסים בשבילי?<span class="chev ms text-ink-faint transition-transform">expand_more</span></summary>
+        <p class="px-5 pb-5 -mt-1 text-[15.5px] text-ink-muted leading-relaxed">לא. האפליקציה מאתרת את הזכאויות וממלאת את הטפסים הרשמיים עד הסוף. אתם חותמים על המסך ומגישים בעצמכם – בדוא"ל, בוואטסאפ של הרשות או למעסיק. מצורף מסמך הנחיות שמסביר איך ומתי להגיש.</p>
+      </details>
+      <details class="group rounded-2xl border border-line bg-canvas open:bg-white open:shadow-l1 transition">
+        <summary class="cursor-pointer flex items-center justify-between gap-4 p-5 font-semibold text-[16.5px]">זה ייעוץ משפטי?<span class="chev ms text-ink-faint transition-transform">expand_more</span></summary>
+        <p class="px-5 pb-5 -mt-1 text-[15.5px] text-ink-muted leading-relaxed">לא. ZchutAI היא כלי עזר לאיתור זכויות ולמילוי טפסים, והיא אינה מעניקה ייעוץ משפטי. לכל זכאות מוצגים מקור החוק ותנאי הזכאות, כדי שתוכלו לבדוק בעצמכם.</p>
+      </details>
+      <details class="group rounded-2xl border border-line bg-canvas open:bg-white open:shadow-l1 transition">
+        <summary class="cursor-pointer flex items-center justify-between gap-4 p-5 font-semibold text-[16.5px]">איך אתם יודעים שהחישוב נכון?<span class="chev ms text-ink-faint transition-transform">expand_more</span></summary>
+        <p class="px-5 pb-5 -mt-1 text-[15.5px] text-ink-muted leading-relaxed">את הזכאות מחשב מנוע חוקים דטרמיניסטי – לא מודל השפה – לפי תנאי הסף הרשמיים. אחרי המילוי, סוכן ביקורת נפרד משווה כל שדה בטופס מול מסמכי המקור לפני שהקובץ משתחרר.</p>
+      </details>
+      <details class="group rounded-2xl border border-line bg-canvas open:bg-white open:shadow-l1 transition">
+        <summary class="cursor-pointer flex items-center justify-between gap-4 p-5 font-semibold text-[16.5px]">מה קורה למסמכים שאני מעלה?<span class="chev ms text-ink-faint transition-transform">expand_more</span></summary>
+        <p class="px-5 pb-5 -mt-1 text-[15.5px] text-ink-muted leading-relaxed">הם מוצפנים, ותמונות המסמכים המקוריים נמחקות מהשרת 72 שעות אחרי הפקת הטפסים – אלא אם בחרתם לשמור אותן בכספת האישית המוצפנת. אפשר למחוק את החשבון ואת כל הנתונים בכל רגע.</p>
+      </details>
+      <details class="group rounded-2xl border border-line bg-canvas open:bg-white open:shadow-l1 transition">
+        <summary class="cursor-pointer flex items-center justify-between gap-4 p-5 font-semibold text-[16.5px]">אילו זכויות נבדקות?<span class="chev ms text-ink-faint transition-transform">expand_more</span></summary>
+        <p class="px-5 pb-5 -mt-1 text-[15.5px] text-ink-muted leading-relaxed">בהשקה: הטבות למשרתי מילואים (ארנונה, נקודות זיכוי, קרן הסיוע) והטבות למשפחות (ארנונה לפי מבחן הכנסה, נקודות זיכוי לילדים, סבסוד מעונות יום). בהמשך נרחיב לקצבאות ביטוח לאומי, אזרחים ותיקים והחזרי מס.</p>
+      </details>
+      <details class="group rounded-2xl border border-line bg-canvas open:bg-white open:shadow-l1 transition">
+        <summary class="cursor-pointer flex items-center justify-between gap-4 p-5 font-semibold text-[16.5px]">מתי האפליקציה זמינה?<span class="chev ms text-ink-faint transition-transform">expand_more</span></summary>
+        <p class="px-5 pb-5 -mt-1 text-[15.5px] text-ink-muted leading-relaxed">אנחנו בשלבי פיתוח, לקראת בטא סגורה. הצטרפו לרשימת ההמתנה ותהיו בין הראשונים לקבל גישה – ב-iPhone (iOS 16 ומעלה) וב-Android (12 ומעלה).</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOIN / CTA ============ -->
+<section id="join" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 md:py-28">
+  <div class="relative overflow-hidden rounded-[32px] bg-brand text-white px-6 py-12 sm:px-12 sm:py-16">
+    <div class="absolute -top-24 -end-24 w-80 h-80 rounded-full bg-money-3/25 blur-3xl" aria-hidden="true"></div>
+    <div class="absolute -bottom-32 -start-16 w-96 h-96 rounded-full bg-white/10 blur-3xl" aria-hidden="true"></div>
+    <div class="relative grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2 class="text-3xl sm:text-[40px] font-bold leading-tight">בואו נבדוק מה מגיע לכם.</h2>
+        <p class="mt-4 text-lg text-blue-100 leading-relaxed">הצטרפו לרשימת ההמתנה וקבלו גישה מוקדמת לבטא – לפני כולם.</p>
+        <ul class="mt-6 space-y-2 text-[15px] text-blue-50">
+          <li class="flex items-center gap-2"><span class="ms ms-fill text-money-3 text-[20px]">check_circle</span>בלי התחייבות, בלי כרטיס אשראי</li>
+          <li class="flex items-center gap-2"><span class="ms ms-fill text-money-3 text-[20px]">check_circle</span>עדכון אחד כשנפתחת הגישה</li>
+        </ul>
+      </div>
+      <!-- Submits to a Google Sheet via Apps Script: see apps-script/waitlist.gs and WAITLIST_ENDPOINT below. -->
+      <form id="waitlist" class="rounded-3xl bg-white text-ink p-6 sm:p-7 shadow-l2" novalidate>
+        <div id="formFields" class="space-y-4">
+          <div class="hidden" aria-hidden="true"><label>חברה <input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <div>
+            <label for="name" class="block text-[14px] font-semibold mb-1.5">שם פרטי (לא חובה)</label>
+            <input id="name" name="name" type="text" autocomplete="given-name" class="w-full h-[52px] rounded-xl border-[1.5px] border-ink-faint bg-white px-4 text-[15px] outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 transition" placeholder="למשל: אלון">
+          </div>
+          <div>
+            <label for="email" class="block text-[14px] font-semibold mb-1.5">אימייל</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="emailErr" dir="ltr" class="w-full h-[52px] rounded-xl border-[1.5px] border-ink-faint bg-white px-4 text-[15px] text-right outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 transition" placeholder="name@example.com">
+            <p id="emailErr" class="hidden mt-1.5 text-[13px] text-red-700">נא להזין כתובת אימייל תקינה</p>
+          </div>
+          <fieldset>
+            <legend class="block text-[14px] font-semibold mb-2">מה רלוונטי לכם?</legend>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="cursor-pointer"><input type="radio" name="segment" value="reserve" class="peer sr-only" checked><span class="block text-center rounded-xl border-[1.5px] border-ink-faint py-2.5 text-[14px] font-medium peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-brand peer-focus-visible:ring-4 peer-focus-visible:ring-brand/20 transition">מילואים</span></label>
+              <label class="cursor-pointer"><input type="radio" name="segment" value="family" class="peer sr-only"><span class="block text-center rounded-xl border-[1.5px] border-ink-faint py-2.5 text-[14px] font-medium peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-brand peer-focus-visible:ring-4 peer-focus-visible:ring-brand/20 transition">משפחה</span></label>
+              <label class="cursor-pointer"><input type="radio" name="segment" value="both" class="peer sr-only"><span class="block text-center rounded-xl border-[1.5px] border-ink-faint py-2.5 text-[14px] font-medium peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-brand peer-focus-visible:ring-4 peer-focus-visible:ring-brand/20 transition">שניהם</span></label>
+            </div>
+          </fieldset>
+          <button id="submitBtn" type="submit" class="btn-press w-full h-[52px] rounded-xl bg-money-strong text-white font-semibold text-[16px] hover:bg-money-text transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-wait">
+            <span id="submitLabel">שמרו לי מקום</span>
+            <span id="submitIcon" class="ms text-[20px]">arrow_back</span>
+          </button>
+          <p id="formErr" class="hidden text-[13.5px] text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2" role="alert">משהו השתבש בשליחה. נסו שוב בעוד רגע.</p>
+          <p class="text-[12.5px] text-ink-faint text-center">נשתמש באימייל רק כדי לעדכן על ההשקה.</p>
+        </div>
+        <div id="formDone" class="hidden text-center py-6" role="status" aria-live="polite">
+          <span class="w-14 h-14 mx-auto rounded-full bg-money-soft grid place-items-center"><span class="ms ms-fill text-money text-[32px]">task_alt</span></span>
+          <p class="mt-4 text-xl font-bold">נרשמתם! <span id="doneName"></span></p>
+          <p class="mt-2 text-ink-muted">נעדכן אתכם ברגע שהגישה נפתחת.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="border-t border-line bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      
+        <img src="assets/logo/b-palm-lockup.svg" alt="ZchutAI – זכות-AI" class="h-9 w-auto">
+      <nav class="flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-ink-muted" aria-label="קישורי תחתית">
+        <a href="#how" class="hover:text-brand">איך זה עובד</a>
+        <a href="#pricing" class="hover:text-brand">מחירים</a>
+        <a href="#faq" class="hover:text-brand">שאלות נפוצות</a>
+        <a href="students.html" class="hover:text-brand">זכויות לסטודנטים</a>
+        <a href="#" class="hover:text-brand">מדיניות פרטיות</a>
+        <a href="#" class="hover:text-brand">תנאי שימוש</a>
+        <a href="#" class="hover:text-brand">הצהרת נגישות</a>
+      </nav>
+    </div>
+    <p class="mt-8 text-[12.5px] text-ink-faint leading-relaxed max-w-3xl">ZchutAI היא כלי עזר לאיתור זכויות ולמילוי טפסים ואינה מעניקה ייעוץ משפטי. הסכומים באתר הם להמחשה בלבד ומבוססים על תרחישים לדוגמה; הזכאות בפועל נקבעת על ידי הגוף המוסמך. הגשת הטפסים נעשית על ידי המשתמש.</p>
+    <p class="mt-3 text-[12.5px] text-ink-faint">© <span id="year">2026</span> ZchutAI. כל הזכויות שמורות.</p>
+  </div>
+</footer>
+
+<script>
+  // mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  menuBtn.addEventListener('click', () => {
+    const open = mobileNav.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.querySelector('.ms').textContent = open ? 'close' : 'menu';
+  });
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileNav.classList.add('hidden');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.querySelector('.ms').textContent = 'menu';
+  }));
+
+  // ---- Waitlist → Google Sheet ----
+  // Paste the Apps Script Web app URL (ends with /exec) here. See apps-script/waitlist.gs for setup.
+  const WAITLIST_ENDPOINT = '';
+
+  const form = document.getElementById('waitlist');
+  const btn = document.getElementById('submitBtn');
+  const formErr = document.getElementById('formErr');
+
+  function setLoading(on) {
+    btn.disabled = on;
+    document.getElementById('submitLabel').textContent = on ? 'שולחים…' : 'שמרו לי מקום';
+    const icon = document.getElementById('submitIcon');
+    icon.textContent = on ? 'progress_activity' : 'arrow_back';
+    icon.classList.toggle('animate-spin', on);
+  }
+
+  function showDone() {
+    const name = form.name.value.trim();
+    document.getElementById('doneName').textContent = name ? name + ' 🎉' : '🎉';
+    document.getElementById('formFields').classList.add('hidden');
+    document.getElementById('formDone').classList.remove('hidden');
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    formErr.classList.add('hidden');
+    const email = form.email;
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    document.getElementById('emailErr').classList.toggle('hidden', ok);
+    email.classList.toggle('!border-red-500', !ok);
+    email.classList.toggle('bg-red-50', !ok);
+    email.setAttribute('aria-invalid', String(!ok));
+    if (!ok) { email.focus(); return; }
+
+    if (!WAITLIST_ENDPOINT) {
+      console.warn('WAITLIST_ENDPOINT is not set – sign-up was not saved.');
+      showDone();
+      return;
+    }
+
+    // URL-encoded body = "simple" CORS request (no preflight), which Apps Script supports.
+    const body = new URLSearchParams({
+      name: form.name.value.trim(),
+      email: email.value.trim(),
+      segment: form.segment.value,
+      company: form.company.value,
+      source: location.href.slice(0, 200),
+    });
+
+    setLoading(true);
+    try {
+      const res = await fetch(WAITLIST_ENDPOINT, { method: 'POST', body });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) throw new Error(data.error || res.status);
+      showDone();
+    } catch (err) {
+      console.error('Waitlist submit failed:', err);
+      formErr.classList.remove('hidden');
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

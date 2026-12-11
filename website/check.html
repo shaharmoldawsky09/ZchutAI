@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZchutAI – בדיקת זכאות למשרתי מילואים</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/b-palm-icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script src="assets/theme.js"></script>
+<style>
+  .num { font-variant-numeric: tabular-nums; }
+  .field { width: 100%; height: 52px; border-radius: 12px; border: 1.5px solid #64748B; background: #fff; padding: 0 14px; font-size: 15px; outline: none; }
+  .field:focus { border-color: #1E40AF; box-shadow: 0 0 0 3px rgba(30,64,175,.1); }
+  :focus-visible { outline: 3px solid rgba(30,64,175,.45); outline-offset: 2px; }
+</style>
+</head>
+<body class="bg-canvas text-ink font-sans antialiased">
+<header class="bg-white border-b border-line">
+  <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="index.html"><img src="assets/logo/b-palm-lockup.svg" alt="ZchutAI – זכות-AI" class="h-9 w-auto"></a>
+    <nav class="flex gap-4 text-[14px] font-medium text-brand"><a href="apply.html">הפקת טפסים</a><a href="index.html">חזרה לאתר</a></nav>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-4 py-10">
+  <h1 class="text-3xl sm:text-4xl font-bold">מה מגיע לכם מהמילואים?</h1>
+  <p class="mt-3 text-ink-muted text-lg">העלו טופס 3010 או מלאו את הפרטים בעצמכם. הכל מחושב בדפדפן שלכם, והמסמך והתשובות לא נשלחים לשום מקום.</p>
+
+  <section class="mt-8 rounded-3xl bg-white border border-line shadow-l1 p-5 sm:p-6">
+    <h2 class="text-xl font-bold">1. טופס 3010 (לא חובה)</h2>
+    <p class="mt-1 text-[14.5px] text-ink-muted">PDF או תמונה ברורה. אחרי הקריאה תוכלו לתקן את המספרים.</p>
+    <label class="mt-4 block rounded-2xl border-2 border-dashed border-ink-faint bg-brand-soft p-5 text-center cursor-pointer focus-within:ring-4 focus-within:ring-brand/20">
+      <span class="font-semibold text-brand">בחרו קובץ</span>
+      <input id="file" type="file" accept="application/pdf,image/*" class="sr-only">
+    </label>
+    <p id="fileStatus" class="hidden mt-3 rounded-xl border px-4 py-3 text-[14.5px]" role="status" aria-live="polite"></p>
+  </section>
+
+  <form id="form" class="mt-5 rounded-3xl bg-white border border-line shadow-l1 p-5 sm:p-6">
+    <h2 class="text-xl font-bold">2. הפרטים שלכם</h2>
+    <p class="mt-1 text-[14.5px] text-ink-muted">שדה שתשאירו ריק יופיע בתוצאות כ"חסר מידע".</p>
+    <div class="mt-5 grid sm:grid-cols-2 gap-4">
+      <label class="block text-[14px] font-semibold">ימי מילואים ב-2026 *<input name="days2026" type="number" min="0" max="365" inputmode="numeric" required class="field mt-1.5 font-normal"></label>
+      <label class="block text-[14px] font-semibold">ימי מילואים ב-2025<input name="days2025" type="number" min="0" max="365" inputmode="numeric" class="field mt-1.5 font-normal"></label>
+      <label class="block text-[14px] font-semibold">ימי צו 8 בין 7.10.23 ל-31.12.25<input name="priorOrder8Days" type="number" min="0" max="820" inputmode="numeric" class="field mt-1.5 font-normal"></label>
+      <label class="block text-[14px] font-semibold">מדרג פעילות<select name="tier" class="field mt-1.5 font-normal">
+        <option value="">לא יודע/ת (מוקד 1111, שלוחה 4 ואז 1)</option>
+        <option value="A+">א׳+ (למשל גדודים לוחמים)</option><option value="A">א׳ (חטיבות)</option><option value="B">ב׳ (אוגדות)</option>
+        <option value="C">ג׳ (הגמ״ר)</option><option value="D">ד׳ (הדרכה ואבטחה)</option><option value="E">ה׳ (פיקודים ומטות)</option>
+      </select></label>
+      <label class="block text-[14px] font-semibold">שירות כלוחם?<select name="combat" data-bool class="field mt-1.5 font-normal"><option value="">בחרו</option><option value="yes">כן</option><option value="no">לא</option></select></label>
+      <label class="block text-[14px] font-semibold">תפקיד פיקודי<select name="commandRole" class="field mt-1.5 font-normal">
+        <option value="">בחרו</option><option value="none">אין</option><option value="mm">מ״מ / סמ״פ</option><option value="mp">מ״פ / סמג״ד</option><option value="magad">מג״ד</option>
+      </select></label>
+      <label class="block text-[14px] font-semibold">שכירים?<select name="employee" data-bool class="field mt-1.5 font-normal"><option value="">בחרו</option><option value="yes">כן</option><option value="no">לא</option></select></label>
+      <label class="block text-[14px] font-semibold">סטודנטים?<select name="student" data-bool class="field mt-1.5 font-normal"><option value="">בחרו</option><option value="yes">כן</option><option value="no">לא</option></select></label>
+      <label class="block text-[14px] font-semibold">גיל הילד הצעיר<select name="youngestChildAge" class="field mt-1.5 font-normal">
+        <option value="">בחרו</option><option value="99">אין ילדים עד 18</option><option value="5">מתחת ל-14</option><option value="14">14</option><option value="15">15</option><option value="17">16–18</option>
+      </select></label>
+      <label class="block text-[14px] font-semibold">ילד עם צרכים מיוחדים?<select name="specialNeedsChild" data-bool class="field mt-1.5 font-normal"><option value="">בחרו</option><option value="yes">כן</option><option value="no">לא</option></select></label>
+      <label class="block text-[14px] font-semibold">נולד לכם ילד ב-2026?<select name="birth2026" data-bool class="field mt-1.5 font-normal"><option value="">בחרו</option><option value="yes">כן</option><option value="no">לא</option></select></label>
+      <label class="block text-[14px] font-semibold">עברתם דירה בזמן השירות?<select name="movedDuringService" data-bool class="field mt-1.5 font-normal"><option value="">בחרו</option><option value="yes">כן</option><option value="no">לא</option></select></label>
+    </div>
+    <button type="submit" class="mt-6 w-full h-[52px] rounded-xl bg-brand text-white font-semibold text-[16px] hover:bg-brand-deep">הציגו את הזכאויות שלי</button>
+    <p id="loadError" class="hidden mt-3 text-[14px] text-red-700" role="alert">לא הצלחנו לטעון את רשימת הזכאויות. רעננו את הדף ונסו שוב.</p>
+  </form>
+
+  <section id="results" class="hidden mt-8"></section>
+</main>
+<script type="module" src="js/check.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+{
+  "updated": "2026-11-29",
+  "sources": {
+    "idf": { "authority": "צה״ל – אגף המילואים", "type": "official", "url": "https://www.miluim.idf.il/articles-list/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-2026/" },
+    "btl": { "authority": "ביטוח לאומי", "type": "official", "url": "https://www.btl.gov.il/HaravotBarzel1/KizbeotHB/MiloeimHB/Pages/MsrtimMiloeim.aspx" },
+    "tax": { "authority": "רשות המסים (לפי כל־זכות)", "type": "secondary", "url": "https://www.kolzchut.org.il/he/%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA_%D7%96%D7%99%D7%9B%D7%95%D7%99_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9C%D7%9C%D7%95%D7%97%D7%9E%D7%99_%D7%9E%D7%99%D7%9C%D7%95%D7%90%D7%99%D7%9D" },
+    "arnona": { "authority": "הרשות המקומית (דוגמה: צו הארנונה של רעננה 2026)", "type": "secondary", "url": "https://www.raanana.muni.il/wp-content/uploads/2025/12/%D7%A6%D7%95-%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94-2026.pdf" },
+    "job": { "authority": "חוק (לפי אתר דיני עבודה)", "type": "secondary", "url": "https://www.employment-law.co.il/%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%97%D7%99%D7%99%D7%9C%D7%99-%D7%9E%D7%99%D7%9C%D7%95%D7%90%D7%99%D7%9D-%D7%91-2026-%D7%94%D7%92%D7%A0%D7%94-%D7%9E%D7%A4%D7%A0%D7%99-%D7%A4%D7%99%D7%98%D7%95/" }
+  },
+  "benefits": [
+    { "id": "special-pay", "title": "תגמול מיוחד", "category": "מענקים", "source": "idf",
+      "conditions": [{ "field": "countedDays", "op": ">=", "value": 61, "label": "לפחות 61 ימים (כולל ימי צו 8 מ-7.10.23)" }],
+      "value": { "type": "perDay", "field": "days2026", "after": 60, "rates": { "A+": 133, "A": 113, "B": 86, "C": 60, "D": 40, "E": 30 } },
+      "includeInTotal": true, "howToClaim": "משולם אוטומטית לחשבון הבנק ב-1.5.2027." },
+
+    { "id": "family-increased", "title": "מענק משפחה מוגדל", "category": "משפחה", "source": "idf",
+      "conditions": [
+        { "field": "countedDays", "op": ">=", "value": 40, "label": "לפחות 40 ימים (כולל ימי צו 8 מ-7.10.23)" },
+        { "field": "youngestChildAge", "op": "<=", "value": 14, "label": "ילד עד גיל 14" }],
+      "value": { "type": "perDay", "field": "days2026", "after": 40, "rates": { "A+": 83, "A": 71, "B": 60, "C": 60, "D": 33, "E": 21 } },
+      "includeInTotal": true, "howToClaim": "משולם לפי ימים לאחר צבירת 40 ימי שירות. מדיניות המימוש מתפרסמת באתר המילואים." },
+
+    { "id": "personal-expenses", "title": "מענק הוצאות אישיות", "category": "מענקים", "source": "idf",
+      "conditions": [{ "field": "countedDays", "op": ">=", "value": 40, "label": "לפחות 40 ימים (כולל ימי צו 8 מ-7.10.23)" }],
+      "value": { "type": "perDay", "field": "days2026", "after": 40, "afterHigh": 30, "rates": { "A+": 46, "A": 39, "B": 31, "C": 31, "D": 18, "E": 11 } },
+      "includeInTotal": true, "howToClaim": "מדיניות המימוש מתפרסמת באתר המילואים.",
+      "note": "בעמוד הרשמי מופיעים גם היום ה-31 וגם היום ה-41 כתחילת החישוב, ולכן מוצג טווח." },
+
+    { "id": "household", "title": "מענק כלכלת הבית מוגדל", "category": "מענקים", "source": "idf",
+      "conditions": [
+        { "field": "days2026", "op": ">=", "value": 45, "label": "לפחות 45 ימים ב-2026" },
+        { "field": "tier", "op": "in", "value": ["A+", "A", "B"], "label": "מדרג פעילות א׳+, א׳ או ב׳" }],
+      "value": { "type": "byField", "field": "tier", "amounts": { "A+": 1250, "A": 1065, "B": 815 } },
+      "includeInTotal": true, "howToClaim": "משולם בספטמבר לחשבון הבנק." },
+
+    { "id": "commander", "title": "מענק שנתי למפקדים", "category": "מענקים", "source": "idf",
+      "conditions": [
+        { "field": "commandRole", "op": "in", "value": ["magad", "mp", "mm"], "label": "תפקיד פיקודי תקני" },
+        { "field": "tier", "op": "in", "value": ["A+", "A"], "label": "מדרג א׳+ או א׳" },
+        { "label": "54 ימים בתפקיד פיקודי (סטודנט: 40)", "any": [
+          { "field": "days2026", "op": ">=", "value": 54 },
+          { "all": [{ "field": "student", "op": "==", "value": true }, { "field": "days2026", "op": ">=", "value": 40 }] }] }],
+      "value": { "type": "byField", "field": "commandRole", "amounts": { "magad": 20000, "mp": 10000, "mm": 5000 } },
+      "includeInTotal": true, "howToClaim": "משולם לחשבון הבנק. מותנה בהכשרה, בשיבוץ ובאישור הזרוע." },
+
+    { "id": "fighter-card", "title": "ארנק דיגיטלי (כרטיס Fighter)", "category": "פנאי ורווחה", "source": "idf",
+      "conditions": [
+        { "field": "days2026", "op": ">=", "value": 10, "label": "לפחות 10 ימים ב-2026" },
+        { "field": "tier", "op": "in", "value": ["A+", "A", "B"], "label": "מדרג פעילות א׳+, א׳ או ב׳" }],
+      "value": { "type": "bands", "field": "days2026", "tiers": {
+        "A+": { "rates": [45, 120, 70], "cap": 5000 },
+        "A": { "rates": [40, 100, 60], "cap": 4250 },
+        "B": { "rates": [30, 80, 45], "cap": 3250 } } },
+      "includeInTotal": true, "howToClaim": "נטען לכרטיס, לשימוש באגרות, בפנאי וברווחה." },
+
+    { "id": "vacation", "title": "שובר נופש 2026", "category": "פנאי ורווחה", "source": "idf",
+      "conditions": [{ "field": "days2026", "op": ">=", "value": 45, "label": "לפחות 45 ימים ב-2026" }],
+      "value": { "type": "vacation",
+        "noKids": { "A+": [2630, 58, 3500], "A": [2200, 50, 2950], "B": [1700, 40, 2300], "C": [780, 18, 1050], "D": [780, 18, 1050], "E": [605, 13, 800] },
+        "kids": { "A+": [3375, 75, 4500], "A": [2925, 65, 3900], "B": [2250, 50, 3000], "C": [1020, 22, 1350], "D": [1020, 22, 1350], "E": [760, 16, 1000] } },
+      "includeInTotal": true, "howToClaim": "שובר חד־פעמי, בתוקף עד סוף 2028." },
+
+    { "id": "special-needs", "title": "מענק משפחה מיוחדת", "category": "משפחה", "source": "idf",
+      "conditions": [
+        { "field": "days2026", "op": ">=", "value": 45, "label": "לפחות 45 ימים ב-2026" },
+        { "field": "specialNeedsChild", "op": "==", "value": true, "label": "הורה לילד עם צרכים מיוחדים או הזכאי לגמלת ילד נכה" }],
+      "value": { "type": "fixed", "amount": 2000 },
+      "includeInTotal": true, "howToClaim": "משולם לחשבון הבנק." },
+
+    { "id": "camps", "title": "מימון קייטנות", "category": "משפחה", "source": "idf",
+      "conditions": [
+        { "field": "days2026", "op": ">=", "value": 20, "label": "לפחות 20 ימים ב-2026" },
+        { "field": "tier", "op": "in", "value": ["A+", "A", "B"], "label": "מדרג פעילות א׳+, א׳ או ב׳" },
+        { "field": "youngestChildAge", "op": "<=", "value": 15, "label": "ילד מתחת לגיל 16" }],
+      "value": { "type": "upTo", "byTier": { "A+": 2000, "A": 2000, "B": 1300 } },
+      "howToClaim": "באמצעות קרן הסיוע. נדרשים גם 3 ימי שירות בתקופת חג או 21 ימים בקיץ." },
+
+    { "id": "birth-leave", "title": "מענק חופשת לידה", "category": "משפחה", "source": "idf",
+      "conditions": [
+        { "field": "days2026", "op": ">=", "value": 45, "label": "לפחות 45 ימים ב-2026" },
+        { "field": "birth2026", "op": "==", "value": true, "label": "לידה ב-2026" }],
+      "value": { "type": "upTo", "amount": 10700 },
+      "howToClaim": "באמצעות קרן הסיוע. נדרש שבן/בת הזוג לא חזרו לעבודה 21 ימים לפחות מעבר לתקופת דמי הלידה." },
+
+    { "id": "moving", "title": "סיוע במעבר דירה", "category": "דיור", "source": "idf",
+      "conditions": [
+        { "field": "days2026", "op": ">=", "value": 45, "label": "לפחות 45 ימים ב-2026" },
+        { "field": "tier", "op": "in", "value": ["A+", "A", "B"], "label": "מדרג פעילות א׳+, א׳ או ב׳" },
+        { "field": "movedDuringService", "op": "==", "value": true, "label": "מעבר דירה בזמן השירות" }],
+      "value": { "type": "fixed", "amount": 2500 },
+      "howToClaim": "באמצעות קרן הסיוע. מקוזז מול סיוע קודם." },
+
+    { "id": "therapy", "title": "החזר על טיפול נפשי", "category": "בריאות", "source": "idf",
+      "conditions": [
+        { "field": "days2026", "op": ">=", "value": 50, "label": "לפחות 50 ימים ב-2026" },
+        { "field": "tier", "op": "in", "value": ["A+", "A", "B"], "label": "מדרג פעילות א׳+, א׳ או ב׳" }],
+      "value": { "type": "upTo", "byTier": { "A+": 6000, "A": 5040, "B": 4080 } },
+      "howToClaim": "80% מעלות הטיפול, עד 240 ₪ למפגש. לפי העמוד הרשמי ההגשה טרם נפתחה." },
+
+    { "id": "tuition", "title": "סיוע בשכר לימוד תשפ״ו", "category": "לימודים", "source": "idf",
+      "conditions": [
+        { "field": "student", "op": "==", "value": true, "label": "סטודנט" },
+        { "field": "days2026", "op": ">=", "value": 50, "label": "לפחות 50 ימים" }],
+      "value": { "type": "percent", "byTier": { "A+": 100, "A": 85, "B": 65, "C": 30, "D": 30, "E": 22 }, "of": "משכר הלימוד" },
+      "howToClaim": "מדיניות המימוש מתפרסמת באתר המילואים.",
+      "note": "הימים נספרים בין 23.10.25 ל-30.9.26, ולכן הבדיקה כאן לפי ימי 2026 היא קירוב." },
+
+    { "id": "nii-pay", "title": "תגמול מילואים מביטוח לאומי", "category": "תגמולים", "source": "btl",
+      "conditions": [{ "field": "days2026", "op": ">=", "value": 1, "label": "שירות מילואים ב-2026" }],
+      "value": { "type": "text", "text": "328.76 ₪ עד 1,730.33 ₪ ליום" },
+      "howToClaim": "לשכירים המעסיק מגיש. לסטודנטים ולמי שלא עובדים משולם אוטומטית." },
+
+    { "id": "tax-2026", "title": "נקודות זיכוי ללוחמים – שנת מס 2026", "category": "מס", "source": "tax",
+      "conditions": [
+        { "field": "combat", "op": "==", "value": true, "label": "שירות כלוחם" },
+        { "field": "days2025", "op": ">=", "value": 30, "label": "לפחות 30 ימי מילואים ב-2025" }],
+      "value": { "type": "taxPoints", "field": "days2025", "pointValue": 2904 },
+      "includeInTotal": true, "howToClaim": "לוודא שהנקודות מופיעות בתלוש. אם לא, לעדכן טופס 101 או להגיש בקשה להחזר." },
+
+    { "id": "tax-2027", "title": "נקודות זיכוי ללוחמים – שנת מס 2027", "category": "מס", "source": "tax",
+      "conditions": [
+        { "field": "combat", "op": "==", "value": true, "label": "שירות כלוחם" },
+        { "field": "days2026", "op": ">=", "value": 30, "label": "לפחות 30 ימי מילואים ב-2026" }],
+      "value": { "type": "taxPoints", "field": "days2026", "pointValue": 2904 },
+      "includeInTotal": true, "howToClaim": "יינתנו בשנת 2027 על בסיס אישור צה״ל.",
+      "note": "החישוב לפי שווי נקודה של 2026." },
+
+    { "id": "arnona", "title": "הנחה בארנונה", "category": "דיור", "source": "arnona",
+      "conditions": [{ "field": "days2026", "op": ">=", "value": 1, "label": "משרת מילואים פעיל" }],
+      "value": { "type": "arnona" },
+      "howToClaim": "להגיש לעירייה עם אישור צה״ל. השיעור, המועדים ועצם ההנחה נקבעים בכל רשות." },
+
+    { "id": "job-protection", "title": "הגנה מפני פיטורים", "category": "תעסוקה", "source": "job",
+      "conditions": [
+        { "field": "employee", "op": "==", "value": true, "label": "שכיר" },
+        { "field": "days2026", "op": ">=", "value": 3, "label": "שירות של יותר מיומיים רצופים" }],
+      "value": { "type": "text", "text": "30 ימים לפחות אחרי השירות" },
+      "howToClaim": "פיטורים בתקופה זו מחייבים היתר מוועדת התעסוקה במשרד הביטחון. ייתכנו הארכות בהוראת שעה." }
+  ]
+}
