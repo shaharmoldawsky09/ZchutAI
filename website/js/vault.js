@@ -23,8 +23,9 @@ async function tx(mode, fn) {
   return new Promise((resolve, reject) => {
     const t = db.transaction(STORE, mode);
     const request = fn(t.objectStore(STORE));
-    t.oncomplete = () => resolve(request.result);
-    t.onerror = () => reject(t.error);
+    // An open connection would block deleting the vault, so close it with every transaction.
+    t.oncomplete = () => { db.close(); resolve(request.result); };
+    t.onabort = () => { db.close(); reject(t.error); };
   });
 }
 const idbGet = (k) => tx('readonly', (s) => s.get(k));

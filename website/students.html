@@ -16,9 +16,15 @@
 </head>
 <body class="bg-canvas text-ink font-sans antialiased">
 <header class="bg-white border-b border-line">
-  <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+  <div class="max-w-3xl mx-auto px-4 min-h-[4rem] py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
     <a href="index.html"><img src="assets/logo/b-palm-lockup.svg" alt="ZchutAI – זכות-AI" class="h-9 w-auto"></a>
-    <a href="index.html" class="text-[14px] font-medium text-brand">חזרה לאתר</a>
+    <nav class="flex flex-wrap gap-x-4 gap-y-1 text-[14px] font-medium text-brand" aria-label="ניווט ראשי">
+      <a href="check.html">בדיקת זכאות</a>
+      <a href="benefits.html">הטבות מחברות</a>
+      <a href="apply.html">הפקת טפסים</a>
+      <a href="students.html" aria-current="page" class="underline underline-offset-4">לסטודנטים</a>
+      <a href="index.html">דף הבית</a>
+    </nav>
   </div>
 </header>
 
@@ -469,5 +475,6 @@
     </ul>
   </section>
 </main>
+<script type="module" src="js/a11y.js"></script>
 </body>
 </html>

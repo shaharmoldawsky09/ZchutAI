@@ -72,8 +72,8 @@ function valueHtml(v) {
 
 function card({ benefit, source, status: s, conditions, value }) {
   const badge = s === 'yes'
-    ? '<span class="rounded-full bg-money-soft border border-money-line text-money-text text-[12px] font-medium px-2.5 py-1 whitespace-nowrap">זכאות לפי הנתונים</span>'
-    : '<span class="rounded-full bg-warn-soft border border-warn-line text-warn-text text-[12px] font-medium px-2.5 py-1 whitespace-nowrap">חסר מידע</span>';
+    ? '<span class="rounded-full bg-money-soft border border-money-line text-money-text text-[12px] font-medium px-2.5 py-1">זכאות לפי הנתונים</span>'
+    : '<span class="rounded-full bg-warn-soft border border-warn-line text-warn-text text-[12px] font-medium px-2.5 py-1">חסר מידע</span>';
   const list = conditions.map((c) => `<li><span aria-hidden="true">${c.result ? '✓' : '？'}</span> <b class="font-medium">${c.result ? 'מתקיים' : 'חסר מידע'}:</b> ${esc(c.label)}</li>`).join('');
   return `<article class="rounded-[20px] bg-white border border-line shadow-l1 p-5">
     <div class="flex items-start justify-between gap-3"><h3 class="font-bold text-[17px]">${esc(benefit.title)}</h3>${badge}</div>
@@ -85,6 +85,10 @@ function card({ benefit, source, status: s, conditions, value }) {
     <a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-[13.5px] font-medium text-brand underline">${source.type === 'official' ? 'מקור רשמי' : 'מקור משני – כדאי לאמת'}</a>
   </article>`;
 }
+
+// The browser announces its own message; also mark the field so screen readers know it is wrong.
+form.addEventListener('invalid', (e) => e.target.setAttribute('aria-invalid', 'true'), true);
+form.addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();

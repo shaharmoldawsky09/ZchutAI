@@ -1,9 +1,10 @@
 // The apply.html wizard: tracks -> documents -> questions -> eligibility and forms.
-import { loadData, buildProfile, evaluateAll, formsFor, formValues, populateAndAudit, TAX_YEAR } from './pipeline.js';
+import { loadData, buildProfile, evaluateAll, formsFor, formValues, populateAndAudit, form101Summary, TAX_YEAR } from './pipeline.js';
 import { readDocument } from './ocr-docs.js';
 import { missingFields, coerceAnswer, childMissingBirthDate } from './intake.js';
 import { DOC_KINDS, FIELDS, validateProfile } from './schemas.js';
 import * as vault from './vault.js';
+import { reduceMotion } from './a11y.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -19,11 +20,13 @@ function go(step) {
   document.querySelectorAll('#steps [data-step]').forEach((li) => {
     const n = Number(li.dataset.step);
     li.className = `flex-1 border-t-4 pt-1.5 ${n < step ? 'border-money text-money-strong' : n === step ? 'border-brand text-brand' : 'border-line text-ink-faint'}`;
-    li.toggleAttribute('aria-current', n === step);
+    // The current and finished steps are also marked without color.
+    if (n === step) { li.setAttribute('aria-current', 'step'); li.className += ' font-extrabold underline underline-offset-4'; } else li.removeAttribute('aria-current');
+    if (n < step) li.className += " after:content-['_✓']";
   });
   const h = $(`[data-panel="${step}"] h2`);
   h?.focus({ preventScroll: true });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
 }
 document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => {
   $('#qErrors').classList.add('hidden');
@@ -33,7 +36,7 @@ document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('clic
 $('#toDocs').addEventListener('click', () => {
   state.tracks = [...document.querySelectorAll('input[name=track]:checked')].map((i) => i.value);
   $('#trackError').classList.toggle('hidden', state.tracks.length > 0);
-  if (!state.tracks.length) return;
+  if (!state.tracks.length) return $('input[name=track]').focus();
   renderDocs();
   go(2);
 });
@@ -47,7 +50,7 @@ function renderDocs() {
     <div class="rounded-2xl border border-line p-4" data-doc="${k}">
       <div class="flex items-center justify-between gap-3">
         <b>${esc(DOC_KINDS[k].label)}</b>
-        <label class="btn btn-ghost !h-10 !px-4 cursor-pointer text-[14px] flex items-center focus-within:ring-4 focus-within:ring-brand/20">בחרו קובץ
+        <label class="btn btn-ghost !h-10 !px-4 cursor-pointer text-[14px] flex items-center focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-brand">בחרו קובץ
           <input type="file" accept="application/pdf,image/*" class="sr-only" aria-label="${esc(DOC_KINDS[k].label)}"></label>
       </div>
       <div class="doc-status mt-2 text-[14px] text-ink-muted" role="status" aria-live="polite">${docSummary(k)}</div>
@@ -181,6 +184,17 @@ function readChildren(wrap) {
   return rows.length || wrap.dataset.none ? rows : undefined;
 }
 
+// Points each wrong field at the error message and moves focus to the first one.
+function markInvalid(fields) {
+  const form = $('#qForm');
+  form.querySelectorAll('[aria-invalid]').forEach((el) => { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); });
+  const bad = fields.map((k) => (k === 'children'
+    ? [...form.querySelectorAll('.child')].find((row) => !$('.c-birth', row).value)?.querySelector('.c-birth')
+    : form.elements[k])).filter(Boolean);
+  bad.forEach((el) => { el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', 'qErrors'); });
+  bad[0]?.focus();
+}
+
 $('#toResults').addEventListener('click', () => {
   const keys = ($('#qForm').dataset.keys || '').split(',').filter(Boolean);
   const next = { ...state.answers };
@@ -202,6 +216,7 @@ $('#toResults').addEventListener('click', () => {
   if (errors.length) {
     $('#qErrors').textContent = errors.map((e) => `${FIELDS[e.field]?.label || e.field}: ${e.message}`).join(' · ');
     $('#qErrors').classList.remove('hidden');
+    markInvalid(errors.map((e) => e.field));
     return;
   }
   $('#qErrors').classList.add('hidden');
@@ -273,7 +288,7 @@ async function makePdf(id) {
   btn.disabled = true;
   out.innerHTML = '<p class="text-[14px] text-ink-muted">ממלאים את הטופס ומריצים בדיקה כפולה…</p>';
   try {
-    const { bytes, audit } = await populateAndAudit(form, state.profile, state.provenance, state.results);
+    const { bytes, audit, values } = await populateAndAudit(form, state.profile, state.provenance, state.results);
     const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
     const s = audit.confidence_score;
     const tone = s >= 90 ? 'bg-money-soft border-money-line text-money-text' : s >= 70 ? 'bg-warn-soft border-warn-line text-warn-text' : 'bg-red-50 border-red-200 text-red-800';
@@ -281,7 +296,10 @@ async function makePdf(id) {
         <p class="font-bold">ציון ביטחון: <span class="num">${s}%</span></p>
         ${audit.discrepancies.length ? `<ul class="mt-1 text-[14px] list-disc pr-5">${audit.discrepancies.map((d) => `<li>${esc(d.message)}</li>`).join('')}</ul>` : '<p class="text-[14px]">הבודק לא מצא אי-התאמות.</p>'}
       </div>
-      <a href="${url}" download="ZchutAI-${id}-${TAX_YEAR}.pdf" class="btn btn-primary mt-3 inline-flex items-center">הורדת הטופס (PDF)</a>`;
+      <a href="${url}" download="ZchutAI-${id}-${TAX_YEAR}.pdf" class="btn btn-primary mt-3 inline-flex items-center">הורדת הטופס (PDF)</a>
+      <details class="mt-3 text-[14px]"><summary class="cursor-pointer text-brand underline">מה נכתב בטופס (גרסת טקסט)</summary>
+        <dl class="mt-2 divide-y divide-line">${form101Summary(values).map(([k, v]) => `<div class="flex justify-between gap-3 py-1.5"><dt class="text-ink-muted">${esc(k)}</dt><dd class="font-semibold">${esc(v)}</dd></div>`).join('')}</dl>
+      </details>`;
     if (state.vault) await state.vault.put('pdf:' + id, bytes);
   } catch (err) {
     console.error(err);
