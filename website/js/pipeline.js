@@ -130,6 +130,23 @@ export function formValues(formId, p, results) {
   return Object.fromEntries(Object.entries(v).filter(([, x]) => known(x) && x !== false));
 }
 
+// Form 101 values as labelled text: an accessible reading of what was written into the PDF.
+const FORM101_LABELS = { taxYear: 'שנת מס', employerName: 'שם המעסיק', employerTaxIdTail: 'תיק ניכויים (בלי הספרה 9 שבהתחלה)',
+  idNumber: 'תעודת זהות', firstName: 'שם פרטי', lastName: 'שם משפחה', street: 'רחוב', city: 'יישוב',
+  item16: 'סעיף 16 (מילואים)', reserveDays: 'ימי מילואים ב-2025', i7Main: 'סעיף 7 (ילדים)', i8Main: 'סעיף 8 (ילדים)' };
+const CHILD_LABELS = { Name: 'שם', Id: 'תעודת זהות', BirthDate: 'תאריך לידה', Custody: 'בחזקתי', Allowance: 'קצבת ילדים משולמת לי' };
+const AGE_LABELS = { Born: 'שנולדו השנה', Age1to2: 'בני 1–2', Age3: 'בני 3', Age4to5: 'בני 4–5', Age6to17: 'בני 6–17', Age18: 'בני 18' };
+
+export function form101Summary(values) {
+  return Object.entries(values).flatMap(([key, value]) => {
+    const child = /^child(\d+)(\w+)$/.exec(key);
+    const count = /^i([78])Count(\w+)$/.exec(key);
+    const label = child ? `ילד ${Number(child[1]) + 1} – ${CHILD_LABELS[child[2]]}`
+      : count ? `סעיף ${count[1]} – ילדים ${AGE_LABELS[count[2]]}` : FORM101_LABELS[key];
+    return label ? [[label, value === true ? 'מסומן' : String(value)]] : [];
+  });
+}
+
 // Stages 3 and 4: fill the official PDF, then audit it independently.
 export async function populateAndAudit(form, profile, provenance, results) {
   const values = formValues(form.id, profile, results);

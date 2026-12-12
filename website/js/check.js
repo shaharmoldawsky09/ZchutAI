@@ -86,6 +86,10 @@ function card({ benefit, source, status: s, conditions, value }) {
   </article>`;
 }
 
+// The browser announces its own message; also mark the field so screen readers know it is wrong.
+form.addEventListener('invalid', (e) => e.target.setAttribute('aria-invalid', 'true'), true);
+form.addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!form.reportValidity()) return;

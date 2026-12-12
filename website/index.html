@@ -667,6 +667,10 @@
     menuBtn.querySelector('.ms').textContent = 'menu';
   }));
 
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !mobileNav.classList.contains('hidden')) { menuBtn.click(); menuBtn.focus(); }
+  });
+
   // ---- Waitlist → Google Sheet ----
   // Paste the Apps Script Web app URL (ends with /exec) here. See apps-script/waitlist.gs for setup.
   const WAITLIST_ENDPOINT = '';
