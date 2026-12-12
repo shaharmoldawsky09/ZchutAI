@@ -1,6 +1,18 @@
 # CLAUDE.md – ZchutAI
 
-This file guides Claude Code in this project. Course-level notes (the trailing space in the folder name, the lack of Node and Python, how to preview, the second site `shahar-site`) are in `../CLAUDE.md`.
+This file guides Claude Code in this project. Everything needed to run it is below.
+
+## Environment and preview
+
+- No build, lint or package install. The development Mac has no Node or Python; `/usr/bin/ruby` is available for scripting and serving.
+- Serve the site over HTTP (the ES modules don't load from `file://`). From the repository root:
+
+```bash
+/usr/bin/ruby -run -e httpd website --bind-address=127.0.0.1 --port=8765
+```
+
+- Claude's preview server cannot read files under `~/Desktop` (`getcwd: Operation not permitted`). In that case copy `website/` into the session scratchpad, serve the copy, and re-copy after every edit. For the Browser pane, put the command in `.claude/launch.json` (not committed) and start it with `preview_start`.
+- The only tests are `website/tests.html`, opened through the server.
 
 ## What this is
 
