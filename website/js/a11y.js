@@ -32,6 +32,11 @@ ${HC} .bg-brand { background-color: #0B2472 !important; }
 ${HC} .bg-money-strong { background-color: #033B2A !important; }
 ${HC} :is(.border, .border-t, .border-b, .border-y, .border-2, .field, .btn-ghost) { border-color: #000 !important; }
 ${HC} :focus-visible { outline: 3px solid #000 !important; outline-offset: 2px; }
+/* Enlarged text does not move the layout breakpoints, so switch the wide menu to the compact one. */
+html.a11y-big #mainNav { display: none !important; }
+html.a11y-big #menuBtn { display: grid !important; }
+html.a11y-big #mobileNav:not(.hidden) { display: block !important; }
+html.a11y-big header img { min-width: 0; max-width: 50%; object-fit: contain; }
 .a11y-skip { position: fixed; top: -100px; right: 12px; z-index: 80; background: #fff; color: #1E40AF; padding: 8px 16px; border-radius: 12px; font-weight: 600; box-shadow: 0 8px 24px rgba(15,23,42,.2); }
 .a11y-skip:focus { top: 12px; }
 .a11y-foot { text-align: center; padding: 16px; font-size: 14px; }
@@ -108,6 +113,7 @@ function setup() {
       document.documentElement.classList.toggle('a11y-' + k, prefs[k]);
       box.querySelector(`[data-toggle="${k}"]`).setAttribute('aria-pressed', String(prefs[k]));
     }
+    document.documentElement.classList.toggle('a11y-big', prefs.size > 0);
     content.forEach((e) => { e.style.zoom = prefs.size ? SIZES[prefs.size] : ''; });
     box.querySelector('#a11ySize').textContent = `גודל טקסט: ${Math.round(SIZES[prefs.size] * 100)}%`;
   }
