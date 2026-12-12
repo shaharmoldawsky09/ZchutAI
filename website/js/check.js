@@ -27,6 +27,8 @@ document.getElementById('file').addEventListener('change', async (e) => {
   try {
     const r = await read3010(file, (msg) => say('info', msg));
     if (!r.periods) return say('warn', 'לא הצלחנו לזהות תקופות שירות במסמך. מלאו את הימים ידנית, או נסו תמונה ברורה יותר.');
+    // Without the total column the dates may be the report's heading, so nothing is filled in.
+    if (!r.fromTable) return say('warn', 'לא הצלחנו לקרוא את טבלת התקופות, ולכן לא מילאנו את הימים. מלאו אותם ידנית לפי הטופס, או העלו את קובץ ה-PDF המקורי או תמונה ברורה יותר.');
     form.days2026.value = r.days2026;
     form.days2025.value = r.days2025;
     // Order type is not detected, so prior days are suggested in the message and not filled in.

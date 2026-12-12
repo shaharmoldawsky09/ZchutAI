@@ -14,11 +14,11 @@ function toDay(d, m, y) {
   return time / DAY;
 }
 
-// The periods table has a total-days column ("58.0"). OCR may drop the ".0", so a whole number
-// also counts when it equals the length of the range.
+// The periods table has a total-days column ("58.0"). OCR may drop the ".0" or only the point, so a
+// whole number also counts when it equals the length of the range, or ten times it ("10" for 1.0).
 function hasTotal(line, days) {
   const rest = line.replace(DATE, ' ');
-  return /(?<![\d.])\d{1,3}\.\d(?![\d.])/.test(rest) || (rest.match(/(?<![\d.])\d{1,3}(?![\d.])/g) || []).some((n) => Number(n) === days);
+  return /(?<![\d.])\d{1,3}\.\d(?![\d.])/.test(rest) || (rest.match(/(?<![\d.])\d{1,4}(?![\d.])/g) || []).some((n) => Number(n) === days || Number(n) === days * 10);
 }
 
 // A service period is a text line holding two or more dates. When the table rows can be told apart by
@@ -35,7 +35,9 @@ export function parse3010(text) {
     if (end - start <= 366) found.push({ start, end, row: hasTotal(line, end - start + 1) });
   }
   const rows = found.filter((p) => p.row);
-  const periods = (rows.length ? rows : found).map((p) => [p.start, p.end]);
+  // Without a readable table, a range written on more than one line is the heading, not a period.
+  const repeated = (p) => found.filter((q) => q.start === p.start && q.end === p.end).length > 1;
+  const periods = (rows.length ? rows : found.filter((p) => !repeated(p))).map((p) => [p.start, p.end]);
   const days = new Set();
   for (const [start, end] of periods) for (let d = start; d <= end; d++) days.add(d);
 
@@ -44,6 +46,8 @@ export function parse3010(text) {
   const show = (day) => new Date(day * DAY).toISOString().slice(0, 10).split('-').reverse().join('/');
   return {
     periods: periods.length,
+    // False when the total column was not recognized, so the dates may include a heading.
+    fromTable: rows.length > 0,
     // Shown to the user, so a line that was wrongly read as a period can be spotted.
     ranges: periods.map(([start, end]) => ({ from: show(start), to: show(end), days: end - start + 1 })),
     days2026: year(2026),

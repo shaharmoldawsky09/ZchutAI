@@ -105,7 +105,7 @@ export function parseArnonaBill(text, confidence = 100, source = 'pdf-text') {
 
 function from3010(text, confidence, source) {
   const r = parse3010(text);
-  if (!r.periods) return { kind: '3010', fields: {}, rawText: text, confidence: Math.round(confidence) };
+  if (!r.fromTable) return { kind: '3010', fields: {}, rawText: text, confidence: Math.round(confidence) };
   return pack('3010', { days2026: r.days2026, days2025: r.days2025 }, text, confidence, source);
 }
 
