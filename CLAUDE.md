@@ -20,7 +20,7 @@ ZchutAI is a static Hebrew RTL site for an Israeli benefits app. Everything, inc
 
 | Page | Purpose |
 |---|---|
-| `website/index.html` | Marketing page and waitlist (`WAITLIST_ENDPOINT` is empty, so signups are not saved; see `apps-script/waitlist.gs`) |
+| `website/index.html` | Marketing page and waitlist (`WAITLIST_ENDPOINT` is empty, so the form is disabled and says so; see `apps-script/waitlist.gs`) |
 | `website/check.html` + `js/check.js` | Quick reservist eligibility check (`rules.js` + the catalog) |
 | `website/apply.html` + `js/apply.js` | MVP wizard: track, documents, questions, eligibility, then an official form filled and audited |
 | `website/benefits.html` + `js/benefits-ui.js` | Private-company benefits: at most 10 results and a closed command set for redemption |

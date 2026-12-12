@@ -47,15 +47,19 @@ export function missingFields(profile, tracks, forms = []) {
       : { key, ...FIELDS[key] });
 }
 
+// A children row with details but no birth date would otherwise be dropped without a word.
+export const childMissingBirthDate = (c) => !c.birthDate && Boolean(c.name || c.idNumber || c.inDaycare || c.partialDate);
+
 // Converts a raw form answer to the profile's type. Returns undefined for an empty answer.
+// Text that cannot be converted is returned as is, so validation reports it instead of dropping it.
 export function coerceAnswer(key, raw) {
   const spec = FIELDS[key];
   if (raw === undefined || raw === null || raw === '') return undefined;
   if (!spec) return raw;
   switch (spec.type) {
-    case 'number': case 'money': { const n = Number(String(raw).replace(/[,₪\s]/g, '')); return Number.isFinite(n) ? n : undefined; }
+    case 'number': case 'money': { const n = Number(String(raw).replace(/[,₪\s]/g, '')); return Number.isFinite(n) ? n : String(raw).trim(); }
     case 'bool': return raw === true || raw === 'yes';
-    case 'id': return String(raw).replace(/\D/g, '');
+    case 'id': { const s = String(raw).replace(/[\s-]/g, ''); return /^\d*$/.test(s) ? s : String(raw).trim(); }
     default: return typeof raw === 'string' ? raw.trim() : raw;
   }
 }

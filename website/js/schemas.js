@@ -64,7 +64,7 @@ export const FIELDS = {
 // Israeli ID check digit (Luhn variant). Pads short numbers with leading zeros.
 export function validIsraeliId(id) {
   const s = String(id ?? '').replace(/\D/g, '');
-  if (!s || s.length > 9) return false;
+  if (!s || s.length > 9 || Number(s) === 0) return false;
   const p = s.padStart(9, '0');
   let sum = 0;
   for (let i = 0; i < 9; i++) {
@@ -87,7 +87,7 @@ export function validateProfile(profile) {
         if (typeof value !== 'number' || !Number.isFinite(value)) bad('צריך להיות מספר');
         else if (value < spec.min || value > spec.max) bad(`צריך להיות בין ${spec.min} ל-${spec.max}`);
         break;
-      case 'id': if (!validIsraeliId(value)) bad('מספר תעודת הזהות אינו תקין'); break;
+      case 'id': if (!/^\d+$/.test(String(value)) || !validIsraeliId(value)) bad('מספר תעודת הזהות אינו תקין'); break;
       case 'phone': if (!/^0\d{1,2}-?\d{7}$/.test(String(value).replace(/\s/g, ''))) bad('מספר טלפון לא תקין'); break;
       case 'bool': if (typeof value !== 'boolean') bad('צריך להיות כן או לא'); break;
       case 'choice': if (!spec.options.some(([v]) => v === value)) bad('ערך לא מוכר'); break;

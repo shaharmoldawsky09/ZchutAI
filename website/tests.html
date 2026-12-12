@@ -108,6 +108,7 @@ eq('daycare tier from a table', daycare({ maritalStatus: 'single', children: kid
 const S = await import('./js/schemas.js');
 eq('valid id', S.validIsraeliId('000000018'), true);
 eq('invalid id', S.validIsraeliId('123456789'), false);
+eq('all-zero id rejected', [S.validIsraeliId('000000000'), S.validIsraeliId('0')], [false, false]);
 eq('short id padded', S.validIsraeliId('18'), true);
 eq('profile validation', S.validateProfile({ idNumber: '123456789', householdSize: 0, combat: 'yes' }).map((e) => e.field), ['idNumber', 'householdSize', 'combat']);
 eq('profile validation ok', S.validateProfile({ idNumber: '000000018', householdSize: 4, combat: true }), []);
@@ -147,6 +148,10 @@ eq('nothing left', I.missingFields({ days2026: 1, days2025: 1, combat: false, ch
 eq('money answer', I.coerceAnswer('householdIncome', '9,500 ₪'), 9500);
 eq('bool answer', I.coerceAnswer('combat', 'no'), false);
 eq('empty answer', I.coerceAnswer('city', ''), undefined);
+eq('letters in a number field are reported', S.validateProfile({ days2025: I.coerceAnswer('days2025', 'abc') }).map((e) => e.field), ['days2025']);
+eq('letters in an id are reported', S.validateProfile({ idNumber: I.coerceAnswer('idNumber', 'ab000000018') }).map((e) => e.field), ['idNumber']);
+eq('id with separators', I.coerceAnswer('idNumber', '00000001-8'), '000000018');
+eq('child row without birth date', [{ name: 'x' }, { idNumber: '1' }, { inDaycare: true }, {}, { name: 'x', birthDate: '01/01/2020' }].map(I.childMissingBirthDate), [true, true, true, false, false]);
 
 // ---------- PDF helpers ----------
 const F = await import('./js/pdf-fill.js');
