@@ -64,6 +64,10 @@ eq('3010 heading range is not a period', (({ periods, days2026 }) => [periods, d
 eq('3010 total without decimals', parse3010('01/06/2026 01/09/2026\n05/07/2026 14/07/2026 10').days2026, 10);
 eq('3010 lost decimal point', parse3010('05/07/2026 14/07/2026 10.0\n20/06/2026 20/06/2026 = 10').days2026, 11);
 eq('3010 heading only is not counted', (({ periods, days2026 }) => [periods, days2026])(parse3010('01/06/2026 - 01/09/2026 heading\n01/06/2026 - 01/09/2026 sentence')), [0, 0]);
+const A11Y = await import('./js/a11y.js');
+eq('a11y prefs default', A11Y.parsePrefs(null), { size: 0, contrast: false, links: false, motion: false });
+eq('a11y prefs saved', A11Y.parsePrefs('{"size":2,"contrast":true,"motion":true}'), { size: 2, contrast: true, links: false, motion: true });
+eq('a11y prefs broken', [A11Y.parsePrefs('nonsense').size, A11Y.parsePrefs('{"size":99,"links":"yes"}')], [0, { size: 0, contrast: false, links: false, motion: false }]);
 eq('3010 no dates', parse3010('abc 12345'), { periods: 0, fromTable: false, ranges: [], days2026: 0, days2025: 0, priorDays: 0 });
 eq('3010 invalid date', parse3010('31/02/2026 05/03/2026').periods, 0);
 
