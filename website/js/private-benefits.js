@@ -34,9 +34,9 @@ export function matchBenefits(profile, data, today, { category } = {}) {
     const conditions = benefit.conditions.map((c) => ({ label: c.label, result: check(c, profile) }));
     if (conditions.some((c) => c.result === false)) return;
     const status = conditions.some((c) => c.result === null) ? 'maybe' : 'yes';
-    // Lower sorts first: own memberships, then chosen categories, then certain before missing information.
-    const group = (benefit.requires ? '0' : '1')
-      + (!chosen.length || chosen.includes(benefit.category) ? '0' : '1')
+    // Lower sorts first: chosen categories, then own memberships, then certain before missing information.
+    const group = (!chosen.length || chosen.includes(benefit.category) ? '0' : '1')
+      + (benefit.requires ? '0' : '1')
       + (status === 'yes' ? '0' : '1');
     matched.push({ benefit, provider, conditions, status, group, index, until: benefit.validUntil || '9999' });
   });
@@ -55,18 +55,24 @@ export function matchBenefits(profile, data, today, { category } = {}) {
 }
 
 const CATEGORY_WORDS = {
-  'קניות': 'shopping', 'פנאי': 'leisure', 'נופש': 'travel', 'חו״ל': 'travel', 'חו"ל': 'travel', 'נופש וחו״ל': 'travel',
+  'קניות': 'shopping', 'פנאי': 'leisure', 'נופש': 'travel', 'חו"ל': 'travel', 'נופש וחו"ל': 'travel',
   'תקשורת': 'telecom', 'ביטוח': 'insurance',
 };
 
+// Pasted text may carry invisible direction marks, and Hebrew gershayim is typed both ways.
+const normalize = (text) => String(text ?? '')
+  .replace(/[‎‏‪-‮⁦-⁩]/g, '')
+  .replace(/״/g, '"')
+  .trim().replace(/\s+/g, ' ').replace(/[.!?]+$/, '');
+
 // A closed command set. Anything else is 'unknown' and gets a fixed reply.
 export function parseCommand(text) {
-  const t = String(text ?? '').trim().replace(/\s+/g, ' ').replace(/[.!?]$/, '');
-  const redeem = /^(?:ממש|ממשי|ממשו|מימוש)(?: את)?(?: הטבה)?(?: מספר)? (\d{1,2})$/.exec(t);
+  const t = normalize(text);
+  const redeem = /^(?:ממש|ממשי|ממשו|מימוש)(?: את)?(?: ה?הטבה)?(?: מספר)? (?:# ?)?(\d{1,2})$/.exec(t);
   if (redeem) return { type: 'redeem', index: Number(redeem[1]) };
   if (t === 'עזרה') return { type: 'help' };
-  if (/^(?:הצג|הציגו|הצגי|הכל|הצג הכל|הציגו הכל)$/.test(t)) return { type: 'show' };
-  const word = t.replace(/^(?:הצג|הציגו|הצגי|רק)(?: רק)? /, '');
-  if (Object.hasOwn(CATEGORY_WORDS, word)) return { type: 'filter', category: CATEGORY_WORDS[word] };
-  return { type: 'unknown' };
+  if (/^(?:הכל|(?:הצג|הציגו|הצגי)(?: (?:את )?(?:הכל|כל ההטבות|ההטבות))?)$/.test(t)) return { type: 'show' };
+  const word = t.replace(/^(?:(?:הצג|הציגו|הצגי)(?: את)?(?: רק)? |רק )(?:את )?/, '');
+  const key = [word, word.replace(/^ה/, '')].find((w) => Object.hasOwn(CATEGORY_WORDS, w));
+  return key ? { type: 'filter', category: CATEGORY_WORDS[key] } : { type: 'unknown' };
 }

@@ -13,6 +13,7 @@ let data;
 let profile = null;
 let shown = [];
 let current = null;
+let filter;
 
 const checkbox = (name, value, label) => `<label class="flex items-center gap-3 rounded-xl border border-line px-4 py-3 cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-brand-soft">
   <input type="checkbox" name="${name}" value="${esc(value)}" class="h-5 w-5 accent-[#1E40AF]"><span class="text-[14.5px]">${esc(label)}</span></label>`;
@@ -29,6 +30,12 @@ function renderForm() {
 $('form').addEventListener('change', () => {
   const mine = [...document.querySelectorAll('input[name=membership]:checked')].map((i) => i.value);
   for (const el of $('questions').children) el.hidden = !mine.includes(el.dataset.provider);
+  // After the first search the list follows the form, so it never shows an earlier choice.
+  if (profile) {
+    profile = readProfile();
+    $('reply').textContent = '';
+    show(filter);
+  }
 });
 
 function readProfile() {
@@ -43,7 +50,7 @@ function readProfile() {
 
 function card({ benefit, provider, conditions, status }, i) {
   const badge = status === 'yes'
-    ? '<span class="rounded-full bg-money-soft border border-money-line text-money-text text-[12px] font-medium px-2.5 py-1 whitespace-nowrap">מתאים לפרטים שלכם</span>'
+    ? `<span class="rounded-full bg-money-soft border border-money-line text-money-text text-[12px] font-medium px-2.5 py-1 whitespace-nowrap">${benefit.requires ? 'מתאים לפרטים שלכם' : 'פתוח לכולם'}</span>`
     : '<span class="rounded-full bg-warn-soft border border-warn-line text-warn-text text-[12px] font-medium px-2.5 py-1 whitespace-nowrap">חסר מידע</span>';
   const list = conditions.map((c) => `<li><b class="font-medium">${c.result ? 'מתקיים' : 'לבדיקה'}:</b> ${esc(c.label)}</li>`).join('');
   return `<li class="rounded-[20px] bg-white border border-line shadow-l1 p-5">
@@ -64,9 +71,11 @@ function card({ benefit, provider, conditions, status }, i) {
 function show(category) {
   const { results, total } = matchBenefits(profile, data, today, { category });
   shown = results;
+  filter = category;
   $('results').hidden = false;
+  const count = total === 1 ? 'מוצגת הטבה אחת מתאימה.' : `מוצגות ${results.length} מתוך ${total} הטבות מתאימות (עד ${MAX_RESULTS}).`;
   $('summary').textContent = results.length
-    ? `${category ? data.categories[category] + ': ' : ''}מוצגות ${results.length} מתוך ${total} הטבות מתאימות (עד ${MAX_RESULTS}).`
+    ? `${category ? data.categories[category] + ': ' : ''}${count}`
     : 'לא נמצאו הטבות מתאימות. נסו לסמן עוד כרטיסים או מועדונים, או כתבו "הציגו הכל".';
   $('list').innerHTML = results.map(card).join('');
 }

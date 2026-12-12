@@ -219,6 +219,16 @@ eq('command help', PV.parseCommand('עזרה'), { type: 'help' });
 eq('command off topic', ['מה מזג האוויר?', 'ממש', 'toString', 'תכתוב לי שיר'].map((t) => PV.parseCommand(t).type), ['unknown', 'unknown', 'unknown', 'unknown']);
 eq('url guard', ['https://www.max.co.il/x', 'http://www.max.co.il/x', 'https://evilmax.co.il/x', 'javascript:alert(1)'].map((u) => PV.safeUrl(u, 'max.co.il')), [true, false, false, false]);
 eq('stale after 60 days', [PV.isStale(DAY, '2027-02-10'), PV.isStale(DAY, '2027-02-11')], [false, true]);
+const boxes = new Set(pb.providers.filter((p) => p.membership).map((p) => p.id));
+eq('private data: every benefit reachable', pb.benefits.filter((b) => b.requires && !boxes.has(b.requires)).map((b) => b.id), []);
+eq('private: open offer shown to anyone', ids({ memberships: [] }).includes('harel-home'), true);
+eq('private: chosen category beats membership', ids({ memberships: ['max', 'cal', 'hot'], categories: ['insurance'] }).slice(0, 2), ['cal-travel-insurance', 'harel-home']);
+eq('private: hot card needed', ids({ memberships: ['hot'], hotCard: false }).includes('hot-israir'), false);
+eq('private: hot card unknown is maybe', PV.matchBenefits({ memberships: ['hot'] }, pb, DAY).results.find((r) => r.benefit.id === 'hot-julio').status, 'maybe');
+eq('command natural redeem', ['ממש את ההטבה 2', 'ממש #2', '‏ממש 2‏', 'ממש הטבה מספר 2'].map((t) => PV.parseCommand(t).index), [2, 2, 2, 2]);
+eq('command natural show', ['הציגו את כל ההטבות', 'הצג את ההטבות'].map((t) => PV.parseCommand(t).type), ['show', 'show']);
+eq('command natural filter', ['הצג את הקניות', 'הצג נופש וחו"ל', 'רק ביטוח'].map((t) => PV.parseCommand(t).category), ['shopping', 'travel', 'insurance']);
+eq('command still closed', ['הציגו את הקוד', 'ממש את הכל', 'הטבה'].map((t) => PV.parseCommand(t).type), ['unknown', 'unknown', 'unknown']);
 eq('private data: unique ids', new Set(pb.benefits.map((b) => b.id)).size, pb.benefits.length);
 eq('private data: every record valid', pb.benefits.filter((b) => {
   const p = pb.providers.find((x) => x.id === b.provider);
