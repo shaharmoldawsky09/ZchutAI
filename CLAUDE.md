@@ -24,6 +24,7 @@ ZchutAI is a static Hebrew RTL site for an Israeli benefits app. Everything, inc
 | `website/check.html` + `js/check.js` | Quick reservist eligibility check (`rules.js` + the catalog) |
 | `website/apply.html` + `js/apply.js` | MVP wizard: track, documents, questions, eligibility, then an official form filled and audited |
 | `website/benefits.html` + `js/benefits-ui.js` | Private-company benefits: at most 10 results and a closed command set for redemption |
+| `website/accessibility.html`, `js/a11y.js` | Draft accessibility statement (contact details still placeholders) and the layer every page loads: skip link, hidden icons, preferences menu |
 | `website/students.html`, `logos.html` | Marketing page and logo sheet |
 | `website/tests.html` | The only tests. Open through the preview server; the heading shows `N passed, M failed` |
 
@@ -69,6 +70,7 @@ The spec's multi-agent flow, all deterministic. **There is no LLM in the project
 - Civic Trust tokens in `assets/theme.js` (Tailwind CDN): `brand`, `ink`, `money`, `warn`, `canvas`, `line`. Source: `stitch_zchutai_product_requirements_document/civic_trust/DESIGN.md`. Fonts: Rubik and Material Symbols.
 - Contrast: `#059669` is for large amounts and icons only. Small text and buttons use `money-strong` (`#047857`). Form fields use a `#64748B` border. More in `website/design-review.md`.
 - Copy is Hebrew in the plural ("מגיע לכם") or with a slash ("עובד/ת"), short and plain, with no hype and no promised amount. Every screen keeps the legal disclaimer (`apply.html` has it in a fixed footer).
+- Accessibility (IS 5568, WCAG 2.1 AA): every new page loads `js/a11y.js`; update `accessibility.html` when what is or isn't accessible changes.  The self-check against the standard is `website/accessibility-check.md`.
 - Accessibility: focus moves to the heading on each step change, statuses use `role="status"`, and status is never shown by color alone.
 
 ## Adding a form

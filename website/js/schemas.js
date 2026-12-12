@@ -87,14 +87,14 @@ export function validateProfile(profile) {
         if (typeof value !== 'number' || !Number.isFinite(value)) bad('צריך להיות מספר');
         else if (value < spec.min || value > spec.max) bad(`צריך להיות בין ${spec.min} ל-${spec.max}`);
         break;
-      case 'id': if (!/^\d+$/.test(String(value)) || !validIsraeliId(value)) bad('מספר תעודת הזהות אינו תקין'); break;
-      case 'phone': if (!/^0\d{1,2}-?\d{7}$/.test(String(value).replace(/\s/g, ''))) bad('מספר טלפון לא תקין'); break;
+      case 'id': if (!/^\d+$/.test(String(value)) || !validIsraeliId(value)) bad('מספר תעודת הזהות אינו תקין. יש להזין 9 ספרות, כולל ספרת הביקורת'); break;
+      case 'phone': if (!/^0\d{1,2}-?\d{7}$/.test(String(value).replace(/\s/g, ''))) bad('מספר טלפון לא תקין. לדוגמה: 050-1234567'); break;
       case 'bool': if (typeof value !== 'boolean') bad('צריך להיות כן או לא'); break;
       case 'choice': if (!spec.options.some(([v]) => v === value)) bad('ערך לא מוכר'); break;
       case 'children': {
         const year = new Date().getFullYear();
         if (!Array.isArray(value) || value.some((c) => !Number.isInteger(c.birthYear) || c.birthYear < year - 19 || c.birthYear > year)) {
-          bad('שנות לידה לא תקינות');
+          bad('שנות לידה לא תקינות. יש להזין תאריך לידה מ-19 השנים האחרונות');
         }
         break;
       }

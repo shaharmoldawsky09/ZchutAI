@@ -26,11 +26,11 @@
   details > summary { list-style: none; }
   details > summary::-webkit-details-marker { display: none; }
   details[open] .chev { transform: rotate(180deg); }
-  .dash-zone { background-image: linear-gradient(90deg, #1E40AF 50%, transparent 50%), linear-gradient(90deg, #1E40AF 50%, transparent 50%), linear-gradient(0deg, #1E40AF 50%, transparent 50%), linear-gradient(0deg, #1E40AF 50%, transparent 50%); background-repeat: repeat-x, repeat-x, repeat-y, repeat-y; background-size: 10px 1.5px, 10px 1.5px, 1.5px 10px, 1.5px 10px; background-position: 0 0, 0 100%, 0 0, 100% 0; animation: dash 1s linear infinite; }
+  .dash-zone { background-image: linear-gradient(90deg, #1E40AF 50%, transparent 50%), linear-gradient(90deg, #1E40AF 50%, transparent 50%), linear-gradient(0deg, #1E40AF 50%, transparent 50%), linear-gradient(0deg, #1E40AF 50%, transparent 50%); background-repeat: repeat-x, repeat-x, repeat-y, repeat-y; background-size: 10px 1.5px, 10px 1.5px, 1.5px 10px, 1.5px 10px; background-position: 0 0, 0 100%, 0 0, 100% 0; animation: dash 1s linear 5; }
   @keyframes dash { to { background-position: 10px 0, -10px 100%, 0 -10px, 100% 10px; } }
   @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-  .floaty { animation: floaty 6s ease-in-out infinite; }
-  .floaty-2 { animation: floaty 7s ease-in-out infinite 1.2s; }
+  .floaty { animation: floaty 2.4s ease-in-out 2; }
+  .floaty-2 { animation: floaty 2.4s ease-in-out .2s 2; }
   @media (prefers-reduced-motion: reduce) { .floaty, .floaty-2, .dash-zone { animation: none; } html { scroll-behavior: auto; } }
   :focus-visible { outline: 3px solid rgba(30,64,175,0.45); outline-offset: 2px; border-radius: 8px; }
 </style>
@@ -41,10 +41,10 @@
 
 <!-- ============ HEADER ============ -->
 <header class="sticky top-0 z-50 bg-canvas/85 backdrop-blur-xl border-b border-line/70">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
     
       <img src="assets/logo/b-palm-lockup.svg" alt="ZchutAI – זכות-AI" class="h-10 w-auto">
-    <nav class="hidden xl:flex items-center gap-5 whitespace-nowrap text-[15px] font-medium text-ink-muted" aria-label="ניווט ראשי">
+    <nav id="mainNav" class="hidden xl:flex items-center gap-5 whitespace-nowrap text-[15px] font-medium text-ink-muted" aria-label="ניווט ראשי">
       <a href="check.html" class="text-brand hover:text-brand-deep transition-colors">בדיקת זכאות</a>
       <a href="benefits.html" class="text-brand hover:text-brand-deep transition-colors">הטבות מחברות</a>
       <a href="apply.html" class="text-brand hover:text-brand-deep transition-colors">הפקת טפסים</a>
@@ -56,7 +56,7 @@
       <a href="#faq" class="hover:text-brand transition-colors">שאלות נפוצות</a>
     </nav>
     <div class="flex items-center gap-2">
-      <a href="#join" class="btn-press hidden sm:inline-flex items-center h-11 px-5 rounded-xl bg-brand text-white font-semibold text-[15px] hover:bg-brand-deep transition-colors">הצטרפו לרשימת ההמתנה</a>
+      <a href="#join" class="btn-press hidden sm:inline-flex shrink-0 whitespace-nowrap items-center h-11 px-5 rounded-xl bg-brand text-white font-semibold text-[15px] hover:bg-brand-deep transition-colors">הצטרפו לרשימת ההמתנה</a>
       <button id="menuBtn" class="xl:hidden w-11 h-11 grid place-items-center rounded-xl hover:bg-fill" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="mobileNav">
         <span class="ms text-[26px]">menu</span>
       </button>
@@ -444,12 +444,12 @@
       <p class="text-brand font-semibold text-[15px]">השוואה</p>
       <h2 class="mt-2 text-3xl sm:text-4xl font-bold leading-tight">הכסף שמגיע לכם צריך להגיע אליכם</h2>
     </div>
-    <div class="relative mt-10 overflow-x-auto -mx-4 px-4">
+    <div class="relative mt-10 overflow-x-auto -mx-4 px-4" tabindex="0" role="region" aria-label="טבלת השוואה">
       <table class="w-full min-w-[620px] text-[15px] border-separate border-spacing-0">
         <caption class="sr-only">השוואה בין ZchutAI, חברות מיצוי זכויות ומיצוי עצמאי</caption>
         <thead>
           <tr>
-            <th scope="col" class="text-start font-medium text-ink-faint pb-4 pe-4 w-[28%]"></th>
+            <th scope="col" class="text-start font-medium text-ink-faint pb-4 pe-4 w-[28%]"><span class="sr-only">תכונה</span></th>
             <th scope="col" class="pb-4 px-3"><span class="inline-flex flex-col items-center rounded-t-2xl bg-brand text-white px-4 pt-3 pb-2 w-full"><span class="font-bold" dir="ltr">ZchutAI</span></span></th>
             <th scope="col" class="pb-4 px-3 font-semibold text-ink-2">חברות מיצוי זכויות</th>
             <th scope="col" class="pb-4 px-3 font-semibold text-ink-2">לבד</th>
@@ -598,19 +598,19 @@
           <div class="hidden" aria-hidden="true"><label>חברה <input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
           <div>
             <label for="name" class="block text-[14px] font-semibold mb-1.5">שם פרטי (לא חובה)</label>
-            <input id="name" name="name" type="text" autocomplete="given-name" class="w-full h-[52px] rounded-xl border-[1.5px] border-ink-faint bg-white px-4 text-[15px] outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 transition" placeholder="למשל: אלון">
+            <input id="name" name="name" type="text" autocomplete="given-name" class="w-full h-[52px] rounded-xl border-[1.5px] border-ink-faint bg-white px-4 text-[15px] outline-none focus:border-brand focus:ring-4 focus:ring-brand/60 transition" placeholder="למשל: אלון">
           </div>
           <div>
             <label for="email" class="block text-[14px] font-semibold mb-1.5">אימייל</label>
-            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="emailErr" dir="ltr" class="w-full h-[52px] rounded-xl border-[1.5px] border-ink-faint bg-white px-4 text-[15px] text-right outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 transition" placeholder="name@example.com">
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="emailErr" dir="ltr" class="w-full h-[52px] rounded-xl border-[1.5px] border-ink-faint bg-white px-4 text-[15px] text-right outline-none focus:border-brand focus:ring-4 focus:ring-brand/60 transition" placeholder="name@example.com">
             <p id="emailErr" class="hidden mt-1.5 text-[13px] text-red-700">נא להזין כתובת אימייל תקינה</p>
           </div>
           <fieldset>
             <legend class="block text-[14px] font-semibold mb-2">מה רלוונטי לכם?</legend>
             <div class="grid grid-cols-3 gap-2">
-              <label class="cursor-pointer"><input type="radio" name="segment" value="reserve" class="peer sr-only" checked><span class="block text-center rounded-xl border-[1.5px] border-ink-faint py-2.5 text-[14px] font-medium peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-brand peer-focus-visible:ring-4 peer-focus-visible:ring-brand/20 transition">מילואים</span></label>
-              <label class="cursor-pointer"><input type="radio" name="segment" value="family" class="peer sr-only"><span class="block text-center rounded-xl border-[1.5px] border-ink-faint py-2.5 text-[14px] font-medium peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-brand peer-focus-visible:ring-4 peer-focus-visible:ring-brand/20 transition">משפחה</span></label>
-              <label class="cursor-pointer"><input type="radio" name="segment" value="both" class="peer sr-only"><span class="block text-center rounded-xl border-[1.5px] border-ink-faint py-2.5 text-[14px] font-medium peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-brand peer-focus-visible:ring-4 peer-focus-visible:ring-brand/20 transition">שניהם</span></label>
+              <label class="cursor-pointer"><input type="radio" name="segment" value="reserve" class="peer sr-only" checked><span class="block text-center rounded-xl border-[1.5px] border-ink-faint py-2.5 text-[14px] font-medium peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-brand peer-focus-visible:ring-4 peer-focus-visible:ring-brand transition">מילואים</span></label>
+              <label class="cursor-pointer"><input type="radio" name="segment" value="family" class="peer sr-only"><span class="block text-center rounded-xl border-[1.5px] border-ink-faint py-2.5 text-[14px] font-medium peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-brand peer-focus-visible:ring-4 peer-focus-visible:ring-brand transition">משפחה</span></label>
+              <label class="cursor-pointer"><input type="radio" name="segment" value="both" class="peer sr-only"><span class="block text-center rounded-xl border-[1.5px] border-ink-faint py-2.5 text-[14px] font-medium peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-brand peer-focus-visible:ring-4 peer-focus-visible:ring-brand transition">שניהם</span></label>
             </div>
           </fieldset>
           <button id="submitBtn" type="submit" class="btn-press w-full h-[52px] rounded-xl bg-money-strong text-white font-semibold text-[16px] hover:bg-money-text transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-wait">
@@ -644,6 +644,10 @@
         <a href="#faq" class="hover:text-brand">שאלות נפוצות</a>
         <a href="students.html" class="hover:text-brand">זכויות לסטודנטים</a>
         <a href="#privacy" class="hover:text-brand">פרטיות</a>
+        <a href="check.html" class="hover:text-brand">בדיקת זכאות</a>
+        <a href="benefits.html" class="hover:text-brand">הטבות מחברות</a>
+        <a href="apply.html" class="hover:text-brand">הפקת טפסים</a>
+        <a href="accessibility.html" class="hover:text-brand">הצהרת נגישות</a>
       </nav>
     </div>
     <p class="mt-8 text-[12.5px] text-ink-faint leading-relaxed max-w-3xl">ZchutAI היא כלי עזר לאיתור זכויות ולמילוי טפסים ואינה מעניקה ייעוץ משפטי. הסכומים באתר הם להמחשה בלבד ומבוססים על תרחישים לדוגמה; הזכאות בפועל נקבעת על ידי הגוף המוסמך. הגשת הטפסים נעשית על ידי המשתמש.</p>
@@ -665,6 +669,10 @@
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.querySelector('.ms').textContent = 'menu';
   }));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !mobileNav.classList.contains('hidden')) { menuBtn.click(); menuBtn.focus(); }
+  });
 
   // ---- Waitlist → Google Sheet ----
   // Paste the Apps Script Web app URL (ends with /exec) here. See apps-script/waitlist.gs for setup.
@@ -736,5 +744,6 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
+<script type="module" src="js/a11y.js"></script>
 </body>
 </html>

@@ -140,6 +140,8 @@ export async function fillForm(form, pdfBytes, values, { instructions = [], audi
   const { PDFDocument, rgb } = PDFLib;
   const doc = await PDFDocument.load(pdfBytes);
   doc.registerFontkit(fontkit);
+  doc.setTitle(form.title, { showInWindowTitleBar: true });
+  doc.setLanguage('he-IL');
   const fonts = { heb: await doc.embedFont(heb, { subset: true }), lat: await doc.embedFont(lat, { subset: true }) };
   const pages = doc.getPages();
   const written = {};

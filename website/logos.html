@@ -18,7 +18,7 @@
   .muted { color: var(--muted); }
   a { color: var(--brand); }
   :focus-visible { outline: 3px solid rgba(30,64,175,.5); outline-offset: 2px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; margin-top: 24px; }
   .card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: 0 2px 8px rgba(15,23,42,.04); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .card.rec { border: 2px solid var(--brand); }
   .card header { display: flex; justify-content: space-between; align-items: center; min-height: 28px; }
@@ -29,22 +29,22 @@
   .swatch img { max-width: 100%; height: auto; }
   .light { background: #fff; border: 1px solid var(--line); color: var(--ink); }
   .dark { background: var(--ink); border: 1px solid var(--ink); color: #fff; }
-  .sizes { border-radius: 16px; padding: 14px; display: flex; justify-content: space-around; align-items: flex-end; }
+  .sizes { border-radius: 16px; padding: 14px; display: flex; justify-content: space-around; align-items: flex-end; flex-wrap: wrap; gap: 8px; }
   .sizes figure { text-align: center; }
   .sizes img { display: block; margin: 0 auto; }
   .sizes figcaption { font-size: 11px; color: var(--muted); margin-top: 6px; }
   .files { display: flex; flex-wrap: wrap; gap: 10px; color: var(--muted); margin-top: auto; }
-  .mock { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 68px; padding: 0 16px; margin-bottom: 8px; border-radius: 12px; }
+  .mock { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; flex-wrap: wrap; padding: 8px 16px; margin-bottom: 8px; border-radius: 12px; }
   .mock .nav { display: flex; gap: 24px; font-size: 14px; font-weight: 500; opacity: .8; }
   .mock .cta { background: var(--brand); color: #fff; border-radius: 12px; padding: 8px 18px; font-size: 14px; font-weight: 600; }
   .mock.dark .cta { background: #fff; color: var(--brand); }
   @media (max-width: 640px) { .mock .nav { display: none; } }
   .phones { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin-top: 16px; }
   .phone-wrap { text-align: center; font-weight: 600; }
-  .phone { width: 280px; height: 420px; border: 10px solid var(--ink); border-radius: 44px; background: linear-gradient(160deg, #334155, #1E293B); color: #fff; padding: 18px 14px; margin-bottom: 8px; }
+  .phone { width: 280px; max-width: 100%; min-height: 420px; border: 10px solid var(--ink); border-radius: 44px; background: linear-gradient(160deg, #334155, #1E293B); color: #fff; padding: 18px 14px; margin-bottom: 8px; }
   .num { font-variant-numeric: tabular-nums; }
   .clock { font-size: 40px; font-weight: 500; text-align: center; margin: 8px 0 24px; }
-  .apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 4px; }
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(52px, 1fr)); gap: 16px 4px; }
   .apps figure { display: flex; flex-direction: column; align-items: center; }
   .apps img, .ph { width: 52px; height: 52px; display: block; }
   .ph { border-radius: 13px; opacity: .45; }
@@ -130,5 +130,6 @@
     <p class="muted">לפני החלטה סופית כדאי להראות את שלוש ההצעות לכמה אנשים מקהל היעד, ולבדוק במאגר סימני המסחר שאין סמל דומה. הבדיקה הזו לא נעשתה.</p>
   </section>
 </main>
+<script type="module" src="js/a11y.js"></script>
 </body>
 </html>
