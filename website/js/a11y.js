@@ -3,6 +3,8 @@
 
 const KEY = 'zchutai-a11y';
 export const SIZES = [1, 1.15, 1.3, 1.5];
+const SITE = [['index.html', 'דף הבית'], ['check.html', 'בדיקת זכאות'], ['benefits.html', 'הטבות מחברות'],
+  ['apply.html', 'הפקת טפסים'], ['students.html', 'לסטודנטים'], ['accessibility.html', 'הצהרת נגישות']];
 const TOGGLES = { contrast: 'ניגודיות גבוהה', links: 'הדגשת קישורים', motion: 'עצירת אנימציות' };
 
 // Anything unreadable or out of range falls back to the defaults.
@@ -40,6 +42,7 @@ html.a11y-big header img { min-width: 0; max-width: 50%; object-fit: contain; }
 .a11y-skip { position: fixed; top: -100px; right: 12px; z-index: 80; background: #fff; color: #1E40AF; padding: 8px 16px; border-radius: 12px; font-weight: 600; box-shadow: 0 8px 24px rgba(15,23,42,.2); }
 .a11y-skip:focus { top: 12px; }
 .a11y-foot { text-align: center; padding: 16px; font-size: 14px; }
+.a11y-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; }
 .a11y-foot a { color: #1E40AF; text-decoration: underline; }
 .a11y-box { position: fixed; left: 16px; bottom: 16px; z-index: 70; font-size: 15px; color: #0F172A; }
 .a11y-box button { font: inherit; cursor: pointer; }
@@ -81,8 +84,11 @@ function setup() {
     if (!document.querySelector(`a[href="#${main.id}"]`)) {
       document.body.insertAdjacentHTML('afterbegin', `<a class="a11y-skip" href="#${main.id}">דלגו לתוכן</a>`);
     }
-    if (!document.querySelector('a[href="accessibility.html"]') && !location.pathname.endsWith('accessibility.html')) {
-      main.insertAdjacentHTML('afterend', '<footer class="a11y-foot"><a href="accessibility.html">הצהרת נגישות</a></footer>');
+    // A list of all pages at the bottom. The home page has its own.
+    if (!document.querySelector('footer a[href="accessibility.html"]')) {
+      const here = location.pathname.split('/').pop();
+      const links = SITE.map(([href, text]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${text}</a>`);
+      main.insertAdjacentHTML('afterend', `<div class="a11y-foot"><nav aria-label="כל העמודים">${links.join(' ')}</nav></div>`);
     }
   }
   // Everything that is page content gets resized; the menu itself does not.
@@ -146,6 +152,8 @@ function setup() {
   // Keep the button above a footer that is fixed to the bottom of the screen.
   const lift = () => {
     const fixed = [...document.querySelectorAll('body > footer')].find((f) => getComputedStyle(f).position === 'fixed');
+    const foot = document.querySelector('.a11y-foot');
+    if (foot) foot.style.paddingBottom = fixed ? `${fixed.getBoundingClientRect().height + 16}px` : '';
     box.style.bottom = `${(fixed ? fixed.getBoundingClientRect().height : 0) + 16}px`;
   };
   addEventListener('resize', lift);

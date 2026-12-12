@@ -13,7 +13,7 @@
   .num { font-variant-numeric: tabular-nums; }
   .field { width: 100%; height: 48px; border-radius: 12px; border: 1.5px solid #64748B; background: #fff; padding: 0 12px; font-size: 15px; outline: none; }
   .field[aria-invalid="true"] { border-color: #B91C1C; border-width: 2.5px; }
-  .field:focus { border-color: #1E40AF; box-shadow: 0 0 0 3px rgba(30,64,175,.1); }
+  .field:focus { border-color: #1E40AF; box-shadow: 0 0 0 3px rgba(30,64,175,.6); }
   :focus-visible { outline: 3px solid rgba(30,64,175,.45); outline-offset: 2px; }
   .btn { height: 48px; border-radius: 12px; padding: 0 20px; font-weight: 600; font-size: 15px; }
   .btn-primary { background: #1E40AF; color: #fff; } .btn-primary:hover { background: #1E3A8A; }
@@ -24,9 +24,15 @@
 </head>
 <body class="bg-canvas text-ink font-sans antialiased pb-28">
 <header class="bg-white border-b border-line">
-  <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+  <div class="max-w-3xl mx-auto px-4 min-h-[4rem] py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
     <a href="index.html"><img src="assets/logo/b-palm-lockup.svg" alt="ZchutAI – זכות-AI" class="h-9 w-auto"></a>
-    <nav class="flex gap-4 text-[14px] font-medium text-brand"><a href="check.html">בדיקה מהירה</a><a href="index.html">חזרה לאתר</a></nav>
+    <nav class="flex flex-wrap gap-x-4 gap-y-1 text-[14px] font-medium text-brand" aria-label="ניווט ראשי">
+      <a href="check.html">בדיקת זכאות</a>
+      <a href="benefits.html">הטבות מחברות</a>
+      <a href="apply.html" aria-current="page" class="underline underline-offset-4">הפקת טפסים</a>
+      <a href="students.html">לסטודנטים</a>
+      <a href="index.html">דף הבית</a>
+    </nav>
   </div>
 </header>
 
@@ -56,7 +62,9 @@
   <!-- Step 1 -->
   <section data-panel="1" class="mt-5 rounded-3xl bg-white border border-line shadow-l1 p-5 sm:p-6">
     <h2 class="text-xl font-bold" tabindex="-1">מה לבדוק?</h2>
-    <div class="mt-4 grid sm:grid-cols-2 gap-3">
+    <fieldset class="mt-4" aria-describedby="trackError">
+      <legend class="sr-only">מה לבדוק? אפשר לבחור יותר ממסלול אחד.</legend>
+      <div class="grid sm:grid-cols-2 gap-3">
       <label class="flex gap-3 rounded-2xl border-2 border-line p-4 cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-brand-soft">
         <input type="checkbox" name="track" value="A" class="mt-1 h-5 w-5 accent-[#1E40AF]" checked>
         <span><b>מעטפת מילואים</b><br><span class="text-[14px] text-ink-muted">הנחה בארנונה, נקודות זיכוי ללוחמים בטופס 101, מענקי קרן הסיוע</span></span>
@@ -66,6 +74,7 @@
         <span><b>משפחה, ילדים והכנסות</b><br><span class="text-[14px] text-ink-muted">ארנונה לפי מבחן הכנסה, נקודות זיכוי לילדים, סבסוד מעונות יום</span></span>
       </label>
     </div>
+    </fieldset>
     <p id="trackError" class="hidden mt-3 text-[14px] text-red-700" role="alert">בחרו לפחות מסלול אחד.</p>
     <button id="toDocs" class="btn btn-primary mt-5 w-full">המשך</button>
   </section>

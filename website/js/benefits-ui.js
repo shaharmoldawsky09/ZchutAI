@@ -50,8 +50,8 @@ function readProfile() {
 
 function card({ benefit, provider, conditions, status }, i) {
   const badge = status === 'yes'
-    ? `<span class="rounded-full bg-money-soft border border-money-line text-money-text text-[12px] font-medium px-2.5 py-1 whitespace-nowrap">${benefit.requires ? 'מתאים לפרטים שלכם' : 'פתוח לכולם'}</span>`
-    : '<span class="rounded-full bg-warn-soft border border-warn-line text-warn-text text-[12px] font-medium px-2.5 py-1 whitespace-nowrap">חסר מידע</span>';
+    ? `<span class="rounded-full bg-money-soft border border-money-line text-money-text text-[12px] font-medium px-2.5 py-1">${benefit.requires ? 'מתאים לפרטים שלכם' : 'פתוח לכולם'}</span>`
+    : '<span class="rounded-full bg-warn-soft border border-warn-line text-warn-text text-[12px] font-medium px-2.5 py-1">חסר מידע</span>';
   const list = conditions.map((c) => `<li><b class="font-medium">${c.result ? 'מתקיים' : 'לבדיקה'}:</b> ${esc(c.label)}</li>`).join('');
   return `<li class="rounded-[20px] bg-white border border-line shadow-l1 p-5">
     <div class="flex items-start justify-between gap-3"><h3 class="font-bold text-[17px]"><span class="num text-ink-faint">${i + 1}.</span> ${esc(benefit.title)}</h3>${badge}</div>

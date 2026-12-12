@@ -20,7 +20,9 @@ function go(step) {
   document.querySelectorAll('#steps [data-step]').forEach((li) => {
     const n = Number(li.dataset.step);
     li.className = `flex-1 border-t-4 pt-1.5 ${n < step ? 'border-money text-money-strong' : n === step ? 'border-brand text-brand' : 'border-line text-ink-faint'}`;
-    li.toggleAttribute('aria-current', n === step);
+    // The current and finished steps are also marked without color.
+    if (n === step) { li.setAttribute('aria-current', 'step'); li.className += ' font-extrabold underline underline-offset-4'; } else li.removeAttribute('aria-current');
+    if (n < step) li.className += " after:content-['_✓']";
   });
   const h = $(`[data-panel="${step}"] h2`);
   h?.focus({ preventScroll: true });
@@ -48,7 +50,7 @@ function renderDocs() {
     <div class="rounded-2xl border border-line p-4" data-doc="${k}">
       <div class="flex items-center justify-between gap-3">
         <b>${esc(DOC_KINDS[k].label)}</b>
-        <label class="btn btn-ghost !h-10 !px-4 cursor-pointer text-[14px] flex items-center focus-within:ring-4 focus-within:ring-brand/20">בחרו קובץ
+        <label class="btn btn-ghost !h-10 !px-4 cursor-pointer text-[14px] flex items-center focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-brand">בחרו קובץ
           <input type="file" accept="application/pdf,image/*" class="sr-only" aria-label="${esc(DOC_KINDS[k].label)}"></label>
       </div>
       <div class="doc-status mt-2 text-[14px] text-ink-muted" role="status" aria-live="polite">${docSummary(k)}</div>
