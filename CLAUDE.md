@@ -70,7 +70,7 @@ The spec's multi-agent flow, all deterministic. **There is no LLM in the project
 - Civic Trust tokens in `assets/theme.js` (Tailwind CDN): `brand`, `ink`, `money`, `warn`, `canvas`, `line`. Source: `stitch_zchutai_product_requirements_document/civic_trust/DESIGN.md`. Fonts: Rubik and Material Symbols.
 - Contrast: `#059669` is for large amounts and icons only. Small text and buttons use `money-strong` (`#047857`). Form fields use a `#64748B` border. More in `website/design-review.md`.
 - Copy is Hebrew in the plural ("מגיע לכם") or with a slash ("עובד/ת"), short and plain, with no hype and no promised amount. Every screen keeps the legal disclaimer (`apply.html` has it in a fixed footer).
-- Accessibility (IS 5568, WCAG 2.1 AA): every new page loads `js/a11y.js`; update `accessibility.html` when what is or isn't accessible changes.
+- Accessibility (IS 5568, WCAG 2.1 AA): every new page loads `js/a11y.js`; update `accessibility.html` when what is or isn't accessible changes.  The self-check against the standard is `website/accessibility-check.md`.
 - Accessibility: focus moves to the heading on each step change, statuses use `role="status"`, and status is never shown by color alone.
 
 ## Adding a form
