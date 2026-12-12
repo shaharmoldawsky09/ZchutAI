@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZchutAI – הטבות מחברות פרטיות</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/b-palm-icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script src="assets/theme.js"></script>
+<style>
+  .num { font-variant-numeric: tabular-nums; }
+  .field { width: 100%; height: 48px; border-radius: 12px; border: 1.5px solid #64748B; background: #fff; padding: 0 12px; font-size: 15px; outline: none; }
+  .field:focus { border-color: #1E40AF; box-shadow: 0 0 0 3px rgba(30,64,175,.1); }
+  :focus-visible { outline: 3px solid rgba(30,64,175,.45); outline-offset: 2px; }
+  .btn { min-height: 48px; border-radius: 12px; padding: 0 20px; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; }
+  .btn-primary { background: #1E40AF; color: #fff; } .btn-primary:hover { background: #1E3A8A; }
+  .btn-ghost { border: 1.5px solid #64748B; color: #0F172A; background: #fff; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  dialog::backdrop { background: rgba(15,23,42,.55); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body class="bg-canvas text-ink font-sans antialiased">
+<header class="bg-white border-b border-line">
+  <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="index.html"><img src="assets/logo/b-palm-lockup.svg" alt="ZchutAI – זכות-AI" class="h-9 w-auto"></a>
+    <nav class="flex gap-4 text-[14px] font-medium text-brand"><a href="check.html">בדיקה מהירה</a><a href="index.html">חזרה לאתר</a></nav>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-4 py-8">
+  <h1 class="text-3xl sm:text-4xl font-bold">הטבות מחברות פרטיות</h1>
+  <p class="mt-3 text-ink-muted text-lg">סמנו מה יש לכם, וקבלו עד 10 הטבות שמתאימות. הכל קורה בדפדפן: שום פרט לא נשלח ולא נשמר.</p>
+
+  <form id="form" class="mt-6 rounded-3xl bg-white border border-line shadow-l1 p-5 sm:p-6">
+    <fieldset><legend class="text-xl font-bold">מה יש לכם?</legend>
+      <div id="memberships" class="mt-3 grid sm:grid-cols-2 gap-2"></div></fieldset>
+    <fieldset class="mt-6"><legend class="text-xl font-bold">מה מעניין אתכם? <span class="text-[14px] font-normal text-ink-muted">(לא חובה)</span></legend>
+      <div id="categories" class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2"></div></fieldset>
+    <div id="questions" class="mt-5 grid gap-4"></div>
+    <button id="submit" type="submit" class="btn btn-primary mt-6 w-full" disabled>הציגו הטבות</button>
+    <p id="loadError" class="mt-3 text-[14px] text-red-700" role="alert" hidden>לא הצלחנו לטעון את רשימת ההטבות. רעננו את הדף ונסו שוב.</p>
+  </form>
+
+  <section id="results" class="mt-8" hidden>
+    <h2 id="resultsTitle" tabindex="-1" class="text-2xl font-bold">ההטבות שמתאימות לכם</h2>
+    <p id="summary" class="mt-1 text-ink-muted" role="status"></p>
+    <form id="commandForm" class="mt-4 flex gap-2">
+      <label for="command" class="sr-only">פקודה</label>
+      <input id="command" class="field" autocomplete="off" placeholder='למשל: "ממש 1" או "נופש"'>
+      <button class="btn btn-ghost" type="submit">בצעו</button>
+    </form>
+    <p id="reply" class="mt-2 text-[14px] text-ink-muted" role="status"></p>
+    <ol id="list" class="mt-4 grid gap-3"></ol>
+  </section>
+
+  <p class="mt-8 text-[12.5px] text-ink-faint">הרשימה חלקית ונאספה ידנית מאתרי החברות. התנאים משתנים, והחברה היא שקובעת את הזכאות. ZchutAI אינה קשורה לחברות האלה ואינה מקבלת מהן תשלום. זה אינו ייעוץ פיננסי או משפטי.</p>
+</main>
+
+<dialog id="dialog" aria-labelledby="dTitle" class="rounded-3xl p-0 w-[min(92vw,30rem)]">
+  <div class="p-6">
+    <h2 id="dTitle" class="text-xl font-bold"></h2>
+    <ol id="dSteps" class="mt-4 list-decimal ps-5 space-y-2 text-[15px]"></ol>
+    <p class="mt-3 text-[13.5px] text-ink-muted">אתם מתחברים ומאשרים בעצמכם. ZchutAI לא נכנסת לחשבון שלכם.</p>
+    <div class="mt-5 flex flex-wrap gap-2">
+      <a id="dLink" target="_blank" rel="noopener noreferrer" class="btn btn-primary"></a>
+      <button id="dCopy" type="button" class="btn btn-ghost">העתיקו את הפרטים</button>
+      <form method="dialog"><button class="btn btn-ghost">סגירה</button></form>
+    </div>
+    <p id="dStatus" class="mt-3 text-[14px] text-money-strong" role="status"></p>
+  </div>
+</dialog>
+<script type="module" src="js/benefits-ui.js"></script>
+</body>
+</html>

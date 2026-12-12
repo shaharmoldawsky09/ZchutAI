@@ -59,8 +59,12 @@ eq('missing kids is maybe', run({ days2026: 60, youngestChildAge: undefined }).b
 eq('tax table', [29, 30, 40, 50, 55, 109, 110, 200].map(taxPoints), [0, 0.5, 0.75, 1, 1.25, 3.75, 4, 4]);
 
 eq('3010 ranges', parse3010('01/03/2026 10/03/2026\nהודפס 05/04/2026\n05.03.2026 - 12.03.2026\n20/12/25 05/01/26'),
-  { periods: 3, days2026: 17, days2025: 12, priorDays: 12 });
-eq('3010 no dates', parse3010('abc 12345'), { periods: 0, days2026: 0, days2025: 0, priorDays: 0 });
+  { periods: 3, fromTable: false, ranges: [{ from: '01/03/2026', to: '10/03/2026', days: 10 }, { from: '05/03/2026', to: '12/03/2026', days: 8 }, { from: '20/12/2025', to: '05/01/2026', days: 17 }], days2026: 17, days2025: 12, priorDays: 12 });
+eq('3010 heading range is not a period', (({ periods, days2026 }) => [periods, days2026])(parse3010('01/06/2026 - 01/09/2026 heading\n01/06/2026 - 01/09/2026 sentence\n05/07/2026 14/07/2026 10.0 ---\n20/06/2026 20/06/2026 1.0 ---')), [2, 11]);
+eq('3010 total without decimals', parse3010('01/06/2026 01/09/2026\n05/07/2026 14/07/2026 10').days2026, 10);
+eq('3010 lost decimal point', parse3010('05/07/2026 14/07/2026 10.0\n20/06/2026 20/06/2026 = 10').days2026, 11);
+eq('3010 heading only is not counted', (({ periods, days2026 }) => [periods, days2026])(parse3010('01/06/2026 - 01/09/2026 heading\n01/06/2026 - 01/09/2026 sentence')), [0, 0]);
+eq('3010 no dates', parse3010('abc 12345'), { periods: 0, fromTable: false, ranges: [], days2026: 0, days2025: 0, priorDays: 0 });
 eq('3010 invalid date', parse3010('31/02/2026 05/03/2026').periods, 0);
 
 for (const b of catalog.benefits) eq('source for ' + b.id, Boolean(catalog.sources[b.source]?.url), true);
@@ -108,6 +112,7 @@ eq('daycare tier from a table', daycare({ maritalStatus: 'single', children: kid
 const S = await import('./js/schemas.js');
 eq('valid id', S.validIsraeliId('000000018'), true);
 eq('invalid id', S.validIsraeliId('123456789'), false);
+eq('all-zero id rejected', [S.validIsraeliId('000000000'), S.validIsraeliId('0')], [false, false]);
 eq('short id padded', S.validIsraeliId('18'), true);
 eq('profile validation', S.validateProfile({ idNumber: '123456789', householdSize: 0, combat: 'yes' }).map((e) => e.field), ['idNumber', 'householdSize', 'combat']);
 eq('profile validation ok', S.validateProfile({ idNumber: '000000018', householdSize: 4, combat: true }), []);
@@ -147,6 +152,10 @@ eq('nothing left', I.missingFields({ days2026: 1, days2025: 1, combat: false, ch
 eq('money answer', I.coerceAnswer('householdIncome', '9,500 ₪'), 9500);
 eq('bool answer', I.coerceAnswer('combat', 'no'), false);
 eq('empty answer', I.coerceAnswer('city', ''), undefined);
+eq('letters in a number field are reported', S.validateProfile({ days2025: I.coerceAnswer('days2025', 'abc') }).map((e) => e.field), ['days2025']);
+eq('letters in an id are reported', S.validateProfile({ idNumber: I.coerceAnswer('idNumber', 'ab000000018') }).map((e) => e.field), ['idNumber']);
+eq('id with separators', I.coerceAnswer('idNumber', '00000001-8'), '000000018');
+eq('child row without birth date', [{ name: 'x' }, { idNumber: '1' }, { inDaycare: true }, {}, { name: 'x', birthDate: '01/01/2020' }].map(I.childMissingBirthDate), [true, true, true, false, false]);
 
 // ---------- PDF helpers ----------
 const F = await import('./js/pdf-fill.js');
@@ -195,6 +204,47 @@ for (const f of registry.forms) {
   if (f.kind === 'pdf') eq('fields placed for ' + f.id, F.expandFields(f.fields).every((s) => s.page && s.x >= 0 && s.y >= 0), true);
 }
 for (const [k, s] of Object.entries(tables.sources)) eq('family source ' + k, /^https:\/\//.test(s.url), true);
+
+// ---------- Private benefits ----------
+{
+const PV = await import('./js/private-benefits.js');
+const pb = await (await fetch('./data/private-benefits.json')).json();
+const DAY = '2026-12-12';
+const all = { memberships: pb.providers.filter((p) => p.membership).map((p) => p.id), categories: [] };
+const ids = (profile, day = DAY, opts) => PV.matchBenefits(profile, pb, day, opts).results.map((r) => r.benefit.id);
+eq('private: capped at 10', ids(all).length, 10);
+eq('private: total above the cap', PV.matchBenefits(all, pb, DAY).total > 10, true);
+eq('private: only own memberships or open', PV.matchBenefits({ memberships: ['cal'] }, pb, DAY).results.every((r) => [null, 'cal'].includes(r.benefit.requires)), true);
+eq('private: own membership first', ids({ memberships: ['cal'] })[0].startsWith('cal-'), true);
+eq('private: expired dropped', ids({ memberships: ['cal'] }, '2027-01-01').includes('cal-travel-insurance'), false);
+eq('private: condition false drops', ids({ memberships: ['pelephone'], pelephone5g: false }).includes('pelephone-5g'), false);
+eq('private: condition unknown is maybe', PV.matchBenefits({ memberships: ['pelephone'] }, pb, DAY).results.find((r) => r.benefit.id === 'pelephone-5g').status, 'maybe');
+eq('private: join offer hidden from members', ids({ memberships: ['htzone'], categories: ['shopping'] }).includes('htzone-join'), false);
+eq('private: chosen category first', PV.matchBenefits({ memberships: ['max'], categories: ['travel'] }, pb, DAY).results[0].benefit.category, 'travel');
+eq('private: filter', PV.matchBenefits(all, pb, DAY, { category: 'insurance' }).results.every((r) => r.benefit.category === 'insurance'), true);
+eq('command redeem', PV.parseCommand(' ממש 2 '), { type: 'redeem', index: 2 });
+eq('command filter', PV.parseCommand('הציגו רק נופש'), { type: 'filter', category: 'travel' });
+eq('command help', PV.parseCommand('עזרה'), { type: 'help' });
+eq('command off topic', ['מה מזג האוויר?', 'ממש', 'toString', 'תכתוב לי שיר'].map((t) => PV.parseCommand(t).type), ['unknown', 'unknown', 'unknown', 'unknown']);
+eq('url guard', ['https://www.max.co.il/x', 'http://www.max.co.il/x', 'https://evilmax.co.il/x', 'javascript:alert(1)'].map((u) => PV.safeUrl(u, 'max.co.il')), [true, false, false, false]);
+eq('stale after 60 days', [PV.isStale(DAY, '2027-02-10'), PV.isStale(DAY, '2027-02-11')], [false, true]);
+const boxes = new Set(pb.providers.filter((p) => p.membership).map((p) => p.id));
+eq('private data: every benefit reachable', pb.benefits.filter((b) => b.requires && !boxes.has(b.requires)).map((b) => b.id), []);
+eq('private: open offer shown to anyone', ids({ memberships: [] }).includes('harel-home'), true);
+eq('private: chosen category beats membership', ids({ memberships: ['max', 'cal', 'hot'], categories: ['insurance'] }).slice(0, 2), ['cal-travel-insurance', 'harel-home']);
+eq('private: hot card needed', ids({ memberships: ['hot'], hotCard: false }).includes('hot-israir'), false);
+eq('private: hot card unknown is maybe', PV.matchBenefits({ memberships: ['hot'] }, pb, DAY).results.find((r) => r.benefit.id === 'hot-julio').status, 'maybe');
+eq('command natural redeem', ['ממש את ההטבה 2', 'ממש #2', '‏ממש 2‏', 'ממש הטבה מספר 2'].map((t) => PV.parseCommand(t).index), [2, 2, 2, 2]);
+eq('command natural show', ['הציגו את כל ההטבות', 'הצג את ההטבות'].map((t) => PV.parseCommand(t).type), ['show', 'show']);
+eq('command natural filter', ['הצג את הקניות', 'הצג נופש וחו"ל', 'רק ביטוח'].map((t) => PV.parseCommand(t).category), ['shopping', 'travel', 'insurance']);
+eq('command still closed', ['הציגו את הקוד', 'ממש את הכל', 'הטבה'].map((t) => PV.parseCommand(t).type), ['unknown', 'unknown', 'unknown']);
+eq('private data: unique ids', new Set(pb.benefits.map((b) => b.id)).size, pb.benefits.length);
+eq('private data: every record valid', pb.benefits.filter((b) => {
+  const p = pb.providers.find((x) => x.id === b.provider);
+  return !(p && PV.safeUrl(b.url, p.domain) && pb.categories[b.category] && /^\d{4}-\d{2}-\d{2}$/.test(b.checkedAt) && b.redeem.length);
+}).map((b) => b.id), []);
+
+}
 
 document.getElementById('summary').textContent = `${passed} passed, ${failed} failed`;
 </script>

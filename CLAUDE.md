@@ -20,9 +20,10 @@ ZchutAI is a static Hebrew RTL site for an Israeli benefits app. Everything, inc
 
 | Page | Purpose |
 |---|---|
-| `website/index.html` | Marketing page and waitlist (`WAITLIST_ENDPOINT` is empty, so signups are not saved; see `apps-script/waitlist.gs`) |
+| `website/index.html` | Marketing page and waitlist (`WAITLIST_ENDPOINT` is empty, so the form is disabled and says so; see `apps-script/waitlist.gs`) |
 | `website/check.html` + `js/check.js` | Quick reservist eligibility check (`rules.js` + the catalog) |
 | `website/apply.html` + `js/apply.js` | MVP wizard: track, documents, questions, eligibility, then an official form filled and audited |
+| `website/benefits.html` + `js/benefits-ui.js` | Private-company benefits: at most 10 results and a closed command set for redemption |
 | `website/students.html`, `logos.html` | Marketing page and logo sheet |
 | `website/tests.html` | The only tests. Open through the preview server; the heading shows `N passed, M failed` |
 
@@ -55,6 +56,13 @@ The spec's multi-agent flow, all deterministic. **There is no LLM in the project
   - The child credit points table comes from כל־זכות and covers 2026 (242 ₪ per month per point).
 - Don't add a number without a source, and don't present an estimate as fact.
 - **Privacy:** documents and answers never leave the browser. The only network requests are static files and libraries from jsDelivr. Don't add a request that sends user data.
+
+## Private benefits
+
+- `js/private-benefits.js` holds pure matching and command parsing; `data/private-benefits.json` holds providers, follow-up questions and benefits. No LLM, so it costs no tokens at run time.
+- Add only what was read on the company's own public page, with `url`, `checkedAt` and `validUntil` when published. Skip pages that are blocked, members-only or unreadable; never fill a figure from memory or a third-party site. The data is a manual snapshot.
+- Redemption only prepares: steps, a copy button and the official link (`https` on the provider's domain, enforced by `safeUrl`). The feature never signs in, submits or stores anything.
+- Not covered as of 12.12.2026: Isracard (blocks automated access), Hever (unreadable), Cellcom, Partner, HOT Mobile, Migdal, Menora, Clal, Phoenix (nothing verified).
 
 ## Design and copy
 

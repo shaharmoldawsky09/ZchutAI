@@ -1,7 +1,7 @@
 // The apply.html wizard: tracks -> documents -> questions -> eligibility and forms.
 import { loadData, buildProfile, evaluateAll, formsFor, formValues, populateAndAudit, TAX_YEAR } from './pipeline.js';
 import { readDocument } from './ocr-docs.js';
-import { missingFields, coerceAnswer } from './intake.js';
+import { missingFields, coerceAnswer, childMissingBirthDate } from './intake.js';
 import { DOC_KINDS, FIELDS, validateProfile } from './schemas.js';
 import * as vault from './vault.js';
 
@@ -25,7 +25,10 @@ function go(step) {
   h?.focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.back))));
+document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => {
+  $('#qErrors').classList.add('hidden');
+  go(Number(b.dataset.back));
+}));
 
 $('#toDocs').addEventListener('click', () => {
   state.tracks = [...document.querySelectorAll('input[name=track]:checked')].map((i) => i.value);
@@ -163,35 +166,45 @@ function renderQuestions(qs) {
   $('#qErrors').classList.add('hidden');
 }
 
-function readChildren(wrap) {
-  const rows = [...wrap.querySelectorAll('.child')].map((row) => {
-    const d = $('.c-birth', row).value; // yyyy-mm-dd
-    if (!d) return null;
-    const [y, m, day] = d.split('-');
-    return { birthDate: `${day}/${m}/${y}`, birthYear: Number(y), name: $('.c-name', row).value.trim() || undefined,
+function childRows(wrap) {
+  return [...wrap.querySelectorAll('.child')].map((row) => {
+    const birth = $('.c-birth', row);
+    const [y, m, day] = birth.value.split('-'); // yyyy-mm-dd
+    return { birthDate: birth.value ? `${day}/${m}/${y}` : undefined, birthYear: birth.value ? Number(y) : undefined,
+      partialDate: birth.validity.badInput, name: $('.c-name', row).value.trim() || undefined,
       idNumber: $('.c-id', row).value.replace(/\D/g, '') || undefined, inDaycare: $('.c-daycare', row).checked };
-  }).filter(Boolean);
+  });
+}
+
+function readChildren(wrap) {
+  const rows = childRows(wrap).filter((c) => c.birthDate).map(({ partialDate, ...c }) => c);
   return rows.length || wrap.dataset.none ? rows : undefined;
 }
 
 $('#toResults').addEventListener('click', () => {
   const keys = ($('#qForm').dataset.keys || '').split(',').filter(Boolean);
   const next = { ...state.answers };
+  let childError = false;
   for (const key of keys) {
     if (key === 'children' || key === 'childrenDetails') {
       const wrap = $('[data-children]');
-      if (wrap) next.children = readChildren(wrap);
+      if (wrap) {
+        childError = childRows(wrap).some(childMissingBirthDate);
+        next.children = readChildren(wrap);
+      }
       continue;
     }
     const el = $('#qForm').elements[key];
     if (el) next[key] = coerceAnswer(key, el.value);
   }
   const errors = validateProfile(next);
+  if (childError) errors.push({ field: 'children', message: 'חסר תאריך לידה לאחד הילדים. מלאו אותו או הסירו את השורה' });
   if (errors.length) {
     $('#qErrors').textContent = errors.map((e) => `${FIELDS[e.field]?.label || e.field}: ${e.message}`).join(' · ');
     $('#qErrors').classList.remove('hidden');
     return;
   }
+  $('#qErrors').classList.add('hidden');
   state.answers = next;
   keys.forEach((k) => state.asked.add(k));
   saveToVault();
