@@ -13,6 +13,7 @@
 | `website/index.html` | עמוד שיווקי ורשימת המתנה (ההרשמות עדיין לא נשמרות) |
 | `website/check.html` | בדיקת זכאות מהירה למשרתי מילואים |
 | `website/apply.html` | אשף: בחירת מסלול, העלאת מסמכים, שאלות, זכאויות ומילוי טופס |
+| `website/benefits.html` | הטבות מחברות פרטיות: עד 10 תוצאות לפי מה שיש לכם, והכנה למימוש |
 | `website/students.html` | עמוד שיווקי לסטודנטים |
 | `website/logos.html` | גיליון לוגואים |
 | `website/tests.html` | בדיקות |

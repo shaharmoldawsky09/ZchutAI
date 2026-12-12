@@ -1,0 +1,480 @@
+{
+  "updated": "2026-12-12",
+  "categories": {
+    "shopping": "קניות",
+    "leisure": "פנאי",
+    "travel": "נופש וחו״ל",
+    "telecom": "תקשורת",
+    "insurance": "ביטוח"
+  },
+  "providers": [
+    {
+      "id": "max",
+      "name": "max",
+      "domain": "max.co.il",
+      "membership": "יש לי כרטיס אשראי של max"
+    },
+    {
+      "id": "cal",
+      "name": "Cal (כאל)",
+      "domain": "cal-online.co.il",
+      "membership": "יש לי כרטיס אשראי של Cal"
+    },
+    {
+      "id": "hot",
+      "name": "מועדון הוט",
+      "domain": "hot.co.il",
+      "membership": "אני חבר/ה במועדון הוט"
+    },
+    {
+      "id": "htzone",
+      "name": "הייטקזון",
+      "domain": "htzone.co.il",
+      "membership": "יש לי כרטיס אשראי של הייטקזון"
+    },
+    {
+      "id": "pelephone",
+      "name": "פלאפון",
+      "domain": "pelephone.co.il",
+      "membership": "אני לקוח/ה פרטי/ת של פלאפון"
+    },
+    {
+      "id": "harel",
+      "name": "הראל",
+      "domain": "harel-group.co.il",
+      "membership": null
+    }
+  ],
+  "questions": [
+    {
+      "field": "htzonePro",
+      "provider": "htzone",
+      "label": "ממוצע החיוב בכרטיס הייטקזון ב-3 החודשים האחרונים מעל ₪3,000 בחודש?"
+    },
+    {
+      "field": "pelephone5g",
+      "provider": "pelephone",
+      "label": "אתם במסלול דור 5 (ולא בכרטיס נטען)?"
+    },
+    {
+      "field": "pelephoneDevices3",
+      "provider": "pelephone",
+      "label": "יש בחשבון לפחות 3 מכשירים שמתאימים לשירות תיקונים?"
+    }
+  ],
+  "benefits": [
+    {
+      "id": "max-cinema",
+      "provider": "max",
+      "category": "leisure",
+      "title": "קולנוע 1+1 בסינמה סיטי ובהוט סינמה",
+      "value": "סינמה סיטי: 1+1 החל מ-₪50. הוט סינמה: 1+1 ב-₪49.",
+      "terms": "תמורת פינוק.",
+      "requires": "max",
+      "newOnly": false,
+      "conditions": [
+
+      ],
+      "url": "https://www.max.co.il/benefits/movies",
+      "checkedAt": "2026-12-12",
+      "validUntil": null,
+      "redeem": [
+        "פתחו את הדף הרשמי.",
+        "בחרו סניף או אירוע והתחברו בעצמכם.",
+        "ההטבה ניתנת תמורת \"פינוק\" – בדקו שיש לכם יתרה."
+      ]
+    },
+    {
+      "id": "max-safari",
+      "provider": "max",
+      "category": "leisure",
+      "title": "ספארי רמת גן 1+1",
+      "value": "1+1 החל מ-₪129, וגם הנחת יחיד.",
+      "terms": "1+1 תמורת פינוק.",
+      "requires": "max",
+      "newOnly": false,
+      "conditions": [
+
+      ],
+      "url": "https://www.max.co.il/benefits/attractions",
+      "checkedAt": "2026-12-12",
+      "validUntil": null,
+      "redeem": [
+        "פתחו את הדף הרשמי.",
+        "בחרו סניף או אירוע והתחברו בעצמכם.",
+        "ההטבה ניתנת תמורת \"פינוק\" – בדקו שיש לכם יתרה."
+      ]
+    },
+    {
+      "id": "max-cashback",
+      "provider": "max",
+      "category": "shopping",
+      "title": "כסף בחזרה על קניות אונליין",
+      "value": "למשל AliExpress עד 9%, agoda ‏4%, סופר-פארם אונליין 3% לכרטיס האשראי.",
+      "terms": null,
+      "requires": "max",
+      "newOnly": false,
+      "conditions": [
+
+      ],
+      "url": "https://www.max.co.il/benefits/paybacksites",
+      "checkedAt": "2026-12-12",
+      "validUntil": null,
+      "redeem": [
+        "פתחו את הדף הרשמי.",
+        "בחרו את ההטבה והתחברו בעצמכם לאזור האישי.",
+        "בדקו את התנאים והשלימו את ההזמנה לפי ההוראות בדף."
+      ]
+    },
+    {
+      "id": "max-at-charge",
+      "provider": "max",
+      "category": "shopping",
+      "title": "הנחה במעמד החיוב בתשלום בנייד",
+      "value": "עד 20% הנחה בבתי עסק משתתפים.",
+      "terms": "למשלמים עם הנייד. שיעור ההנחה משתנה בין בתי עסק.",
+      "requires": "max",
+      "newOnly": false,
+      "conditions": [
+
+      ],
+      "url": "https://www.max.co.il/benefits/bizplus",
+      "checkedAt": "2026-12-12",
+      "validUntil": null,
+      "redeem": [
+        "פתחו את הדף הרשמי וחפשו בית עסק לפי תחום ואזור.",
+        "שלמו בנייד בבית העסק.",
+        "ההנחה ניתנת במעמד החיוב."
+      ]
+    },
+    {
+      "id": "max-esim",
+      "provider": "max",
+      "category": "travel",
+      "title": "eSIM לחו״ל עם 1GB חינם",
+      "value": "1GB ראשון חינם. חבילות ללא הגבלה: 3 ימים ב-₪49, ‏10 ימים ב-₪109.",
+      "terms": null,
+      "requires": "max",
+      "newOnly": false,
+      "conditions": [
+
+      ],
+      "url": "https://www.max.co.il/benefits/abroadbenefits/maxesim",
+      "checkedAt": "2026-12-12",
+      "validUntil": null,
+      "redeem": [
+        "פתחו את הדף הרשמי.",
+        "בחרו את ההטבה והתחברו בעצמכם לאזור האישי.",
+        "בדקו את התנאים והשלימו את ההזמנה לפי ההוראות בדף."
+      ]
+    },
+    {
+      "id": "cal-travel-insurance",
+      "provider": "cal",
+      "category": "insurance",
+      "title": "ביטוח נסיעות לחו״ל של הראל – 5 ימים חינם",
+      "value": "5 ימי ביטוח בסיס חינם לכם ולילד/ה אחד/ת עד גיל 18, ו-10% הנחה לימים 6–10 על בסיס וכבודה.",
+      "terms": "לרכישות חדשות, בכפוף לתנאי הפוליסה והחיתום.",
+      "requires": "cal",
+      "newOnly": false,
+      "conditions": [
+
+      ],
+      "url": "https://www.cal-online.co.il/goingabroad/abroad-benefits/insurance/",
+      "checkedAt": "2026-12-12",
+      "validUntil": "2026-12-31",
+      "redeem": [
+        "פתחו את הדף הרשמי.",
+        "היכנסו לרכישה רק דרך הקישור שבדף (אחרת ההטבה לא ניתנת).",
+        "בחרו את הכיסויים ושלמו את הפוליסה."
+      ]
+    },
+    {
+      "id": "cal-airalo",
+      "provider": "cal",
+      "category": "telecom",
+      "title": "25% הנחה על eSIM של Airalo",
+      "value": "25% הנחה על חבילות eSIM לחו״ל.",
+      "terms": null,
+      "requires": "cal",
+      "newOnly": false,
+      "conditions": [
+
+      ],
+      "url": "https://www.cal-online.co.il/goingabroad/abroad-benefits/",
+      "checkedAt": "2026-12-12",
+      "validUntil": null,
+      "redeem": [
+        "פתחו את הדף הרשמי.",
+        "בחרו את ההטבה והתחברו בעצמכם לאזור האישי.",
+        "בדקו את התנאים והשלימו את ההזמנה לפי ההוראות בדף."
+      ]
+    },
+    {
+      "id": "cal-car",
+      "provider": "cal",
+      "category": "travel",
+      "title": "18% הנחה על השכרת רכב בחו״ל",
+      "value": "18% הנחה על השכרת רכב.",
+      "terms": null,
+      "requires": "cal",
+      "newOnly": false,
+      "conditions": [
+
+      ],
+      "url": "https://www.cal-online.co.il/goingabroad/abroad-benefits/",
+      "checkedAt": "2026-12-12",
+      "validUntil": null,
+      "redeem": [
+        "פתחו את הדף הרשמי.",
+        "בחרו את ההטבה והתחברו בעצמכם לאזור האישי.",
+        "בדקו את התנאים והשלימו את ההזמנה לפי ההוראות בדף."
+      ]
+    },
+    {
+      "id": "cal-lounge",
+      "provider": "cal",
+      "category": "travel",
+      "title": "טרקלין ASPIRE בנתב״ג ב-₪140",
+      "value": "כניסה לטרקלין ב-₪140 במקום ₪290.",
+      "terms": null,
+      "requires": "cal",
+      "newOnly": false,
+      "conditions": [
+
+      ],
+      "url": "https://www.cal-online.co.il/goingabroad/abroad-benefits/",
+      "checkedAt": "2026-12-12",
+      "validUntil": null,
+      "redeem": [
+        "פתחו את הדף הרשמי.",
+        "בחרו את ההטבה והתחברו בעצמכם לאזור האישי.",
+        "בדקו את התנאים והשלימו את ההזמנה לפי ההוראות בדף."
+      ]
+    },
+    {
+      "id": "cal-attractions",
+      "provider": "cal",
+      "category": "leisure",
+      "title": "10% הנחה על אטרקציות בחו״ל (Cal.Travel)",
+      "value": "10% הנחה על אטרקציות בחו״ל.",
+      "terms": null,
+      "requires": "cal",
+      "newOnly": false,
+      "conditions": [
+
+      ],
+      "url": "https://www.cal-online.co.il/goingabroad/abroad-benefits/",
+      "checkedAt": "2026-12-12",
+      "validUntil": null,
+      "redeem": [
+        "פתחו את הדף הרשמי.",
+        "בחרו את ההטבה והתחברו בעצמכם לאזור האישי.",
+        "בדקו את התנאים והשלימו את ההזמנה לפי ההוראות בדף."
+      ]
+    },
+    {
+      "id": "hot-israir",
+      "provider": "hot",
+      "category": "travel",
+      "title": "1% הנחה בישראייר",
+      "value": "1% הנחה במעמד החיוב על טיסות, חבילות נופש ומלונות.",
+      "terms": "בתשלום בכרטיס ישראכרט-הוט או אמקס-הוט.",
+      "requires": "hot",
+      "newOnly": false,
+      "conditions": [
+
+      ],
+      "url": "https://www.hot.co.il/%D7%94%D7%98%D7%91%D7%94/34480/%D7%99%D7%A9%D7%A8%D7%90%D7%99%D7%99%D7%A8---%D7%AA%D7%99%D7%99%D7%A8%D7%95%D7%AA-%D7%95%D7%AA%D7%A2%D7%95%D7%A4%D7%94-%D7%91%D7%90%D7%A8%D7%A5-%D7%95%D7%91%D7%97%D7%95%60%D7%9C",
+      "checkedAt": "2026-12-12",
+      "validUntil": null,
+      "redeem": [
+        "הזמינו ישירות באתר ישראייר (הקישור בדף ההטבה).",
+        "שלמו בכרטיס ישראכרט-הוט או אמקס-הוט.",
+        "ההנחה מופיעה כזיכוי בפירוט החיוב, לא בקופה."
+      ]
+    },
+    {
+      "id": "hot-julio",
+      "provider": "hot",
+      "category": "travel",
+      "title": "1.5% הנחה בחוליו",
+      "value": "1.5% הנחה במעמד החיוב על טיסות, נופש והופעות.",
+      "terms": "אין כפל מבצעים.",
+      "requires": "hot",
+      "newOnly": false,
+      "conditions": [
+
+      ],
+      "url": "https://www.hot.co.il/%D7%94%D7%98%D7%91%D7%94/59558/%D7%97%D7%95%D7%9C%D7%99%D7%95-%D7%AA%D7%99%D7%99%D7%A8%D7%95%D7%AA",
+      "checkedAt": "2026-12-12",
+      "validUntil": null,
+      "redeem": [
+        "הזמינו באתר או באפליקציה של חוליו (לא בסניף).",
+        "שלמו בשקלים בכרטיס המשויך למועדון הוט.",
+        "ההנחה מופיעה בפירוט החיוב."
+      ]
+    },
+    {
+      "id": "hot-books",
+      "provider": "hot",
+      "category": "shopping",
+      "title": "18% הנחה ברשת צומת ספרים",
+      "value": "תו קנייה בהנחה של 18%.",
+      "terms": "כולל כפל מבצעים.",
+      "requires": "hot",
+      "newOnly": false,
+      "conditions": [
+
+      ],
+      "url": "https://www.hot.co.il/%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA_%D7%97%D7%99%D7%A4%D7%95%D7%A9/%D7%AA%D7%95%D7%95%D7%99%20%D7%A7%D7%A0%D7%99%D7%99%D7%94",
+      "checkedAt": "2026-12-12",
+      "validUntil": null,
+      "redeem": [
+        "פתחו את דף תווי הקנייה.",
+        "התחברו בעצמכם לחשבון המועדון.",
+        "רכשו את התו וממשו אותו ברשת לפי תנאיו."
+      ]
+    },
+    {
+      "id": "hot-golf",
+      "provider": "hot",
+      "category": "shopping",
+      "title": "25% הנחה במותגי קבוצת GOLF",
+      "value": "תו קנייה בהנחה של 25%.",
+      "terms": "כולל כפל מבצעים.",
+      "requires": "hot",
+      "newOnly": false,
+      "conditions": [
+
+      ],
+      "url": "https://www.hot.co.il/%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA_%D7%97%D7%99%D7%A4%D7%95%D7%A9/%D7%AA%D7%95%D7%95%D7%99%20%D7%A7%D7%A0%D7%99%D7%99%D7%94",
+      "checkedAt": "2026-12-12",
+      "validUntil": null,
+      "redeem": [
+        "פתחו את דף תווי הקנייה.",
+        "התחברו בעצמכם לחשבון המועדון.",
+        "רכשו את התו וממשו אותו לפי תנאיו."
+      ]
+    },
+    {
+      "id": "htzone-pro",
+      "provider": "htzone",
+      "category": "shopping",
+      "title": "PRO² – עד 15% החזר כספי באתר הייטקזון",
+      "value": "עד 15% החזר, עד ₪400 בחודש ו-₪2,500 בשנה.",
+      "terms": "ללא דמי כרטיס. לא תקף לרכב, ביטוח ומוצרים פיננסיים.",
+      "requires": "htzone",
+      "newOnly": false,
+      "conditions": [
+        {
+          "field": "htzonePro",
+          "op": "==",
+          "value": true,
+          "label": "סטטוס PRO²: חיוב ממוצע מעל ₪3,000 בחודש"
+        }
+      ],
+      "url": "https://www.htzone.co.il/%D7%9C%D7%A7%D7%95%D7%97-PRO",
+      "checkedAt": "2026-12-12",
+      "validUntil": "2027-03-01",
+      "redeem": [
+        "פתחו את הדף הרשמי.",
+        "קנו באתר הייטקזון מוצרים המסומנים בהחזר.",
+        "נצלו את ההחזר שנטען בארנק בתוך 90 יום."
+      ]
+    },
+    {
+      "id": "htzone-join",
+      "provider": "htzone",
+      "category": "shopping",
+      "title": "שואב שוטף במתנה למצטרפים לכרטיס",
+      "value": "שואב שוטף EUREKA בשווי ₪2,090 למצטרפים בדצמבר.",
+      "terms": "הצטרפות לכרטיס אשראי. בדקו את התנאים לפני שמגישים.",
+      "requires": null,
+      "newOnly": true,
+      "conditions": [
+
+      ],
+      "url": "https://www.htzone.co.il/%D7%9C%D7%A7%D7%95%D7%97-PRO",
+      "checkedAt": "2026-12-12",
+      "validUntil": "2026-12-31",
+      "redeem": [
+        "פתחו את הדף הרשמי.",
+        "קראו את תנאי ההצטרפות לכרטיס האשראי.",
+        "הגישו בעצמכם בקשה לכרטיס."
+      ]
+    },
+    {
+      "id": "pelephone-care",
+      "provider": "pelephone",
+      "category": "telecom",
+      "title": "תיקוני מכשירים לכל המשפחה עד ₪99 בחודש",
+      "value": "עד 5 שירותי תיקונים בתשלום חודשי של עד ₪99. מחיר התיקון והחלקים לא כלול.",
+      "terms": "דורש הוספה של שירות תיקונים חדש אחד לפחות.",
+      "requires": "pelephone",
+      "newOnly": false,
+      "conditions": [
+        {
+          "field": "pelephoneDevices3",
+          "op": "==",
+          "value": true,
+          "label": "לפחות 3 מכשירים מתאימים בחשבון"
+        }
+      ],
+      "url": "https://www.pelephone.co.il/ds/heb/repair/careFamily/",
+      "checkedAt": "2026-12-12",
+      "validUntil": null,
+      "redeem": [
+        "פתחו את הדף הרשמי וקראו את התנאים.",
+        "פנו למרכז שירות או למוקד של פלאפון כדי להצטרף."
+      ]
+    },
+    {
+      "id": "pelephone-5g",
+      "provider": "pelephone",
+      "category": "leisure",
+      "title": "מועדון הטבות 5G: מופעים, אביזרים וחו״ל",
+      "value": "למשל 20% הנחה למחזמר או ₪75 לקניית אביזרים.",
+      "terms": "עד שתי חוויות בחודש; הטבה נוספת אחת ל-4 חודשים. לכל הטבה תוקף משלה.",
+      "requires": "pelephone",
+      "newOnly": false,
+      "conditions": [
+        {
+          "field": "pelephone5g",
+          "op": "==",
+          "value": true,
+          "label": "מסלול דור 5"
+        }
+      ],
+      "url": "https://www.pelephone.co.il/digitalsite/heb/5g/benefits/",
+      "checkedAt": "2026-12-12",
+      "validUntil": null,
+      "redeem": [
+        "פתחו את הדף הרשמי ולחצו \"לבחירת ההטבה\".",
+        "התחברו בעצמכם; אישור יישלח ב-SMS.",
+        "ממשו לפי תנאי ההטבה שבחרתם."
+      ]
+    },
+    {
+      "id": "harel-home",
+      "provider": "harel",
+      "category": "insurance",
+      "title": "עד 40% הנחה בביטוח דירה",
+      "value": "עד 40% הנחה בביטוח מבנה ותכולה למצטרפים.",
+      "terms": "בכפוף לתנאי המבצע.",
+      "requires": "harel",
+      "newOnly": false,
+      "conditions": [
+
+      ],
+      "url": "https://www.harel-group.co.il/",
+      "checkedAt": "2026-12-12",
+      "validUntil": null,
+      "redeem": [
+        "פתחו את אתר הראל ובחרו \"ביטוח דירה\".",
+        "מלאו בעצמכם את פרטי הדירה לקבלת הצעה.",
+        "השוו את ההצעה לפני שמצטרפים."
+      ]
+    }
+  ]
+}

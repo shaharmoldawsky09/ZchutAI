@@ -196,6 +196,37 @@ for (const f of registry.forms) {
 }
 for (const [k, s] of Object.entries(tables.sources)) eq('family source ' + k, /^https:\/\//.test(s.url), true);
 
+// ---------- Private benefits ----------
+{
+const PV = await import('./js/private-benefits.js');
+const pb = await (await fetch('./data/private-benefits.json')).json();
+const DAY = '2026-12-12';
+const all = { memberships: pb.providers.filter((p) => p.membership).map((p) => p.id), categories: [] };
+const ids = (profile, day = DAY, opts) => PV.matchBenefits(profile, pb, day, opts).results.map((r) => r.benefit.id);
+eq('private: capped at 10', ids(all).length, 10);
+eq('private: total above the cap', PV.matchBenefits(all, pb, DAY).total > 10, true);
+eq('private: only own memberships or open', PV.matchBenefits({ memberships: ['cal'] }, pb, DAY).results.every((r) => [null, 'cal'].includes(r.benefit.requires)), true);
+eq('private: own membership first', ids({ memberships: ['cal'] })[0].startsWith('cal-'), true);
+eq('private: expired dropped', ids({ memberships: ['cal'] }, '2027-01-01').includes('cal-travel-insurance'), false);
+eq('private: condition false drops', ids({ memberships: ['pelephone'], pelephone5g: false }).includes('pelephone-5g'), false);
+eq('private: condition unknown is maybe', PV.matchBenefits({ memberships: ['pelephone'] }, pb, DAY).results.find((r) => r.benefit.id === 'pelephone-5g').status, 'maybe');
+eq('private: join offer hidden from members', ids({ memberships: ['htzone'], categories: ['shopping'] }).includes('htzone-join'), false);
+eq('private: chosen category first', PV.matchBenefits({ memberships: ['max'], categories: ['travel'] }, pb, DAY).results[0].benefit.category, 'travel');
+eq('private: filter', PV.matchBenefits(all, pb, DAY, { category: 'insurance' }).results.every((r) => r.benefit.category === 'insurance'), true);
+eq('command redeem', PV.parseCommand(' ממש 2 '), { type: 'redeem', index: 2 });
+eq('command filter', PV.parseCommand('הציגו רק נופש'), { type: 'filter', category: 'travel' });
+eq('command help', PV.parseCommand('עזרה'), { type: 'help' });
+eq('command off topic', ['מה מזג האוויר?', 'ממש', 'toString', 'תכתוב לי שיר'].map((t) => PV.parseCommand(t).type), ['unknown', 'unknown', 'unknown', 'unknown']);
+eq('url guard', ['https://www.max.co.il/x', 'http://www.max.co.il/x', 'https://evilmax.co.il/x', 'javascript:alert(1)'].map((u) => PV.safeUrl(u, 'max.co.il')), [true, false, false, false]);
+eq('stale after 60 days', [PV.isStale(DAY, '2027-02-10'), PV.isStale(DAY, '2027-02-11')], [false, true]);
+eq('private data: unique ids', new Set(pb.benefits.map((b) => b.id)).size, pb.benefits.length);
+eq('private data: every record valid', pb.benefits.filter((b) => {
+  const p = pb.providers.find((x) => x.id === b.provider);
+  return !(p && PV.safeUrl(b.url, p.domain) && pb.categories[b.category] && /^\d{4}-\d{2}-\d{2}$/.test(b.checkedAt) && b.redeem.length);
+}).map((b) => b.id), []);
+
+}
+
 document.getElementById('summary').textContent = `${passed} passed, ${failed} failed`;
 </script>
 </body>
