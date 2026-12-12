@@ -16,7 +16,7 @@ const TONES = {
   warn: 'bg-warn-soft border-warn-line text-warn-text',
 };
 function say(tone, text) {
-  status.className = `mt-3 rounded-xl border px-4 py-3 text-[14.5px] ${TONES[tone]}`;
+  status.className = `whitespace-pre-line mt-3 rounded-xl border px-4 py-3 text-[14.5px] ${TONES[tone]}`;
   status.textContent = text;
 }
 
@@ -31,7 +31,8 @@ document.getElementById('file').addEventListener('change', async (e) => {
     form.days2025.value = r.days2025;
     // Order type is not detected, so prior days are suggested in the message and not filled in.
     say('ok', `זוהו ${r.periods} תקופות שירות: ${r.days2026} ימים ב-2026 ו-${r.days2025} ימים ב-2025. בדקו ותקנו למטה לפני החישוב.` +
-      (r.priorDays ? ` בין 7.10.23 ל-31.12.25 זוהו ${r.priorDays} ימים; הזינו בשדה צו 8 רק את אלה שהיו בצו 8.` : ''));
+      (r.priorDays ? ` בין 7.10.23 ל-31.12.25 זוהו ${r.priorDays} ימים; הזינו בשדה צו 8 רק את אלה שהיו בצו 8.` : '') +
+      '\nהתקופות שנקראו:\n' + r.ranges.map((p) => `מ-${p.from} עד ${p.to}: ${p.days === 1 ? 'יום אחד' : `${p.days} ימים`}`).join('\n'));
   } catch (err) {
     console.error(err);
     say('warn', err.message === 'too-large' ? 'הקובץ גדול מדי (עד 15MB).' : 'קריאת הקובץ נכשלה. אפשר למלא את הפרטים ידנית.');

@@ -14,24 +14,38 @@ function toDay(d, m, y) {
   return time / DAY;
 }
 
-// A service period is a text line holding two or more dates. Overlapping periods are counted once.
+// The periods table has a total-days column ("58.0"). OCR may drop the ".0", so a whole number
+// also counts when it equals the length of the range.
+function hasTotal(line, days) {
+  const rest = line.replace(DATE, ' ');
+  return /(?<![\d.])\d{1,3}\.\d(?![\d.])/.test(rest) || (rest.match(/(?<![\d.])\d{1,3}(?![\d.])/g) || []).some((n) => Number(n) === days);
+}
+
+// A service period is a text line holding two or more dates. When the table rows can be told apart by
+// their total column, only they count: the form's heading also holds two dates (the range the report
+// covers). Overlapping periods are counted once.
 export function parse3010(text) {
-  const periods = [];
+  const found = [];
   for (const line of text.split(/\n/)) {
     const dates = [...line.matchAll(DATE)].map((m) => toDay(m[1], m[2], m[3])).filter((d) => d !== null);
     if (dates.length < 2) continue;
     const [a, b] = dates;
     const start = Math.min(a, b);
     const end = Math.max(a, b);
-    if (end - start <= 366) periods.push([start, end]);
+    if (end - start <= 366) found.push({ start, end, row: hasTotal(line, end - start + 1) });
   }
+  const rows = found.filter((p) => p.row);
+  const periods = (rows.length ? rows : found).map((p) => [p.start, p.end]);
   const days = new Set();
   for (const [start, end] of periods) for (let d = start; d <= end; d++) days.add(d);
 
   const inRange = (from, to) => [...days].filter((d) => d >= from && d <= to).length;
   const year = (y) => inRange(Date.UTC(y, 0, 1) / DAY, Date.UTC(y, 11, 31) / DAY);
+  const show = (day) => new Date(day * DAY).toISOString().slice(0, 10).split('-').reverse().join('/');
   return {
     periods: periods.length,
+    // Shown to the user, so a line that was wrongly read as a period can be spotted.
+    ranges: periods.map(([start, end]) => ({ from: show(start), to: show(end), days: end - start + 1 })),
     days2026: year(2026),
     days2025: year(2025),
     // From 7.10.23 to end of 2025. The form does not reliably say which order type each period was.

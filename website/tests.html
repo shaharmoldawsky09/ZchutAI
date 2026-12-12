@@ -59,8 +59,10 @@ eq('missing kids is maybe', run({ days2026: 60, youngestChildAge: undefined }).b
 eq('tax table', [29, 30, 40, 50, 55, 109, 110, 200].map(taxPoints), [0, 0.5, 0.75, 1, 1.25, 3.75, 4, 4]);
 
 eq('3010 ranges', parse3010('01/03/2026 10/03/2026\nהודפס 05/04/2026\n05.03.2026 - 12.03.2026\n20/12/25 05/01/26'),
-  { periods: 3, days2026: 17, days2025: 12, priorDays: 12 });
-eq('3010 no dates', parse3010('abc 12345'), { periods: 0, days2026: 0, days2025: 0, priorDays: 0 });
+  { periods: 3, ranges: [{ from: '01/03/2026', to: '10/03/2026', days: 10 }, { from: '05/03/2026', to: '12/03/2026', days: 8 }, { from: '20/12/2025', to: '05/01/2026', days: 17 }], days2026: 17, days2025: 12, priorDays: 12 });
+eq('3010 heading range is not a period', (({ periods, days2026 }) => [periods, days2026])(parse3010('01/06/2026 - 01/09/2026 heading\n01/06/2026 - 01/09/2026 sentence\n05/07/2026 14/07/2026 10.0 ---\n20/06/2026 20/06/2026 1.0 ---')), [2, 11]);
+eq('3010 total without decimals', parse3010('01/06/2026 01/09/2026\n05/07/2026 14/07/2026 10').days2026, 10);
+eq('3010 no dates', parse3010('abc 12345'), { periods: 0, ranges: [], days2026: 0, days2025: 0, priorDays: 0 });
 eq('3010 invalid date', parse3010('31/02/2026 05/03/2026').periods, 0);
 
 for (const b of catalog.benefits) eq('source for ' + b.id, Boolean(catalog.sources[b.source]?.url), true);
