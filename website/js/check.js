@@ -107,7 +107,7 @@ form.addEventListener('submit', async (e) => {
       <p class="text-xl font-bold">ZchutAI תמלא בשבילכם את הטפסים</p>
       <a href="index.html#join" class="mt-4 inline-flex items-center h-[52px] px-7 rounded-xl bg-white text-brand font-semibold">הצטרפו לרשימת ההמתנה</a>
     </div>
-    <p class="mt-6 text-[12.5px] text-ink-faint">הרשימה עודכנה ב-${updated} ואינה כוללת את כל ההטבות הקיימות (למשל הטבות של רשויות, בנקים וגופים פרטיים). זה אינו ייעוץ משפטי; הזכאות נקבעת על ידי הגוף המוסמך.</p>`;
+    <p class="mt-6 text-[12.5px] text-ink-faint">הרשימה עודכנה ב-${updated} ואינה כוללת את כל ההטבות הקיימות (למשל הטבות של רשויות, בנקים וגופים פרטיים). <a href="benefits.html" class="text-brand underline">להטבות מחברות פרטיות</a>. זה אינו ייעוץ משפטי; הזכאות נקבעת על ידי הגוף המוסמך.</p>`;
   results.classList.remove('hidden');
   results.scrollIntoView({ block: 'start' });
   document.getElementById('resultsTitle').focus({ preventScroll: true });
