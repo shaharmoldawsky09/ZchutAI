@@ -4,3 +4,11 @@
 # Claude Code local, machine-specific settings
 .claude/settings.local.json
 .claude/launch.json
+
+# Secrets and dependencies
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.neon

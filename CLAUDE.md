@@ -12,21 +12,30 @@ This file guides Claude Code in this project. Everything needed to run it is bel
 ```
 
 - Claude's preview server cannot read files under `~/Desktop` (`getcwd: Operation not permitted`). In that case copy `website/` into the session scratchpad, serve the copy, and re-copy after every edit. For the Browser pane, put the command in `.claude/launch.json` (not committed) and start it with `preview_start`.
-- The only tests are `website/tests.html`, opened through the server.
+- Site tests are `website/tests.html`, opened through either server. `tests/e2e.mjs` covers the Neon services.
 
 ## What this is
 
-ZchutAI is a static Hebrew RTL site for an Israeli benefits app. Everything, including the MVP form-filling pipeline, runs **in the browser** with no backend. Product documents: `מסמך אפיון מוצר - ZchutAI.pdf` and `stitch_zchutai_product_requirements_document/zchutai_prd.md`.
+ZchutAI is a Hebrew RTL site for an Israeli benefits app. The MVP form-filling pipeline runs **in the browser**; the only server-side feature is the waitlist (`server/`). Product documents: `מסמך אפיון מוצר - ZchutAI.pdf` and `stitch_zchutai_product_requirements_document/zchutai_prd.md`.
 
 | Page | Purpose |
 |---|---|
-| `website/index.html` | Marketing page and waitlist (`WAITLIST_ENDPOINT` is empty, so the form is disabled and says so; see `apps-script/waitlist.gs`) |
+| `website/index.html` | Marketing page and waitlist (`js/waitlist.js`; disabled when the Node server isn't there). `apps-script/waitlist.gs` is the older Google Sheets option and is no longer wired |
 | `website/check.html` + `js/check.js` | Quick reservist eligibility check (`rules.js` + the catalog) |
 | `website/apply.html` + `js/apply.js` | MVP wizard: track, documents, questions, eligibility, then an official form filled and audited |
 | `website/benefits.html` + `js/benefits-ui.js` | Private-company benefits: at most 10 results and a closed command set for redemption |
 | `website/accessibility.html`, `js/a11y.js` | Draft accessibility statement (contact details still placeholders) and the layer every page loads: skip link, hidden icons, preferences menu |
 | `website/students.html`, `logos.html` | Marketing page and logo sheet |
 | `website/tests.html` | The only tests. Open through the preview server; the heading shows `N passed, M failed` |
+
+## Neon (server side)
+
+Project `withered-water-46043101`, branch `production`; services are declared in `neon.ts` and applied with `neon deploy`.
+
+- **Postgres:** table `waitlist` (`db/schema.sql`), node-postgres over the pooled URL (`server/db.js`).
+- **Realtime:** `server/server.js` seals one `count(*)` query; the browser subscribes and receives a number only. Allowed origins are in `neon.ts` (currently `http://localhost:3000`).
+- **Object Storage:** private bucket `uploads`, public files only (`server/storage.js`); the server reads `forms/101.pdf` from it and falls back to the local copy. After replacing the PDF, run `npm run db:setup`.
+- The site is not hosted publicly with these services. Deletion requests for waitlist rows are manual.
 
 ## The apply.html pipeline
 
