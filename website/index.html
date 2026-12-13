@@ -28,10 +28,7 @@
   details[open] .chev { transform: rotate(180deg); }
   .dash-zone { background-image: linear-gradient(90deg, #1E40AF 50%, transparent 50%), linear-gradient(90deg, #1E40AF 50%, transparent 50%), linear-gradient(0deg, #1E40AF 50%, transparent 50%), linear-gradient(0deg, #1E40AF 50%, transparent 50%); background-repeat: repeat-x, repeat-x, repeat-y, repeat-y; background-size: 10px 1.5px, 10px 1.5px, 1.5px 10px, 1.5px 10px; background-position: 0 0, 0 100%, 0 0, 100% 0; animation: dash 1s linear 5; }
   @keyframes dash { to { background-position: 10px 0, -10px 100%, 0 -10px, 100% 10px; } }
-  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-  .floaty { animation: floaty 2.4s ease-in-out 2; }
-  .floaty-2 { animation: floaty 2.4s ease-in-out .2s 2; }
-  @media (prefers-reduced-motion: reduce) { .floaty, .floaty-2, .dash-zone { animation: none; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { .dash-zone { animation: none; } html { scroll-behavior: auto; } }
   :focus-visible { outline: 3px solid rgba(30,64,175,0.45); outline-offset: 2px; border-radius: 8px; }
 </style>
 </head>
@@ -181,15 +178,6 @@
               <p class="text-center text-[9.5px] text-ink-faint">הטפסים מופקים לפי התבניות הרשמיות של הרשויות</p>
             </div>
           </div>
-        </div>
-        <!-- floating chips -->
-        <div class="floaty hidden lg:flex absolute top-28 -end-[150px] bg-white rounded-2xl border border-line shadow-l2 px-3 py-2.5 items-center gap-2.5">
-          <span class="w-8 h-8 rounded-full bg-money-soft grid place-items-center"><span class="ms ms-fill text-money text-[18px]">document_scanner</span></span>
-          <span class="text-[12px] leading-tight"><b class="block font-semibold">אישור מילואים 3010</b><span class="text-money-text">אומת · 100% מהימנות</span></span>
-        </div>
-        <div class="floaty-2 hidden lg:flex absolute bottom-32 -start-[150px] bg-white rounded-2xl border border-line shadow-l2 px-3 py-2.5 items-center gap-2.5">
-          <span class="w-8 h-8 rounded-full bg-brand-soft grid place-items-center"><span class="ms text-brand text-[18px]">draw</span></span>
-          <span class="text-[12px] leading-tight"><b class="block font-semibold">טופס 101 מוכן</b><span class="text-ink-faint">ממתין לחתימתך</span></span>
         </div>
       </div>
     </div>
