@@ -26,6 +26,7 @@ ZchutAI is a Hebrew RTL site for an Israeli benefits app. The MVP form-filling p
 | `website/apply.html` + `js/apply.js` | MVP wizard: track, documents, questions, eligibility, then an official form filled and audited |
 | `website/benefits.html` + `js/benefits-ui.js` | Private-company benefits: at most 10 results and a closed command set for redemption |
 | `website/account.html` + `js/account.js` | Sign-up, sign-in and sign-out; unavailable without the Node server |
+| `js/session.js` | Recognizes a signed-in user on every page: header greeting, and on `apply.html` the tracks and a suggested first name |
 | `website/accessibility.html`, `js/a11y.js` | Draft accessibility statement (contact details still placeholders) and the layer every page loads: skip link, hidden icons, preferences menu |
 | `website/students.html`, `logos.html` | Marketing page and logo sheet |
 | `website/tests.html` | The only tests. Open through the preview server; the heading shows `N passed, M failed` |

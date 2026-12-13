@@ -1,4 +1,6 @@
 // Sign-up, sign-in and sign-out. Needs the Node server (server/account.js).
+import { session, showUser } from './session.js';
+
 const $ = (id) => document.getElementById(id);
 const form = $('form');
 const SEGMENTS = { reserve: 'מילואים', family: 'משפחה', both: 'שניהם' };
@@ -28,6 +30,7 @@ function setMode(next) {
 }
 
 function show(user) {
+  showUser(user);
   $('unavailable').hidden = true;
   $('forms').hidden = Boolean(user);
   $('profile').hidden = !user;
@@ -76,10 +79,6 @@ $('signOut').addEventListener('click', async () => {
 });
 
 // On static-only hosting the API is missing, so the page keeps saying it is unavailable.
-try {
-  const res = await fetch('api/account', { cache: 'no-store' });
-  if (res.status === 200) show((await res.json()).user);
-  else if (res.status === 401) { $('unavailable').hidden = true; $('forms').hidden = false; setMode('sign-up'); }
-} catch (err) {
-  console.info('Account server not available:', err.message);
-}
+const { available, user } = await session;
+if (user) show(user);
+else if (available) { $('unavailable').hidden = true; $('forms').hidden = false; setMode('sign-up'); }
