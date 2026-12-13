@@ -430,7 +430,7 @@
     </div>
     <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
       <div><p class="font-semibold flex items-center gap-2"><span class="ms text-brand text-[20px]">enhanced_encryption</span>כספת מוצפנת</p><p class="mt-1 text-[14.5px] text-ink-muted">אפשר לשמור פרטים וטפסים במכשיר שלכם בהצפנת AES-256.</p></div>
-      <div><p class="font-semibold flex items-center gap-2"><span class="ms text-brand text-[20px]">devices</span>הכל בדפדפן</p><p class="mt-1 text-[14.5px] text-ink-muted">המסמכים ותשובות הבדיקה לא נשלחים לשום שרת.</p></div>
+      <div><p class="font-semibold flex items-center gap-2"><span class="ms text-brand text-[20px]">devices</span>הכל בדפדפן</p><p class="mt-1 text-[14.5px] text-ink-muted">המסמכים והתשובות לא נשלחים לשום שרת.</p></div>
       <div><p class="font-semibold flex items-center gap-2"><span class="ms text-brand text-[20px]">delete</span>מחיקה בלחיצה</p><p class="mt-1 text-[14.5px] text-ink-muted">אפשר למחוק את הכספת ואת כל מה שנשמר בה בכל רגע.</p></div>
       <div><p class="font-semibold flex items-center gap-2"><span class="ms text-brand text-[20px]">draw</span>אתם מגישים</p><p class="mt-1 text-[14.5px] text-ink-muted">המערכת לא חותמת ולא שולחת. אתם בודקים ומגישים.</p></div>
     </div>
@@ -590,12 +590,11 @@
           <li class="flex items-center gap-2"><span class="ms ms-fill text-money-3 text-[20px]">check_circle</span>בלי התחייבות, בלי כרטיס אשראי</li>
           <li class="flex items-center gap-2"><span class="ms ms-fill text-money-3 text-[20px]">check_circle</span>עדכון אחד כשנפתחת הגישה</li>
         </ul>
-        <p id="waitlistCount" class="hidden mt-4 text-[15px] font-semibold text-white" role="status"></p>
       </div>
-      <!-- Handled by js/waitlist.js and server/server.js. Without the server the button stays disabled. -->
+      <!-- Submits to a Google Sheet via Apps Script: see apps-script/waitlist.gs and WAITLIST_ENDPOINT below. -->
       <form id="waitlist" class="rounded-3xl bg-white text-ink p-6 sm:p-7 shadow-l2" novalidate>
         <div id="formFields" class="space-y-4">
-          <p id="formSoon" class="text-[14px] bg-warn-soft border border-warn-line text-warn-text rounded-xl px-3 py-2">ההרשמה עוד לא פעילה, ולכן הפרטים לא נשמרים. בינתיים אפשר <a href="check.html" class="underline font-semibold">לבדוק זכאות</a>.</p>
+          <p id="formSoon" class="hidden text-[14px] bg-warn-soft border border-warn-line text-warn-text rounded-xl px-3 py-2">ההרשמה עוד לא פעילה, ולכן הפרטים לא נשמרים. בינתיים אפשר <a href="check.html" class="underline font-semibold">לבדוק זכאות</a>.</p>
           <div class="hidden" aria-hidden="true"><label>חברה <input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
           <div>
             <label for="name" class="block text-[14px] font-semibold mb-1.5">שם פרטי (לא חובה)</label>
@@ -614,12 +613,12 @@
               <label class="cursor-pointer"><input type="radio" name="segment" value="both" class="peer sr-only"><span class="block text-center rounded-xl border-[1.5px] border-ink-faint py-2.5 text-[14px] font-medium peer-checked:border-brand peer-checked:bg-brand-soft peer-checked:text-brand peer-focus-visible:ring-4 peer-focus-visible:ring-brand transition">שניהם</span></label>
             </div>
           </fieldset>
-          <button id="submitBtn" type="submit" disabled class="!cursor-not-allowed btn-press w-full h-[52px] rounded-xl bg-money-strong text-white font-semibold text-[16px] hover:bg-money-text transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-wait">
-            <span id="submitLabel">ההרשמה תיפתח בקרוב</span>
-            <span id="submitIcon" class="hidden ms text-[20px]">arrow_back</span>
+          <button id="submitBtn" type="submit" class="btn-press w-full h-[52px] rounded-xl bg-money-strong text-white font-semibold text-[16px] hover:bg-money-text transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-wait">
+            <span id="submitLabel">שמרו לי מקום</span>
+            <span id="submitIcon" class="ms text-[20px]">arrow_back</span>
           </button>
           <p id="formErr" class="hidden text-[13.5px] text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2" role="alert">משהו השתבש בשליחה. נסו שוב בעוד רגע.</p>
-          <p class="text-[12.5px] text-ink-faint text-center">השם, האימייל והתחום נשמרים בשרת באיחוד האירופי (Neon) ומשמשים רק לעדכון על ההשקה.</p>
+          <p class="text-[12.5px] text-ink-faint text-center">נשתמש באימייל רק כדי לעדכן על ההשקה.</p>
         </div>
         <div id="formDone" class="hidden text-center py-6" role="status" aria-live="polite">
           <span class="w-14 h-14 mx-auto rounded-full bg-money-soft grid place-items-center"><span class="ms ms-fill text-money text-[32px]">task_alt</span></span>
@@ -675,9 +674,76 @@
     if (e.key === 'Escape' && !mobileNav.classList.contains('hidden')) { menuBtn.click(); menuBtn.focus(); }
   });
 
+  // ---- Waitlist → Google Sheet ----
+  // Paste the Apps Script Web app URL (ends with /exec) here. See apps-script/waitlist.gs for setup.
+  const WAITLIST_ENDPOINT = '';
+
+  const form = document.getElementById('waitlist');
+  const btn = document.getElementById('submitBtn');
+  const formErr = document.getElementById('formErr');
+
+  // Without an endpoint nothing can be saved, so say so up front and do not accept a sign-up.
+  if (!WAITLIST_ENDPOINT) {
+    document.getElementById('formSoon').classList.remove('hidden');
+    document.getElementById('submitLabel').textContent = 'ההרשמה תיפתח בקרוב';
+    document.getElementById('submitIcon').classList.add('hidden');
+    btn.disabled = true;
+    btn.classList.add('!cursor-not-allowed');
+  }
+
+  function setLoading(on) {
+    btn.disabled = on;
+    document.getElementById('submitLabel').textContent = on ? 'שולחים…' : 'שמרו לי מקום';
+    const icon = document.getElementById('submitIcon');
+    icon.textContent = on ? 'progress_activity' : 'arrow_back';
+    icon.classList.toggle('animate-spin', on);
+  }
+
+  function showDone() {
+    const name = form.name.value.trim();
+    document.getElementById('doneName').textContent = name ? name + ' 🎉' : '🎉';
+    document.getElementById('formFields').classList.add('hidden');
+    document.getElementById('formDone').classList.remove('hidden');
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    formErr.classList.add('hidden');
+    const email = form.email;
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    document.getElementById('emailErr').classList.toggle('hidden', ok);
+    email.classList.toggle('!border-red-500', !ok);
+    email.classList.toggle('bg-red-50', !ok);
+    email.setAttribute('aria-invalid', String(!ok));
+    if (!ok) { email.focus(); return; }
+
+    if (!WAITLIST_ENDPOINT) return;
+
+    // URL-encoded body = "simple" CORS request (no preflight), which Apps Script supports.
+    const body = new URLSearchParams({
+      name: form.name.value.trim(),
+      email: email.value.trim(),
+      segment: form.segment.value,
+      company: form.company.value,
+      source: location.href.slice(0, 200),
+    });
+
+    setLoading(true);
+    try {
+      const res = await fetch(WAITLIST_ENDPOINT, { method: 'POST', body });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) throw new Error(data.error || res.status);
+      showDone();
+    } catch (err) {
+      console.error('Waitlist submit failed:', err);
+      formErr.classList.remove('hidden');
+    } finally {
+      setLoading(false);
+    }
+  });
+
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 <script type="module" src="js/a11y.js"></script>
-<script type="module" src="js/waitlist.js"></script>
 </body>
 </html>
