@@ -4,8 +4,9 @@ This file guides Claude Code in this project. Everything needed to run it is bel
 
 ## Environment and preview
 
-- No build, lint or package install. The development Mac has no Node or Python; `/usr/bin/ruby` is available for scripting and serving.
-- Serve the site over HTTP (the ES modules don't load from `file://`). From the repository root:
+- Node 22.20+ (`brew install node`). From the repository root: `npm install`, `npm run db:setup` (once; safe to repeat), `npm run build` (copies `website/` to `dist/`), `npm start` (http://localhost:3000, serves `dist/`, so rebuild after editing), `npm run test:e2e` (against the running server; writes and then deletes its own test row in the linked Neon branch).
+- Secrets come from `.env.local` (`neon env pull`), which is gitignored. The repository is public: never commit it.
+- The static site alone still runs without Node, with the waitlist disabled. Serve it over HTTP (the ES modules don't load from `file://`):
 
 ```bash
 /usr/bin/ruby -run -e httpd website --bind-address=127.0.0.1 --port=8765
@@ -65,7 +66,7 @@ The spec's multi-agent flow, all deterministic. **There is no LLM in the project
   - The table mapping daycare per-capita income to tier hasn't been published as data (`tiers: null`), so the engine computes per-capita income and sends the user to the official simulator. If a table is found, add it as `[{maxPerCapita, tier}]`.
   - The child credit points table comes from כל־זכות and covers 2026 (242 ₪ per month per point).
 - Don't add a number without a source, and don't present an estimate as fact.
-- **Privacy:** documents and answers never leave the browser. The only network requests are static files and libraries from jsDelivr. Don't add a request that sends user data.
+- **Privacy:** documents and wizard answers never leave the browser. The one exception to sending user data is the waitlist form (name, email, segment), which the user approved and the page discloses. Don't send anything else, and don't put user data in object storage or in a live query.
 
 ## Private benefits
 
