@@ -7,6 +7,7 @@
 <script type="module">
 import { evaluate, taxPoints } from './js/rules.js';
 import { parse3010 } from './js/ocr3010.js';
+import { greeting, tracksFor } from './js/session.js';
 
 const catalog = await (await fetch('./data/reservist-benefits.json')).json();
 let failed = 0, passed = 0;
@@ -252,6 +253,10 @@ eq('private data: every record valid', pb.benefits.filter((b) => {
 }).map((b) => b.id), []);
 
 }
+eq('greeting: first name only', greeting(' דנה כהן '), 'שלום, דנה');
+eq('greeting: no name', [greeting(''), greeting(undefined)], ['שלום', 'שלום']);
+eq('greeting: long name cut', greeting('א'.repeat(30)), `שלום, ${'א'.repeat(13)}…`);
+eq('tracks by segment', ['reserve', 'family', 'both', null].map(tracksFor), [['A'], ['B'], ['A', 'B'], null]);
 
 document.getElementById('summary').textContent = `${passed} passed, ${failed} failed`;
 </script>
