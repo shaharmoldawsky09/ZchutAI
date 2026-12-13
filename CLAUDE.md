@@ -4,29 +4,42 @@ This file guides Claude Code in this project. Everything needed to run it is bel
 
 ## Environment and preview
 
-- No build, lint or package install. The development Mac has no Node or Python; `/usr/bin/ruby` is available for scripting and serving.
-- Serve the site over HTTP (the ES modules don't load from `file://`). From the repository root:
+- Node 22.20+ (`brew install node`). From the repository root: `npm install`, `npm run db:setup` (once; safe to repeat), `npm run build` (copies `website/` to `dist/`), `npm start` (http://localhost:3000, serves `dist/`, so rebuild after editing), `npm run test:e2e` (against the running server; writes and then deletes its own test row in the linked Neon branch).
+- Secrets come from `.env.local` (`neon env pull`), which is gitignored. The repository is public: never commit it.
+- The static site alone still runs without Node, with the waitlist disabled. Serve it over HTTP (the ES modules don't load from `file://`):
 
 ```bash
 /usr/bin/ruby -run -e httpd website --bind-address=127.0.0.1 --port=8765
 ```
 
 - Claude's preview server cannot read files under `~/Desktop` (`getcwd: Operation not permitted`). In that case copy `website/` into the session scratchpad, serve the copy, and re-copy after every edit. For the Browser pane, put the command in `.claude/launch.json` (not committed) and start it with `preview_start`.
-- The only tests are `website/tests.html`, opened through the server.
+- Site tests are `website/tests.html`, opened through either server. `tests/e2e.mjs` covers the Neon services.
 
 ## What this is
 
-ZchutAI is a static Hebrew RTL site for an Israeli benefits app. Everything, including the MVP form-filling pipeline, runs **in the browser** with no backend. Product documents: `מסמך אפיון מוצר - ZchutAI.pdf` and `stitch_zchutai_product_requirements_document/zchutai_prd.md`.
+ZchutAI is a Hebrew RTL site for an Israeli benefits app. The MVP form-filling pipeline runs **in the browser**; the server-side features are the waitlist and accounts (`server/`). Product documents: `מסמך אפיון מוצר - ZchutAI.pdf` and `stitch_zchutai_product_requirements_document/zchutai_prd.md`.
 
 | Page | Purpose |
 |---|---|
-| `website/index.html` | Marketing page and waitlist (`WAITLIST_ENDPOINT` is empty, so the form is disabled and says so; see `apps-script/waitlist.gs`) |
+| `website/index.html` | Marketing page and waitlist (`js/waitlist.js`; disabled when the Node server isn't there). `apps-script/waitlist.gs` is the older Google Sheets option and is no longer wired |
 | `website/check.html` + `js/check.js` | Quick reservist eligibility check (`rules.js` + the catalog) |
 | `website/apply.html` + `js/apply.js` | MVP wizard: track, documents, questions, eligibility, then an official form filled and audited |
 | `website/benefits.html` + `js/benefits-ui.js` | Private-company benefits: at most 10 results and a closed command set for redemption |
+| `website/account.html` + `js/account.js` | Sign-up, sign-in and sign-out; unavailable without the Node server |
 | `website/accessibility.html`, `js/a11y.js` | Draft accessibility statement (contact details still placeholders) and the layer every page loads: skip link, hidden icons, preferences menu |
 | `website/students.html`, `logos.html` | Marketing page and logo sheet |
 | `website/tests.html` | The only tests. Open through the preview server; the heading shows `N passed, M failed` |
+
+## Neon (server side)
+
+Project `restless-salad-25116236` (`aws-eu-central-1`), branch `production`; services are declared in `neon.ts` and applied with `neon deploy`. A project's region can't be changed, and the privacy copy says the data is in the EU.
+
+- **Auth:** Neon Auth (email and password). The browser talks only to `server/account.js`, which proxies to `NEON_AUTH_BASE_URL` and keeps its own HttpOnly cookie, because Neon's cookie would be third-party. `account_profiles` holds the segment. No email verification, password reset or account deletion yet.
+
+- **Postgres:** table `waitlist` (`db/schema.sql`), node-postgres over the pooled URL (`server/db.js`).
+- **Realtime:** `server/server.js` seals one `count(*)` query; the browser subscribes and receives a number only. Allowed origins are in `neon.ts` (currently `http://localhost:3000`).
+- **Object Storage:** private bucket `uploads`, public files only (`server/storage.js`); the server reads `forms/101.pdf` from it and falls back to the local copy. After replacing the PDF, run `npm run db:setup`.
+- The site is not hosted publicly with these services. Deletion requests for waitlist rows are manual.
 
 ## The apply.html pipeline
 
@@ -56,7 +69,7 @@ The spec's multi-agent flow, all deterministic. **There is no LLM in the project
   - The table mapping daycare per-capita income to tier hasn't been published as data (`tiers: null`), so the engine computes per-capita income and sends the user to the official simulator. If a table is found, add it as `[{maxPerCapita, tier}]`.
   - The child credit points table comes from כל־זכות and covers 2026 (242 ₪ per month per point).
 - Don't add a number without a source, and don't present an estimate as fact.
-- **Privacy:** documents and answers never leave the browser. The only network requests are static files and libraries from jsDelivr. Don't add a request that sends user data.
+- **Privacy:** documents and wizard answers never leave the browser. The exceptions are the waitlist form (name, email, segment) and accounts (the same, plus the password, which Neon Auth stores hashed), which the user approved and the pages disclose. Don't send anything else, and don't put user data in object storage or in a live query.
 
 ## Private benefits
 
