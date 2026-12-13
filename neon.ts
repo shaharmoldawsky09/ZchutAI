@@ -6,7 +6,7 @@ export default defineConfig({
     // Browser origins allowed to open live queries. Add the public domain when the site is hosted.
     realtime: { allowedOrigins: ["http://localhost:3000"] },
   },
-  auth: false,
+  auth: true,
   buckets: {
     // "private" is the default; use "public_read" for anonymous reads
     uploads: { access: "private" },

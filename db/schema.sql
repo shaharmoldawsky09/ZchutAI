@@ -6,3 +6,9 @@ CREATE TABLE IF NOT EXISTS waitlist (
   segment    text NOT NULL CHECK (segment IN ('reserve', 'family', 'both')),
   created_at timestamptz NOT NULL DEFAULT now()
 );
+
+-- Account details beyond what Neon Auth keeps (it stores name, email and a password hash).
+CREATE TABLE IF NOT EXISTS account_profiles (
+  user_id uuid PRIMARY KEY REFERENCES neon_auth."user" (id) ON DELETE CASCADE,
+  segment text NOT NULL CHECK (segment IN ('reserve', 'family', 'both'))
+);

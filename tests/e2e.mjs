@@ -1,5 +1,5 @@
-// End-to-end check of the three Neon services against a running server (npm start).
-import { createHash } from 'node:crypto';
+// End-to-end check of the four Neon services against a running server (npm start).
+import { createHash, randomBytes } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import pg from 'pg';
 import { createRealtimeClient } from '@neon/realtime/client';
@@ -16,6 +16,39 @@ const signUp = async (fields) => {
   const res = await fetch(`${BASE}/api/waitlist`, { method: 'POST', body: new URLSearchParams(fields) });
   return { status: res.status, ...(await res.json()) };
 };
+
+// The account is made of generated test data and removed again. The password is never printed.
+const account = { name: 'E2E', email: `auth-${email}`, password: randomBytes(18).toString('base64url'), segment: 'family' };
+async function api(path, { fields, cookie, origin = BASE } = {}) {
+  const res = await fetch(`${BASE}/api/account${path}`, {
+    method: fields ? 'POST' : 'GET',
+    headers: { ...(fields && { Origin: origin }), ...(cookie && { Cookie: cookie }) },
+    body: fields && new URLSearchParams(fields),
+  });
+  const setCookie = res.headers.getSetCookie()[0] || '';
+  return { status: res.status, setCookie, cookie: setCookie.split(';')[0], ...(await res.json()) };
+}
+async function checkAuth() {
+  check('signed-out visitor has no account', (await api('')).status === 401);
+  const up = await api('/sign-up', { fields: account });
+  check('sign-up creates a user', up.status === 200 && up.user?.email === account.email, `HTTP ${up.status}${up.error ? ` ${up.error}` : ''}`);
+  check('session cookie is HttpOnly', /^za_session=.+HttpOnly/.test(up.setCookie));
+  const stored = await db.query(
+    'SELECT u.name, p.segment FROM neon_auth."user" u JOIN account_profiles p ON p.user_id = u.id WHERE u.email = $1', [account.email]);
+  check('user and profile are stored in Postgres', stored.rows[0]?.segment === 'family');
+  const me = await api('', { cookie: up.cookie });
+  check('session is restored from the cookie', me.status === 200 && me.user?.segment === 'family');
+  const twice = await api('/sign-up', { fields: account });
+  check('same email cannot sign up twice', twice.status === 409, `HTTP ${twice.status} ${twice.error}`);
+  await api('/sign-out', { fields: {}, cookie: up.cookie });
+  check('old cookie stops working after sign-out', (await api('', { cookie: up.cookie })).status === 401);
+  const wrong = await api('/sign-in', { fields: { email: account.email, password: `${account.password}x` } });
+  check('wrong password is rejected', wrong.status === 401, wrong.error);
+  const back = await api('/sign-in', { fields: account });
+  check('sign-in works', back.status === 200 && (await api('', { cookie: back.cookie })).status === 200);
+  const forged = await api('/sign-in', { fields: account, origin: 'https://evil.example' });
+  check('cross-site request is refused', forged.status === 403);
+}
 
 const db = new pg.Client({ connectionString: process.env.DATABASE_URL_UNPOOLED.replace('sslmode=require', 'sslmode=verify-full') });
 await db.connect();
@@ -62,6 +95,9 @@ try {
   const end = await waitFor((t) => t === before, 'the count after delete');
   check('subscription follows the delete (test row removed)', end === before, `total=${end}`);
 
+  console.log('\nAuth');
+  await checkAuth();
+
   console.log('\nObject Storage');
   const file = STORED_FILES['/forms/101.pdf'];
   const res = await fetch(`${BASE}/forms/101.pdf`);
@@ -76,6 +112,7 @@ try {
   check('run completed', false, err.message);
 } finally {
   await db.query('DELETE FROM waitlist WHERE email IN ($1, $2)', [email, `bot-${email}`]);
+  await db.query('DELETE FROM neon_auth."user" WHERE email = $1', [account.email]);
   client.close();
   await db.end();
 }
