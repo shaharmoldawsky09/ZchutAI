@@ -4,6 +4,7 @@ import { readDocument } from './ocr-docs.js';
 import { missingFields, coerceAnswer, childMissingBirthDate } from './intake.js';
 import { DOC_KINDS, FIELDS, validateProfile } from './schemas.js';
 import * as vault from './vault.js';
+import { session, tracksFor } from './session.js';
 import { reduceMotion } from './a11y.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -13,6 +14,22 @@ const fmt = (n) => Number(n).toLocaleString('he-IL');
 const state = { tracks: ['A', 'B'], docs: {}, answers: {}, asked: new Set(), profile: {}, provenance: {}, results: [], forms: [], vault: null };
 let data;
 const dataReady = loadData().then((d) => { data = d; }).catch(() => alert('טעינת הנתונים נכשלה. רעננו את הדף.'));
+
+// ---------- Signed-in user ----------
+// Preselects the tracks and suggests the first name. Nothing from this page is sent back.
+let accountName = '';
+let tracksTouched = false;
+const trackBoxes = () => [...document.querySelectorAll('input[name=track]')];
+trackBoxes().forEach((i) => i.addEventListener('change', () => { tracksTouched = true; }));
+session.then(({ user }) => {
+  if (!user) return;
+  accountName = user.name;
+  const tracks = tracksFor(user.segment);
+  // The user's own choice on this page, or the vault's, comes first.
+  if (!tracks || tracks.length === trackBoxes().length || tracksTouched || state.vault) return;
+  trackBoxes().forEach((i) => { i.checked = tracks.includes(i.value); });
+  $('#trackNote').hidden = false;
+});
 
 // ---------- Steps ----------
 function go(step) {
@@ -110,7 +127,7 @@ $('#toQuestions').addEventListener('click', async () => {
 
 function inputFor(q) {
   const id = 'q_' + q.key;
-  const v = state.profile[q.key];
+  const v = state.profile[q.key] ?? (q.key === 'firstName' ? accountName : undefined);
   const label = `<span class="block text-[14px] font-semibold mb-1.5">${esc(q.label)}</span>`;
   if (q.type === 'choice' || q.type === 'bool') {
     const opts = q.type === 'bool' ? [['yes', 'כן'], ['no', 'לא']] : q.options;
