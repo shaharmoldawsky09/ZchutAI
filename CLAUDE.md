@@ -37,7 +37,7 @@ ZchutAI is a Hebrew RTL site for an Israeli benefits app. The MVP form-filling p
 
 Project `restless-salad-25116236` (`aws-eu-central-1`), branch `production`; services are declared in `backend/neon.ts` and applied with `neon deploy`. A project's region can't be changed, and the privacy copy says the data is in the EU.
 
-- **Auth:** Neon Auth (email and password). The browser talks only to `server/account.js`, which proxies to `NEON_AUTH_BASE_URL` and keeps its own HttpOnly cookie, because Neon's cookie would be third-party. `account_profiles` holds the segment. No email verification, password reset or account deletion yet.
+- **Auth:** Neon Auth (email and password). The browser talks only to `server/account.js`, which proxies to `NEON_AUTH_BASE_URL` and keeps its own HttpOnly cookie, because Neon's cookie would be third-party. `account_profiles` holds the segment. Password reset: a 6-digit code that Neon Auth emails (`/api/account/forgot-password`, `/api/account/reset-password`); asking for a code always answers the same, capped per address and per email, and `npm run test:reset` covers it. The shared Neon sender uses Neon's English template and may land in spam; a custom email provider is the production fix. No email verification or account deletion yet.
 
 - **Postgres:** table `waitlist` (`backend/db/schema.sql`), node-postgres over the pooled URL (`backend/server/db.js`).
 - **Realtime:** `server/server.js` seals one `count(*)` query; the browser subscribes and receives a number only. Allowed origins are in `backend/neon.ts` (currently `http://localhost:3000`).
