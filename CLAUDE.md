@@ -4,7 +4,9 @@ This file guides Claude Code in this project. Everything needed to run it is bel
 
 ## Environment and preview
 
-- Node 22.20+ (`brew install node`). From the repository root: `npm install`, `npm run db:setup` (once; safe to repeat), `npm run build` (copies `frontend/website/` to `dist/`), `npm start` (http://localhost:3000, serves `dist/`, so rebuild after editing), `npm run test:e2e` (against the running server; writes and then deletes its own test row in the linked Neon branch).
+- **Two services, two folders.** `frontend/` (pages in `frontend/website/`, plus `server.js`, which serves `dist/` and proxies `/api/*` and `/forms/101.pdf` to the backend) and `backend/` (the Node API in `backend/server/`, Neon scripts and tests). Each has its own `package.json`; run `npm install` in both.
+- Node 22.20+ (`brew install node`). Backend: `cd backend && npm run db:setup` (once; safe to repeat), `npm run start:local` (http://localhost:3001), `npm run test:e2e`. Frontend: `cd frontend && npm run build`, then `BACKEND_URL=http://127.0.0.1:3001 npm start` (http://localhost:3000; rebuild after editing `website/`).
+- **Railway** (project ZchutAI): environments `production` (branch `main`) and `dev` (branch `dev`), each with services `frontend` (root `/frontend`) and `backend` (root `/backend`). Backend variables: the `.env.local` values plus `HOST=::` and `PORT=3001`. Frontend variables: `HOST=::` and `BACKEND_URL=http://backend.railway.internal:3001`. Add each public domain to `allowedOrigins` in `backend/neon.ts`.
 - Secrets come from `.env.local` (`neon env pull`), which is gitignored. The repository is public: never commit it.
 - The static site alone still runs without Node, with the waitlist disabled. Serve it over HTTP (the ES modules don't load from `file://`):
 
