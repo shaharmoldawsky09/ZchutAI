@@ -3,6 +3,7 @@
 //   POST /api/waitlist       → Postgres
 //   GET  /api/waitlist/live  → a sealed Neon Realtime query for the sign-up count
 //   GET  /forms/101.pdf      → Neon Object Storage
+//   POST /api/voice/session  → OpenAI Realtime client secret (server/voice.js)
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -13,6 +14,7 @@ import { pool } from './db.js';
 import { s3, BUCKET, STORED_FILES } from './storage.js';
 import { send, json, sameOrigin, limited, readForm } from './http.js';
 import { account } from './account.js';
+import { voice } from './voice.js';
 
 const ROOT = fileURLToPath(new URL('../assets', import.meta.url));
 const PORT = Number(process.env.PORT || 3001);
@@ -80,6 +82,7 @@ const server = http.createServer(async (req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     if (pathname === "/health") return send(res, 200, "ok");
     if (await account(req, res, pathname)) return;
+    if (await voice(req, res, pathname)) return;
     if (pathname === '/api/waitlist' && req.method === 'POST') return await signUp(req, res);
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
     if (pathname === '/api/waitlist/live') return await liveCount(res);

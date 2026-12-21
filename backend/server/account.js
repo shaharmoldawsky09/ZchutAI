@@ -117,3 +117,16 @@ export async function account(req, res, pathname) {
   }
   return true;
 }
+
+// The signed-in user for this request, or null. Other routes use it to restrict access.
+export async function userOf(req) {
+  const cookie = upstreamCookie(req);
+  if (!cookie) return null;
+  try {
+    const { data } = await callAuth(req, '/get-session', { method: 'GET', cookie });
+    return data?.user ?? null;
+  } catch (err) {
+    console.error('Session lookup failed:', err.message);
+    return null;
+  }
+}
