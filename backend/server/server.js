@@ -1,4 +1,4 @@
-// Serves the built site and the server-side features: the waitlist and accounts.
+// The API service: the waitlist and accounts. The frontend service serves the pages and forwards /api/* and /forms/101.pdf here.
 //   /api/account/*           → Neon Auth (server/account.js)
 //   POST /api/waitlist       → Postgres
 //   GET  /api/waitlist/live  → a sealed Neon Realtime query for the sign-up count
@@ -14,8 +14,8 @@ import { s3, BUCKET, STORED_FILES } from './storage.js';
 import { send, json, sameOrigin, limited, readForm } from './http.js';
 import { account } from './account.js';
 
-const ROOT = fileURLToPath(new URL('../dist', import.meta.url));
-const PORT = Number(process.env.PORT || 3000);
+const ROOT = fileURLToPath(new URL('../assets', import.meta.url));
+const PORT = Number(process.env.PORT || 3001);
 const HOST = process.env.HOST || '127.0.0.1';
 const SEGMENTS = new Set(['reserve', 'family', 'both']);
 const TYPES = {
@@ -75,28 +75,16 @@ async function storedFile(res, file) {
   return send(res, 200, body, { 'Content-Type': file.type, 'X-Served-From': source });
 }
 
-async function staticFile(res, pathname) {
-  const relative = pathname.endsWith('/') ? `${pathname}index.html` : pathname;
-  const target = path.join(ROOT, relative);
-  const hidden = relative.split('/').some((part) => part.startsWith('.'));
-  if (hidden || !target.startsWith(ROOT + path.sep)) return send(res, 404, 'Not found');
-  try {
-    const body = await readFile(target);
-    return send(res, 200, body, { 'Content-Type': TYPES[path.extname(target)] || 'application/octet-stream' });
-  } catch {
-    return send(res, 404, 'Not found');
-  }
-}
-
 const server = http.createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    if (pathname === "/health") return send(res, 200, "ok");
     if (await account(req, res, pathname)) return;
     if (pathname === '/api/waitlist' && req.method === 'POST') return await signUp(req, res);
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
     if (pathname === '/api/waitlist/live') return await liveCount(res);
     if (Object.hasOwn(STORED_FILES, pathname)) return await storedFile(res, STORED_FILES[pathname]);
-    return await staticFile(res, pathname);
+    return send(res, 404, "Not found");
   } catch (err) {
     console.error(`${req.method} ${req.url} failed:`, err.message);
     if (!res.headersSent) json(res, 500, { ok: false, error: 'server_error' });

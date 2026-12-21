@@ -5,7 +5,7 @@ import pg from 'pg';
 import { createRealtimeClient } from '@neon/realtime/client';
 import { BUCKET, STORED_FILES } from '../server/storage.js';
 
-const BASE = process.env.BASE_URL || 'http://localhost:3000';
+const BASE = process.env.BASE_URL || 'http://localhost:3001';
 const email = `e2e-${Date.now()}@example.com`;
 let failed = 0;
 const check = (name, ok, detail = '') => {
@@ -103,7 +103,7 @@ try {
   const res = await fetch(`${BASE}/forms/101.pdf`);
   const served = Buffer.from(await res.arrayBuffer());
   const sha = (b) => createHash('sha256').update(b).digest('hex').slice(0, 16);
-  const local = await readFile(new URL(`../website/${file.local}`, import.meta.url));
+  const local = await readFile(new URL(`../assets/${file.local}`, import.meta.url));
   check('form is served from the bucket', res.headers.get('x-served-from') === 'neon-object-storage', res.headers.get('x-served-from'));
   check('bytes match the official file', sha(served) === sha(local), `${served.length} bytes, sha256 ${sha(served)}`);
   const anonymous = await fetch(`${process.env.AWS_ENDPOINT_URL_S3.replace(/\/$/, '')}/${BUCKET}/${file.key}`);
