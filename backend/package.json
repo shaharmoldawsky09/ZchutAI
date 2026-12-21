@@ -1,14 +1,14 @@
 {
-  "name": "zchutai",
+  "name": "zchutai-backend",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=22.20"
   },
   "scripts": {
-    "build": "node scripts/build.mjs",
     "db:setup": "node --env-file=.env.local scripts/setup.mjs",
-    "start": "node --env-file=.env.local server/server.js",
+    "start": "node server/server.js",
+    "start:local": "node --env-file=.env.local server/server.js",
     "test:e2e": "node --env-file=.env.local tests/e2e.mjs"
   },
   "dependencies": {
@@ -17,8 +17,5 @@
     "@neon/env": "^2.1.23",
     "@neon/realtime": "^0.2.3",
     "pg": "^8.23.1"
-  },
-  "devDependencies": {
-    "esbuild": "^0.28.2"
   }
 }

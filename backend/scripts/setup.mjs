@@ -14,7 +14,7 @@ await client.end();
 console.log('Postgres: table "waitlist" is ready');
 
 for (const file of Object.values(STORED_FILES)) {
-  const body = await readFile(new URL(`website/${file.local}`, root));
+  const body = await readFile(new URL(`assets/${file.local}`, root));
   await s3.send(new PutObjectCommand({ Bucket: BUCKET, Key: file.key, Body: body, ContentType: file.type }));
   console.log(`Object storage: uploaded ${BUCKET}/${file.key} (${body.length} bytes)`);
 }
