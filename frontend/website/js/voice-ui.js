@@ -109,11 +109,19 @@ function stop(ui, message = 'השיחה הסתיימה.') {
   ui.status.textContent = message;
 }
 
+// The status line for a visitor who is not signed in: the reason, and a link to the account page.
+function showSignIn(ui) {
+  stop(ui, '');
+  ui.status.replaceChildren(MESSAGES.signed_out, ' ',
+    el('a', { href: 'account.html', className: 'font-semibold text-brand underline underline-offset-4' }, 'להתחברות או הרשמה'));
+}
+
 async function start(ui) {
   if (!(await consent())) return;
   ui.status.textContent = 'מתחברים…';
   const res = await fetch('api/voice/session', { method: 'POST', cache: 'no-store' }).catch(() => null);
   const data = await res?.json().catch(() => null);
+  if (data?.error === 'signed_out') return showSignIn(ui);
   if (!res?.ok || !data?.secret) return stop(ui, MESSAGES[data?.error] || MESSAGES.generic);
 
   let stream;
@@ -157,7 +165,8 @@ async function start(ui) {
 const { available, user } = await session;
 if (available && 'RTCPeerConnection' in globalThis && navigator.mediaDevices) {
   const ui = build();
-  if (!user) ui.status.textContent = 'כדי לדבר עם הסוכן צריך להתחבר לחשבון.';
-  ui.button.addEventListener('click', () => (call ? stop(ui) : start(ui)));
+  if (!user) showSignIn(ui);
+  // A visitor who is not signed in is sent to the account page, not asked for consent first.
+  ui.button.addEventListener('click', () => (call ? stop(ui) : user ? start(ui) : showSignIn(ui)));
   globalThis.addEventListener('pagehide', () => call && stop(ui));
 }

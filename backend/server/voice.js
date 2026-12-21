@@ -21,16 +21,15 @@ function overUserCap(userId) {
 // Returns true when the request was the voice route.
 export async function voice(req, res, pathname) {
   if (pathname !== '/api/voice/session') return false;
-  if (req.method !== 'POST') { json(res, 405, { ok: false, error: 'method_not_allowed' }); return true; }
-  if (!sameOrigin(req)) { json(res, 403, { ok: false, error: 'forbidden' }); return true; }
-  if (limited(req, 'voice', 5)) { json(res, 429, { ok: false, error: 'too_many_requests' }); return true; }
-  if (process.env.VOICE_ENABLED === '0' || !process.env.OPENAI_API_KEY) {
-    json(res, 503, { ok: false, error: 'voice_unavailable' });
-    return true;
-  }
+  // Every refusal is logged with its reason (never the key or the user), so a failing call is easy to explain.
+  const refuse = (status, error) => { console.warn(`voice session refused: ${status} ${error}`); json(res, status, { ok: false, error }); return true; };
+  if (req.method !== 'POST') return refuse(405, 'method_not_allowed');
+  if (!sameOrigin(req)) return refuse(403, 'forbidden');
+  if (limited(req, 'voice', 5)) return refuse(429, 'too_many_requests');
+  if (process.env.VOICE_ENABLED === '0' || !process.env.OPENAI_API_KEY) return refuse(503, 'voice_unavailable');
   const user = await userOf(req);
-  if (!user) { json(res, 401, { ok: false, error: 'signed_out' }); return true; }
-  if (overUserCap(user.id)) { json(res, 429, { ok: false, error: 'too_many_requests' }); return true; }
+  if (!user) return refuse(401, 'signed_out');
+  if (overUserCap(user.id)) return refuse(429, 'too_many_requests');
 
   try {
     const upstream = await fetch(OPENAI_URL, {
