@@ -14,7 +14,9 @@ export const sameOrigin = (req) => URL.parse(req.headers.origin || '')?.host ===
 // Small in-memory limit: `max` calls a minute per address and purpose.
 const hits = new Map();
 export function limited(req, purpose, max) {
-  const key = `${purpose}:${req.socket.remoteAddress}`;
+  // Behind the frontend proxy the real client is the last address it appended.
+  const forwarded = (req.headers["x-forwarded-for"] || "").split(",").pop().trim();
+  const key = `${purpose}:${forwarded || req.socket.remoteAddress}`;
   const now = Date.now();
   const recent = (hits.get(key) || []).filter((t) => now - t < 60_000);
   recent.push(now);

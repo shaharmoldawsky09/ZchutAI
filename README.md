@@ -10,15 +10,15 @@
 
 | עמוד | תפקיד |
 |---|---|
-| `website/index.html` | עמוד שיווקי ורשימת המתנה (ההרשמה פעילה רק כשהשרת רץ) |
-| `website/account.html` | הרשמה והתחברות (פעיל רק כשהשרת רץ) |
-| `website/accessibility.html` | הצהרת נגישות (טיוטה, חסרים פרטי קשר) |
-| `website/check.html` | בדיקת זכאות מהירה למשרתי מילואים |
-| `website/apply.html` | אשף: בחירת מסלול, העלאת מסמכים, שאלות, זכאויות ומילוי טופס |
-| `website/benefits.html` | הטבות מחברות פרטיות: עד 10 תוצאות לפי מה שיש לכם, והכנה למימוש |
-| `website/students.html` | עמוד שיווקי לסטודנטים |
-| `website/logos.html` | גיליון לוגואים |
-| `website/tests.html` | בדיקות |
+| `frontend/website/index.html` | עמוד שיווקי ורשימת המתנה (ההרשמה פעילה רק כשהשרת רץ) |
+| `frontend/website/account.html` | הרשמה והתחברות (פעיל רק כשהשרת רץ) |
+| `frontend/website/accessibility.html` | הצהרת נגישות (טיוטה, חסרים פרטי קשר) |
+| `frontend/website/check.html` | בדיקת זכאות מהירה למשרתי מילואים |
+| `frontend/website/apply.html` | אשף: בחירת מסלול, העלאת מסמכים, שאלות, זכאויות ומילוי טופס |
+| `frontend/website/benefits.html` | הטבות מחברות פרטיות: עד 10 תוצאות לפי מה שיש לכם, והכנה למימוש |
+| `frontend/website/students.html` | עמוד שיווקי לסטודנטים |
+| `frontend/website/logos.html` | גיליון לוגואים |
+| `frontend/website/tests.html` | בדיקות |
 
 ## איך זה עובד
 
@@ -38,7 +38,7 @@
 </div>
 
 ```bash
-/usr/bin/ruby -run -e httpd website --bind-address=127.0.0.1 --port=8765
+/usr/bin/ruby -run -e httpd frontend/website --bind-address=127.0.0.1 --port=8765
 ```
 
 <div dir="rtl">
@@ -54,12 +54,16 @@
 </div>
 
 ```bash
-npm install
-neon link
-neon env pull
+# backend (ממשק ה-API)
+cd backend && npm install
+neon link && neon env pull
 npm run db:setup
+npm run start:local   # http://localhost:3001
+
+# frontend (האתר + proxy ל-API), בחלון נוסף
+cd frontend && npm install
 npm run build
-npm start
+BACKEND_URL=http://127.0.0.1:3001 npm start
 ```
 
 <div dir="rtl">
@@ -68,7 +72,7 @@ npm start
 
 ## נתונים ומקורות
 
-המספרים נמצאים בקובצי JSON בתיקייה `website/data`, עם קישור למקור. חלקם ממקורות משניים ומסומנים כך.
+המספרים נמצאים בקובצי JSON בתיקייה `frontend/website/data`, עם קישור למקור. חלקם ממקורות משניים ומסומנים כך.
 
 ## מסמכים
 
