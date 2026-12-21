@@ -10,7 +10,8 @@
     "start": "node server/server.js",
     "start:local": "node --env-file=.env.local server/server.js",
     "test:e2e": "node --env-file=.env.local tests/e2e.mjs",
-    "test:voice": "node tests/voice.mjs"
+    "test:voice": "node tests/voice.mjs",
+    "test:reset": "node tests/account-reset.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1189.0",
