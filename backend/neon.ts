@@ -4,7 +4,13 @@ export default defineConfig({
   // Declare your Neon services here
   preview: {
     // Browser origins allowed to open live queries. Add the public domain when the site is hosted.
-    realtime: { allowedOrigins: ["http://localhost:3000"] },
+    realtime: {
+      allowedOrigins: [
+        "http://localhost:3000",
+        "https://frontend-production-070b39fa.up.railway.app",
+        "https://frontend-dev-53aaccd9.up.railway.app",
+      ],
+    },
   },
   auth: true,
   buckets: {
