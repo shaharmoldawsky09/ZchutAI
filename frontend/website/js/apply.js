@@ -358,7 +358,7 @@ async function renderVault(message) {
   if (exists) {
     const method = await vault.vaultMethod();
     actions.innerHTML = method === 'biometric'
-      ? '<button type="button" id="vOpen" class="btn btn-primary !h-10 text-[14px]">פתיחה עם Face ID / טביעת אצבע</button>'
+      ? '<button type="button" id="vOpen" class="btn btn-primary !h-auto min-h-10 py-2 text-[14px]">פתיחה עם Face ID / טביעת אצבע / סיסמת המכשיר</button>'
       : '<input id="vPass" type="password" autocomplete="current-password" placeholder="סיסמת הכספת" class="field !h-10 max-w-[220px]" aria-label="סיסמת הכספת"><button type="button" id="vOpen" class="btn btn-primary !h-10 text-[14px]">פתיחה</button>';
     $('#vOpen').onclick = async () => {
       try {
@@ -369,8 +369,8 @@ async function renderVault(message) {
     };
     return;
   }
-  actions.innerHTML = (bio ? '<button type="button" id="vBio" class="btn btn-primary !h-10 text-[14px]">יצירה עם Face ID / טביעת אצבע</button>' : '')
-    + '<input id="vNewPass" type="password" autocomplete="new-password" placeholder="סיסמה (8 תווים ומעלה)" class="field !h-10 max-w-[220px]" aria-label="סיסמה לכספת"><button type="button" id="vPassBtn" class="btn btn-ghost !h-10 text-[14px]">יצירה עם סיסמה</button>';
+  actions.innerHTML = (bio ? '<button type="button" id="vBio" class="btn btn-primary !h-auto min-h-10 py-2 text-[14px]">יצירה עם Face ID / טביעת אצבע / סיסמת המכשיר</button>' : '')
+    + '<input id="vNewPass" type="password" autocomplete="new-password" placeholder="סיסמה (8 תווים ומעלה)" class="field !h-10 max-w-[220px]" aria-label="סיסמה לכספת"><button type="button" id="vPassBtn" class="btn btn-ghost !h-10 text-[14px]">יצירה עם סיסמה נפרדת</button>';
   const create = async (method) => {
     try {
       state.vault = await vault.createVault(method, $('#vNewPass').value);
