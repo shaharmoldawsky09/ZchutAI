@@ -37,7 +37,7 @@
   <p id="unavailable" class="mt-4 rounded-xl border border-warn-line bg-warn-soft px-3 py-2 text-[14px] text-warn-text" role="status">ההתחברות לא זמינה כרגע.</p>
 
   <div id="forms" hidden>
-    <div class="mt-4 flex gap-2" role="group" aria-label="בחירת פעולה">
+    <div id="modeGroup" class="mt-4 flex gap-2" role="group" aria-label="בחירת פעולה">
       <button type="button" id="modeUp" class="btn btn-primary flex-1" aria-pressed="true">הרשמה</button>
       <button type="button" id="modeIn" class="btn btn-ghost flex-1" aria-pressed="false">התחברות</button>
     </div>
@@ -46,15 +46,20 @@
         <input id="name" name="name" class="field" autocomplete="given-name" maxlength="80"></div>
       <div><label for="email" class="block text-[14px] font-semibold mb-1.5">אימייל</label>
         <input id="email" name="email" type="email" class="field text-right" dir="ltr" autocomplete="email" required></div>
-      <div><label for="password" class="block text-[14px] font-semibold mb-1.5">סיסמה</label>
+      <div data-reset hidden><label for="code" class="block text-[14px] font-semibold mb-1.5">הקוד שנשלח לאימייל (6 ספרות)</label>
+        <input id="code" name="code" class="field text-right" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></div>
+      <div id="passwordBox"><label id="passwordLabel" for="password" class="block text-[14px] font-semibold mb-1.5">סיסמה</label>
         <input id="password" name="password" type="password" class="field text-right" dir="ltr" autocomplete="new-password" aria-describedby="passwordHint" required>
-        <p id="passwordHint" data-up class="mt-1 text-[13px] text-ink-muted">8 תווים לפחות.</p></div>
+        <p id="passwordHint" data-up data-reset class="mt-1 text-[13px] text-ink-muted">8 תווים לפחות.</p></div>
+      <button type="button" id="forgot" class="justify-self-start text-[14px] font-semibold text-brand underline underline-offset-4" hidden>שכחתי סיסמה</button>
+      <button type="button" id="back" class="justify-self-start text-[14px] font-semibold text-brand underline underline-offset-4" hidden>חזרה להתחברות</button>
       <fieldset data-up><legend class="text-[14px] font-semibold mb-1.5">מה רלוונטי לכם?</legend>
         <div class="flex gap-4 text-[15px]">
           <label class="flex items-center gap-2"><input type="radio" name="segment" value="reserve" checked> מילואים</label>
           <label class="flex items-center gap-2"><input type="radio" name="segment" value="family"> משפחה</label>
           <label class="flex items-center gap-2"><input type="radio" name="segment" value="both"> שניהם</label>
         </div></fieldset>
+      <p id="notice" class="rounded-xl border border-brand-line bg-brand-soft px-3 py-2 text-[14px] text-brand" role="status" hidden></p>
       <p id="error" class="text-[14px] text-red-700" role="alert" hidden></p>
       <button id="submit" type="submit" class="btn btn-primary">פתחו חשבון</button>
     </form>
@@ -69,7 +74,7 @@
     <button id="signOut" type="button" class="btn btn-ghost mt-5 w-full">התנתקות</button>
   </section>
 
-  <p class="mt-5 text-[13px] text-ink-muted leading-relaxed">בחשבון נשמרים בשרתי Neon באיחוד האירופי: שם, אימייל, תחום וגיבוב (hash) של הסיסמה. כדי להישאר מחוברים נשמר בדפדפן cookie אחד. המסמכים ותשובות הבדיקה נשארים בדפדפן ולא נקשרים לחשבון.</p>
+  <p class="mt-5 text-[13px] text-ink-muted leading-relaxed">בחשבון נשמרים בשרתי Neon באיחוד האירופי: שם, אימייל, תחום וגיבוב (hash) של הסיסמה. כדי להישאר מחוברים נשמר בדפדפן cookie אחד. המסמכים ותשובות הבדיקה נשארים בדפדפן ולא נקשרים לחשבון. בשחזור סיסמה נשלח קוד לאימייל שלכם דרך שירות הדואר של Neon.</p>
   <p class="mt-3 text-[12.5px] text-ink-faint">ZchutAI היא כלי עזר ואינה מעניקה ייעוץ משפטי.</p>
 </main>
 <script type="module" src="js/a11y.js"></script>

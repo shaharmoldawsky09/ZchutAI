@@ -101,7 +101,60 @@ async function signOut(req, res) {
   return json(res, 200, { ok: true }, { 'Set-Cookie': ownCookie(req, '', 0) });
 }
 
-const actions = { '/api/account/sign-up': signUp, '/api/account/sign-in': signIn, '/api/account/sign-out': signOut };
+// Password reset by a 6-digit code that Neon Auth emails. The browser never sees Neon's answers:
+// asking for a code always looks the same, and every failure to reset is one generic error.
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CODE = /^\d{6}$/;
+const HOUR = 3_600_000;
+const perEmail = new Map();
+
+// True once `key` has been used `max` times in the last hour. Small and in memory, like http.js `limited`.
+function overCap(purpose, key, max) {
+  const id = `${purpose}:${key}`;
+  const now = Date.now();
+  const recent = (perEmail.get(id) || []).filter((t) => now - t < HOUR);
+  recent.push(now);
+  perEmail.set(id, recent);
+  if (perEmail.size > 5000) for (const [k, v] of perEmail) if (now - v[v.length - 1] >= HOUR) perEmail.delete(k);
+  return recent.length > max;
+}
+
+const emailOf = (form) => (form.get('email') || '').trim().toLowerCase();
+const validEmail = (email) => email.length <= 254 && EMAIL.test(email);
+
+async function forgotPassword(req, res, form) {
+  const email = emailOf(form);
+  if (!validEmail(email)) return json(res, 400, { ok: false, error: 'invalid_email' });
+  // Same answer whether or not the address has an account, or the cap was reached.
+  if (!overCap('code', email, 3)) {
+    try {
+      await callAuth(req, '/forget-password/email-otp', { body: { email } });
+    } catch (err) {
+      console.error('Reset code request failed:', err.message);
+    }
+  }
+  return json(res, 200, { ok: true });
+}
+
+async function resetPassword(req, res, form) {
+  const email = emailOf(form);
+  const code = (form.get('code') || '').trim();
+  const password = form.get('password') || '';
+  if (!validEmail(email)) return json(res, 400, { ok: false, error: 'invalid_email' });
+  if (!CODE.test(code)) return json(res, 400, { ok: false, error: 'invalid_code' });
+  if (password.length < 8 || password.length > 128) return json(res, 400, { ok: false, error: 'weak_password' });
+  // Guessing a 6-digit code is capped per address as well as by Neon.
+  if (overCap('attempt', email, 10)) return json(res, 429, { ok: false, error: 'too_many_requests' });
+
+  const { response } = await callAuth(req, '/email-otp/reset-password', { body: { email, otp: code, password } });
+  if (!response.ok) return json(res, 400, { ok: false, error: 'invalid_code' });
+  return json(res, 200, { ok: true });
+}
+
+const actions = {
+  '/api/account/sign-up': signUp, '/api/account/sign-in': signIn, '/api/account/sign-out': signOut,
+  '/api/account/forgot-password': forgotPassword, '/api/account/reset-password': resetPassword,
+};
 
 // Returns true when the request was one of the account routes.
 export async function account(req, res, pathname) {
@@ -116,4 +169,17 @@ export async function account(req, res, pathname) {
     else await action(req, res, form);
   }
   return true;
+}
+
+// The signed-in user for this request, or null. Other routes use it to restrict access.
+export async function userOf(req) {
+  const cookie = upstreamCookie(req);
+  if (!cookie) return null;
+  try {
+    const { data } = await callAuth(req, '/get-session', { method: 'GET', cookie });
+    return data?.user ?? null;
+  } catch (err) {
+    console.error('Session lookup failed:', err.message);
+    return null;
+  }
 }

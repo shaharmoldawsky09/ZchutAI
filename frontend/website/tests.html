@@ -8,6 +8,7 @@
 import { evaluate, taxPoints } from './js/rules.js';
 import { parse3010 } from './js/ocr3010.js';
 import { greeting, tracksFor } from './js/session.js';
+import { validateToolCall, parseToolEvent, toolResultEvents, transcriptOf, CHECK_FIELDS, PAGES } from './js/voice-agent.js';
 
 const catalog = await (await fetch('./data/reservist-benefits.json')).json();
 let failed = 0, passed = 0;
@@ -257,6 +258,29 @@ eq('greeting: first name only', greeting(' דנה כהן '), 'שלום, דנה')
 eq('greeting: no name', [greeting(''), greeting(undefined)], ['שלום', 'שלום']);
 eq('greeting: long name cut', greeting('א'.repeat(30)), `שלום, ${'א'.repeat(13)}…`);
 eq('tracks by segment', ['reserve', 'family', 'both', null].map(tracksFor), [['A'], ['B'], ['A', 'B'], null]);
+
+// Voice agent: every tool call from the model is checked before the page acts on it.
+const call = (name, args) => validateToolCall(name, JSON.stringify(args));
+eq('voice: valid number', call('set_check_field', { field: 'days2026', value: ' 45 ' }), { ok: true, name: 'set_check_field', args: { field: 'days2026', value: '45' } });
+eq('voice: number out of range', call('set_check_field', { field: 'days2026', value: '400' }).error, 'invalid_value');
+eq('voice: number not digits', ['4e2', '-1', '1.5', 'abc', ''].map((v) => call('set_check_field', { field: 'days2026', value: v }).error), Array(5).fill('invalid_value'));
+eq('voice: bool only yes/no', ['yes', 'no', 'true', 'כן'].map((v) => call('set_check_field', { field: 'combat', value: v }).ok), [true, true, false, false]);
+eq('voice: choice must be an option', [call('set_check_field', { field: 'tier', value: 'A+' }).ok, call('set_check_field', { field: 'tier', value: 'Z' }).ok], [true, false]);
+eq('voice: identity fields refused', ['idNumber', 'phone', 'street', 'firstName', 'password', '__proto__', 'constructor', 'toString'].map((f) => call('set_check_field', { field: f, value: '1' }).error), Array(8).fill('unknown_field'));
+eq('voice: extra argument refused', call('set_check_field', { field: 'days2026', value: '1', x: 1 }).error, 'bad_arguments');
+eq('voice: unknown tool', call('delete_everything', {}).error, 'unknown_tool');
+eq('voice: pages are a closed list', [call('go_to_page', { page: 'check' }).ok, call('go_to_page', { page: 'https://evil.example' }).ok, call('go_to_page', { page: 'javascript:1' }).ok, call('go_to_page', { page: 'constructor' }).ok], [true, false, false, false]);
+eq('voice: no-arg tools refuse arguments', [call('run_check', {}).ok, call('run_check', { a: 1 }).error, call('read_results', {}).ok], [true, 'unexpected_arguments', true]);
+eq('voice: bad json', [validateToolCall('run_check', '{'), validateToolCall('run_check', 5), validateToolCall('run_check', '[1]'), validateToolCall('go_to_page', 'x'.repeat(3000))].map((r) => r.error), Array(4).fill('bad_arguments'));
+eq('voice: every field exists on the check form', await (async () => {
+  const html = await (await fetch('./check.html')).text();
+  return Object.keys(CHECK_FIELDS).filter((k) => !html.includes(`name="${k}"`));
+})(), []);
+eq('voice: every page file exists', (await Promise.all(Object.values(PAGES).map(async (p) => [p, (await fetch(`./${p}`)).ok]))).filter(([, ok]) => !ok), []);
+eq('voice: tool event parsed', parseToolEvent(JSON.stringify({ type: 'response.function_call_arguments.done', call_id: 'c1', name: 'run_check', arguments: '{}' })), { callId: 'c1', name: 'run_check', arguments: '{}' });
+eq('voice: other events ignored', [parseToolEvent('nope'), parseToolEvent(JSON.stringify({ type: 'session.updated' }))], [null, null]);
+eq('voice: tool result events', toolResultEvents('c1', { ok: true }).map((e) => e.type), ['conversation.item.create', 'response.create']);
+eq('voice: transcript is plain text', transcriptOf(JSON.stringify({ type: 'conversation.item.input_audio_transcription.completed', transcript: ' <b>hi</b> ' })), { who: 'user', text: '<b>hi</b>' });
 
 document.getElementById('summary').textContent = `${passed} passed, ${failed} failed`;
 </script>

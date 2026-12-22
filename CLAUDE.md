@@ -37,7 +37,7 @@ ZchutAI is a Hebrew RTL site for an Israeli benefits app. The MVP form-filling p
 
 Project `restless-salad-25116236` (`aws-eu-central-1`), branch `production`; services are declared in `backend/neon.ts` and applied with `neon deploy`. A project's region can't be changed, and the privacy copy says the data is in the EU.
 
-- **Auth:** Neon Auth (email and password). The browser talks only to `server/account.js`, which proxies to `NEON_AUTH_BASE_URL` and keeps its own HttpOnly cookie, because Neon's cookie would be third-party. `account_profiles` holds the segment. No email verification, password reset or account deletion yet.
+- **Auth:** Neon Auth (email and password). The browser talks only to `server/account.js`, which proxies to `NEON_AUTH_BASE_URL` and keeps its own HttpOnly cookie, because Neon's cookie would be third-party. `account_profiles` holds the segment. Password reset: a 6-digit code that Neon Auth emails (`/api/account/forgot-password`, `/api/account/reset-password`); asking for a code always answers the same, capped per address and per email, and `npm run test:reset` covers it. The shared Neon sender uses Neon's English template and may land in spam; a custom email provider is the production fix. No email verification or account deletion yet.
 
 - **Postgres:** table `waitlist` (`backend/db/schema.sql`), node-postgres over the pooled URL (`backend/server/db.js`).
 - **Realtime:** `server/server.js` seals one `count(*)` query; the browser subscribes and receives a number only. Allowed origins are in `backend/neon.ts` (currently `http://localhost:3000`).
@@ -46,7 +46,7 @@ Project `restless-salad-25116236` (`aws-eu-central-1`), branch `production`; ser
 
 ## The apply.html pipeline
 
-The spec's multi-agent flow, all deterministic. **There is no LLM in the project.** "Agent" here means a separate code stage.
+The spec's multi-agent flow, all deterministic. **There is no LLM in the pipeline.** The only LLM is the optional voice agent (see Data policy). "Agent" here means a separate code stage.
 
 1. **Extraction (Agent 1):** `ocr-core.js` reads PDF text with pdf.js, or runs Tesseract on images and scans, both loaded from a CDN. `ocr-docs.js` holds pure parsers (`parsePayslip`, `parse106`, `parseArnonaBill`, plus `parse3010` from `ocr3010.js`). Each returns fields shaped `{value, source, confidence}`.
 2. **Questions (Agent 1):** `intake.js` `missingFields()` builds a closed questionnaire from `FIELDS` in `schemas.js`. There is no free-text chat.
@@ -72,7 +72,8 @@ The spec's multi-agent flow, all deterministic. **There is no LLM in the project
   - The table mapping daycare per-capita income to tier hasn't been published as data (`tiers: null`), so the engine computes per-capita income and sends the user to the official simulator. If a table is found, add it as `[{maxPerCapita, tier}]`.
   - The child credit points table comes from כל־זכות and covers 2026 (242 ₪ per month per point).
 - Don't add a number without a source, and don't present an estimate as fact.
-- **Privacy:** documents and wizard answers never leave the browser. The exceptions are the waitlist form (name, email, segment) and accounts (the same, plus the password, which Neon Auth stores hashed), which the user approved and the pages disclose. Don't send anything else, and don't put user data in object storage or in a live query.
+- **Voice agent (`feature/voice-agent`):** the one place an LLM is used. `backend/server/voice.js` mints a 60-second OpenAI Realtime client secret for a signed-in user only; the browser then talks to OpenAI over WebRTC (`js/voice-ui.js`). Only microphone audio and its transcript leave the browser, after a consent dialog. The agent has a closed tool set (`js/voice-agent.js`, mirrored in `backend/server/voice-config.js`): go to a page, fill the non-identifying `check.html` fields, run the check, read the results. It never decides eligibility. Env: `OPENAI_API_KEY` (never commit), `VOICE_ENABLED=0` as the kill switch, `VOICE_MODEL` (default `gpt-realtime-2.1`). The Realtime event names live in `EVENTS` in `voice-agent.js`; they were not verified verbatim against OpenAI docs.
+- **Privacy:** documents and wizard answers never leave the browser. The exceptions are the waitlist form (name, email, segment) and accounts (the same, plus the password, which Neon Auth stores hashed), which the user approved and the pages disclose. Don't send anything else, and don't put user data in object storage or in a live query. The voice agent is a third exception: audio and its transcript go to OpenAI, only after consent.
 
 ## Private benefits
 
